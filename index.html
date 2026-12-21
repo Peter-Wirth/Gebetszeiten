@@ -127,6 +127,11 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .qinfo{text-align:center;color:var(--mute);margin-top:12px}
 .qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 /* Einstellungen */
+.voices{border:0;padding:0;margin:12px 0;display:grid;gap:6px}
+.voices legend{color:var(--mute);font-size:14px;margin-bottom:6px;padding:0}
+.voices label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;background:var(--card);cursor:pointer}
+.voices label:has(input:checked){border-color:var(--gold);color:var(--gold)}
+.voices input{width:20px;height:20px;min-height:0;accent-color:var(--gold)}
 .howto{margin-top:12px;border:1px solid var(--edge);border-radius:12px;background:var(--card);padding:12px 16px}
 .howto ol{margin:6px 0 0;padding-left:22px}
 .howto li{margin:6px 0}
@@ -198,11 +203,12 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
     <h2 class="vh" id="sh">EINSTELLUNGEN</h2>
     <section class="panel" aria-labelledby="adh">
       <h2 id="adh">Gebetsruf</h2>
-      <p class="note">Wähle eine Audiodatei mit dem Gebetsruf (MP3 oder M4A). Sie bleibt nur auf diesem Gerät. Der Ruf spielt zur Gebetszeit, solange die App offen ist und du nach dem Öffnen einmal „Gebetsruf aktivieren“ getippt hast.</p>
-      <label class="file" for="afile">Audiodatei wählen<input id="afile" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.caf,.ogg,.opus,.mp4"></label>
+      <p class="note">Wähle einen Gebetsruf aus den Beispielen oder nimm eine eigene Audiodatei (MP3 oder M4A, bleibt nur auf diesem Gerät). Der Ruf spielt zur Gebetszeit, solange die App offen ist und du nach dem Öffnen einmal „Gebetsruf aktivieren“ getippt hast.</p>
+      <fieldset class="voices" id="voices"><legend>Gebetsruf von</legend></fieldset>
+      <label class="file" for="afile" id="afilelbl">Eigene Datei wählen<input id="afile" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.caf,.ogg,.opus,.mp4"></label>
       <button id="atest" type="button">Probehören</button>
       <button id="arm2" type="button">Gebetsruf aktivieren</button>
-      <div class="status" id="astat">Noch keine Datei gewählt.</div>
+      <div class="status" id="astat"></div>
       <div class="chk" id="achk"></div>
     </section>
     <section class="panel" aria-labelledby="hh">
@@ -506,9 +512,32 @@ async function saveFile(f){const buf=await f.arrayBuffer();const db=await idb();
   return new Promise((res,rej)=>{const tx=db.transaction('f','readwrite');tx.objectStore('f').put({buf,type:f.type||'audio/mpeg',name:f.name},'adhan');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
 async function loadFile(){const db=await idb();return new Promise(res=>{const r=db.transaction('f').objectStore('f').get('adhan');r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
 function setArmUI(){const b=$('arm2');b.classList.toggle('on',armed);b.textContent=armed?'Gebetsruf aktiv ✓':'Gebetsruf aktivieren'}
-function useFile(rec){if(!rec)return;const blob=rec.buf?new Blob([rec.buf],{type:rec.type}):rec.blob;if(!blob)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);aud.src=audioUrl;$('astat').textContent='Datei: '+rec.name;setArmUI()}
+const VOICES=[
+  {id:'ali-ibn-ahmad-mala',name:'Ali Ibn Ahmad Mala'},
+  {id:'muhammad-ramadan-saad',name:'Muhammad Ramadan Saad'},
+  {id:'nurdin-hamza-al-maghriby',name:'NurDin Hamza Al Maghriby'},
+  {id:'omar-al-kazabri',name:'Omar Al-Kazabri'}];
+const VKEY='gebetszeiten-adhan-wahl-v1';
+let voice=store.get(VKEY,null),ownRec=null;
+$('voices').insertAdjacentHTML('beforeend',VOICES.map(v=>`<label><input type="radio" name="voice" value="${v.id}">${v.name}</label>`).join('')+'<label><input type="radio" name="voice" value="own"><span id="ownname">Eigene Datei</span></label>');
+function applyVoice(){
+  let v=voice;
+  if((v==='own'&&!ownRec)||!v)v=VOICES[0].id;
+  document.querySelectorAll('#voices input').forEach(i=>i.checked=i.value===v);
+  $('ownname').textContent=ownRec?'Eigene Datei: '+ownRec.name:'Eigene Datei (noch keine gewählt)';
+  if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=''}
+  if(v==='own'){const blob=ownRec.buf?new Blob([ownRec.buf],{type:ownRec.type}):ownRec.blob;audioUrl=URL.createObjectURL(blob);aud.src=audioUrl}
+  else aud.src='audio/'+v+'.mp3';
+  setArmUI();
+}
+function useFile(rec){if(!rec)return;ownRec=rec;applyVoice()}
+$('voices').addEventListener('change',e=>{
+  if(e.target.value==='own'&&!ownRec){$('afile').click();applyVoice();return}
+  voice=e.target.value;store.set(VKEY,voice);$('astat').textContent='';applyVoice();
+});
+applyVoice();
 loadFile().then(useFile).catch(()=>{});
-$('afile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;useFile({blob:f,name:f.name});try{await saveFile(f);$('astat').textContent='Datei: '+f.name+' (gespeichert)'}catch(x){$('astat').textContent='Datei: '+f.name+' (konnte nicht dauerhaft gespeichert werden, nach Neuladen bitte neu wählen)'}});
+$('afile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;voice='own';store.set(VKEY,voice);useFile({blob:f,name:f.name});try{await saveFile(f);$('astat').textContent='Datei: '+f.name+' (gespeichert)'}catch(x){$('astat').textContent='Datei: '+f.name+' (konnte nicht dauerhaft gespeichert werden, nach Neuladen bitte neu wählen)'}});
 function showPlaying(t){$('ptext').textContent=t;$('playing').classList.add('show')}
 function play(t){if(!aud.src){$('astat').textContent='Bitte zuerst eine Audiodatei wählen.';return}aud.currentTime=0;aud.play().then(()=>showPlaying(t)).catch(()=>{$('astat').textContent='Ton wurde vom Browser blockiert. Tippe auf „Gebetsruf aktivieren“.';armed=false;setArmUI()})}
 aud.addEventListener('ended',()=>$('playing').classList.remove('show'));
