@@ -342,7 +342,7 @@ function route(){
   for(const x of VIEWS)$('v-'+x).hidden=x!==v;
   document.querySelectorAll('.tabbar a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='kalender')renderCal();
-  if(v==='qibla')renderQibla();
+  if(v==='qibla'){if(!needsPerm)listen();renderQibla()}
   window.scrollTo(0,0);
   if(v==='kalender')scrollToToday();
 }
@@ -429,7 +429,7 @@ function renderQibla(){
   if(heading==null){
     $('dial').style.transform='';$('hubok').setAttribute('visibility','hidden');$('hubtxt').textContent='Qibla';$('hub').setAttribute('stroke','var(--edge)');
     st.className='qstate';
-    st.innerHTML=compassOn?'<b>Warte auf Kompass …</b>Bewege das Handy kurz in einer Acht.':'<b>Kompass aus</b>Tippe auf „Kompass starten“. Ohne Kompass gilt: Norden ist oben, die Kaaba zeigt die Richtung.';
+    st.innerHTML=compassOn?'<b>Warte auf Kompass …</b>Bewege das Handy kurz in einer Acht.':(needsPerm?'<b>Tippe einmal auf den Bildschirm</b>Dann startet der Kompass.':'<b>Kompass startet …</b>');
     return;
   }
   $('dial').style.transform=`rotate(${-heading}deg)`;
@@ -449,18 +449,32 @@ function onOrient(e){
   heading=(h+so+360)%360;
   const t=performance.now();if(t-lastQ>80&&view==='qibla'){lastQ=t;renderQibla()}
 }
-$('qstart').onclick=async()=>{
+// Kompass startet von selbst: auf Android sofort, auf dem iPhone mit dem Tipp auf „Qibla“
+// (Apple verlangt dafür einen Tipp; die Erlaubnis merkt sich das iPhone danach)
+const needsPerm=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
+let listening=false,permDenied=false;
+function listen(){
+  if(listening)return;listening=true;compassOn=true;
+  if('ondeviceorientationabsolute' in window)window.addEventListener('deviceorientationabsolute',onOrient);
+  else window.addEventListener('deviceorientation',onOrient);
+  if(view==='qibla')renderQibla();
+  setTimeout(()=>{if(heading==null&&view==='qibla'&&!permDenied)$('qstate').innerHTML='<b>Kein Kompass gefunden</b>Dieses Gerät liefert keine Himmelsrichtung. Die Kaaba-Markierung gilt, wenn Norden oben ist.'},5000);
+}
+function startCompass(){ // muss direkt aus einem Tipp aufgerufen werden
+  if(listening)return;
+  if(!needsPerm){listen();return}
   try{
-    if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
-      const r=await DeviceOrientationEvent.requestPermission();
-      if(r!=='granted'){$('qstate').innerHTML='<b>Kein Zugriff auf den Kompass</b>Bitte in Safari „Bewegung & Ausrichtung“ erlauben.';return}
-    }
-    if('ondeviceorientationabsolute' in window)window.addEventListener('deviceorientationabsolute',onOrient);
-    else window.addEventListener('deviceorientation',onOrient);
-    compassOn=true;$('qstart').hidden=true;renderQibla();
-    setTimeout(()=>{if(heading==null&&view==='qibla')$('qstate').innerHTML='<b>Kein Kompass gefunden</b>Dieses Gerät liefert keine Himmelsrichtung. Die Kaaba-Markierung gilt, wenn Norden oben ist.'},4000);
-  }catch(e){$('qstate').innerHTML='<b>Kompass nicht verfügbar</b>'}
-};
+    DeviceOrientationEvent.requestPermission().then(r=>{
+      if(r==='granted'){permDenied=false;$('qstart').hidden=true;listen()}
+      else{permDenied=true;$('qstart').hidden=false;$('qstate').className='qstate';$('qstate').innerHTML='<b>Kein Zugriff auf den Kompass</b>Am iPhone: Einstellungen → Apps → Safari → „Bewegung & Ausrichtung“ einschalten. Danach die App neu öffnen.'}
+    }).catch(()=>{$('qstart').hidden=false});
+  }catch(e){$('qstart').hidden=false}
+}
+document.querySelector('.tabbar a[data-v=qibla]').addEventListener('click',startCompass);
+$('qstart').onclick=startCompass;
+// Direkt auf der Qibla-Seite geöffnet: erster Tipp irgendwo startet den Kompass
+document.addEventListener('click',()=>{if(view==='qibla')startCompass()},true);
+$('qstart').hidden=true;
 $('qloc').onclick=()=>{
   if(!navigator.geolocation){$('qinfo').textContent='Standort nicht verfügbar.';return}
   $('qloc').textContent='Suche Standort …';
