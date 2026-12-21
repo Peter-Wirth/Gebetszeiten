@@ -1,1 +1,15 @@
-{ "days": {} }
+{
+  "days": {
+    "2026-12-21": {
+      "date": "2026-12-21",
+      "fajr": "06:37",
+      "sunrise": "08:30",
+      "dhuhr": "12:25",
+      "asr": "13:53",
+      "maghrib": "16:06",
+      "isha": "18:15"
+    }
+  },
+  "updated": "2026-12-21T16:08:43.428Z",
+  "source": "https://www.ivwp.de/salah_hamburg/germany.php"
+}
