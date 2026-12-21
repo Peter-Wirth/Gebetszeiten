@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0e12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gebetszeiten">
+<title>Gebetszeiten Hamburg</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dseg@0.46.0/css/dseg.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Amiri&display=swap">
+<style>
+/* VOICE ruhig und würdevoll, eine Tafel zum Ablesen im Vorbeigehen
+   IDEA die LED-Anzeigetafel einer Moschee, wie die Tafel im Home-Assistant-Dashboard
+   PICTURE rote Uhr im Kasten, darunter fünf Zeilen mit großen gelben LED-Zeiten, nächstes Gebet grün
+   COLOUR fast schwarz, Gold-Titel, rote Uhr, Bernstein-Ziffern, Grün fürs nächste Gebet
+   TYPE DSEG7 Classic für Ziffern, Roboto für Text, Amiri für Arabisch
+   LAYOUT eine mittige Spalte bis 560px; Woche und Feinabgleich darunter */
+:root{color-scheme:dark;--bg:#0c0e12;--card:#050506;--edge:#2c3038;--ink:#eef0f3;--mute:#a3a8b2;--gold:#f5b335;--red:#ff5a45;--redoff:#2a0f0c;--led:#ffb52e;--ledoff:#241a0a;--green:#6ee69a;--greenoff:#0e2618}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Roboto,system-ui,sans-serif;overflow-x:clip}
+body{background:radial-gradient(120% 60% at 50% 0,#1b1f27,var(--bg) 70%) fixed}
+.wrap{max-width:600px;margin:0 auto;padding:clamp(20px,4vw,40px) max(14px,env(safe-area-inset-left,0px)) 40px}
+.board{border:1px solid var(--edge);border-radius:22px;padding:24px clamp(12px,3.5vw,24px) 20px;background:#11141a}
+h1{margin:0;text-align:center;color:var(--gold);font-size:clamp(22px,6vw,32px);letter-spacing:.12em;font-weight:700;text-shadow:0 0 14px #f5b33555;line-height:1.1}
+.date{text-align:center;color:var(--mute);margin-top:8px;font-size:clamp(15px,3.8vw,18px)}
+.clockbox{margin:16px auto 22px;width:fit-content;max-width:100%;border:2px solid var(--edge);border-radius:16px;background:var(--card);padding:10px clamp(16px,5vw,36px);box-shadow:inset 0 0 20px #000}
+.seg{font-family:'DSEG7 Classic',ui-monospace,monospace;position:relative;display:inline-block;white-space:nowrap;line-height:1.05}
+.seg .g{display:none;position:absolute;inset:0}
+html.dseg .seg .g{display:block}
+.seg .v{position:relative}
+.clock{font-size:clamp(56px,17vw,104px);color:var(--red);text-shadow:0 0 16px #ff5a4588}
+.clock .g{color:var(--redoff);text-shadow:none}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;background:var(--card);border:2px solid var(--edge);border-radius:16px;padding:12px clamp(14px,4vw,24px)}
+.n{font-size:clamp(18px,4.8vw,22px);font-weight:700;line-height:1.2}
+.s{color:var(--mute);font-size:clamp(14px,3.6vw,17px);margin-top:4px}
+.s [lang=ar]{font-family:Amiri,serif;font-size:1.05em}
+.t{font-size:clamp(32px,9.5vw,60px);color:var(--led);text-shadow:0 0 12px #ffb52e66}
+.t .g{color:var(--ledoff);text-shadow:none}
+.row.next{border-color:var(--green);box-shadow:0 0 18px #6ee69a40}
+.row.next .n,.row.next .t{color:var(--green)}
+.row.next .t{text-shadow:0 0 14px #6ee69a88}
+.row.next .t .g{color:var(--greenoff)}
+.cd{text-align:center;color:var(--green);font-weight:700;font-size:clamp(17px,4.6vw,22px);margin-top:20px}
+.foot{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 8px;color:var(--mute);font-size:clamp(14px,3.8vw,17px);margin-top:6px;text-align:center}
+.sun{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.foot svg{width:20px;height:20px;flex:none}
+.src{font-size:13px;color:var(--mute);text-align:center;margin-top:6px;min-height:20px}
+h2{font-size:20px;margin:34px 0 10px;font-weight:500}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--edge);background:#161a21;color:var(--ink);cursor:pointer}
+button:hover{border-color:#454b56}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto;border:1px solid var(--edge);border-radius:12px;background:#11141a}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 4px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--edge);font-size:14px}
+th:first-child,td:first-child{text-align:left;padding-left:12px}
+th:last-child,td:last-child{padding-right:12px}
+th{color:var(--mute);font-weight:400;font-size:13px}
+tr.today td{color:var(--led)}
+tr:last-child td{border-bottom:0}
+details{margin-top:28px;background:#11141a;border:1px solid var(--edge);border-radius:12px;padding:4px 16px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.offs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin:8px 0 12px}
+.offs label{display:flex;flex-direction:column;font-size:14px;color:var(--mute)}
+input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #454b56;background:var(--card);color:var(--ink);width:100%}
+.note{color:var(--mute);font-size:14px}
+.adhan{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.adhan button.on{border-color:var(--green);color:var(--green)}
+.panel{margin-top:28px;background:#11141a;border:1px solid var(--edge);border-radius:12px;padding:16px}
+.panel h2{margin:0 0 8px}
+.chk{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}
+.chk label{display:flex;align-items:center;gap:8px;min-height:44px}
+.chk input{width:22px;height:22px;min-height:0}
+.file{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--edge);background:#161a21;cursor:pointer}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.status{color:var(--mute);font-size:14px;margin:8px 0 0}
+.playing{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#0e2618;border:1px solid var(--green);color:var(--green);border-radius:14px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:12px;z-index:5;max-width:calc(100% - 24px)}
+.playing.show{display:flex}
+@media(max-width:380px){th,td{padding:8px 3px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="board" aria-label="Anzeigetafel">
+    <h1>GEBETSZEITEN HAMBURG</h1>
+    <div class="date" id="date"></div>
+    <div class="date" id="hijri"></div>
+    <div class="clockbox"><div class="seg clock"><span class="g">88:88</span><span class="v" id="clock">--:--</span></div></div>
+    <div class="rows" id="rows"></div>
+    <div class="cd" id="cd"></div>
+    <div class="foot"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f5b335"/><g stroke="#f5b335" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg> Sonnenaufgang <span id="rise">--:--</span> Uhr</span><span>· Quelle: <span id="src">ivwp.de</span></span></div>
+  </section>
+  <div class="src" id="srcnote"></div>
+  <div class="adhan"><button id="arm" type="button">Gebetsruf aktivieren</button></div>
+
+  <h2>Woche</h2>
+  <div class="nav">
+    <button id="prev" type="button">‹ Zurück</button>
+    <button id="now" type="button">Heute</button>
+    <button id="next" type="button">Weiter ›</button>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Tag</th><th>Fajr</th><th>Sonne</th><th>Dhuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr></thead><tbody id="week"></tbody></table></div>
+  <p class="note">Die Woche ist berechnet (auf IVWP abgestimmt, kann um 1 bis 2 Minuten abweichen). Für heute zeigt die Tafel oben die Zeiten direkt von ivwp.de, sobald sie abgerufen sind.</p>
+
+  <section class="panel" aria-labelledby="adh">
+    <h2 id="adh">Gebetsruf</h2>
+    <p class="note">Wähle eine Audiodatei mit dem Gebetsruf (MP3 oder M4A), z. B. die Tonspur, die du selbst gespeichert hast. Sie bleibt nur auf diesem Gerät. Der Ruf spielt zur Gebetszeit, solange die App offen ist und du nach dem Öffnen einmal „Gebetsruf aktivieren“ getippt hast.</p>
+    <label class="file" for="afile">Audiodatei wählen<input id="afile" type="file" accept="audio/*"></label>
+    <button id="atest" type="button">Probehören</button>
+    <div class="status" id="astat">Noch keine Datei gewählt.</div>
+    <div class="chk" id="achk"></div>
+  </section>
+
+  <details>
+    <summary>Feinabgleich der Berechnung</summary>
+    <p class="note">Gilt nur für berechnete Zeiten. Weicht eine Zeit von der Moschee ab, trage hier die Minuten ein (z. B. 2 oder -1). Wird auf diesem Gerät gespeichert.</p>
+    <div class="offs" id="offs"></div>
+    <button id="reset" type="button">Auf Standard zurücksetzen</button>
+  </details>
+</div>
+<div class="playing" id="playing" role="status"><span id="ptext">Gebetsruf</span><button id="stop" type="button">Stopp</button></div>
+<audio id="aud" preload="auto"></audio>
+<script>
+{
+// Gebetszeiten-Berechnung (angelehnt an PrayTimes.org-Algorithmus)
+const Calc = (() => {
+  const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+  const sin = d => Math.sin(rad(d)), cos = d => Math.cos(rad(d)), tan = d => Math.tan(rad(d));
+  const asin = x => deg(Math.asin(x)), acos = x => deg(Math.acos(x)), atan2 = (y, x) => deg(Math.atan2(y, x)), acot = x => deg(Math.atan(1 / x));
+  const fix = (a, b) => { a = a - b * Math.floor(a / b); return a < 0 ? a + b : a; };
+  function julian(y, m, d) {
+    if (m <= 2) { y -= 1; m += 12; }
+    const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+  }
+  function sunPos(jd) {
+    const D = jd - 2451545.0, g = fix(357.529 + 0.98560028 * D, 360), q = fix(280.459 + 0.98564736 * D, 360);
+    const L = fix(q + 1.915 * sin(g) + 0.020 * sin(2 * g), 360), e = 23.439 - 0.00000036 * D;
+    const RA = atan2(cos(e) * sin(L), cos(L)) / 15, eqt = q / 15 - fix(RA, 24), decl = asin(sin(e) * sin(L));
+    return { decl, eqt };
+  }
+  // Liefert Zeiten als Dezimalstunden (lokale Zeit)
+  function times(date, cfg) {
+    const y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
+    const tz = -new Date(y, m - 1, d, 12).getTimezoneOffset() / 60; // MEZ/MESZ automatisch
+    const jd = julian(y, m, d) - cfg.lng / (15 * 24);
+    const noonAt = t => { const { eqt } = sunPos(jd + t / 24); return fix(12 - eqt, 24); };
+    const sunAngle = (angle, t, ccw) => {
+      const { decl } = sunPos(jd + t / 24), noon = noonAt(t);
+      const x = (-sin(angle) - sin(decl) * sin(cfg.lat)) / (cos(decl) * cos(cfg.lat));
+      if (x < -1 || x > 1) return NaN; // Sonne erreicht den Winkel nicht (Sommernächte)
+      const T = acos(x) / 15;
+      return noon + (ccw ? -T : T);
+    };
+    const asrTime = (factor, t) => { const { decl } = sunPos(jd + t / 24); return sunAngle(-acot(factor + tan(Math.abs(cfg.lat - decl))), t); };
+    // zwei Iterationen für Genauigkeit
+    let t = { fajr: 5, sunrise: 6, dhuhr: 12, asr: 13, sunset: 18, isha: 18 };
+    for (let i = 0; i < 2; i++) {
+      const p = Object.fromEntries(Object.entries(t).map(([k, v]) => [k, v / 24]));
+      t = {
+        fajr: sunAngle(cfg.fajrAngle, t.fajr, true),
+        sunrise: sunAngle(0.833, t.sunrise, true),
+        dhuhr: noonAt(t.dhuhr),
+        asr: asrTime(cfg.asrFactor, t.asr),
+        sunset: sunAngle(0.833, t.sunset),
+        isha: sunAngle(cfg.ishaAngle, t.isha),
+      };
+    }
+    const tzAdj = tz - cfg.lng / 15;
+    for (const k in t) t[k] += tzAdj;
+    // Hohe Breitengrade: Nacht-Anteil (Winkel/60 der Nacht) als Obergrenze
+    const night = 24 - (t.sunset - t.sunrise);
+    const fajrMax = night * cfg.fajrAngle / 60, ishaMax = night * cfg.ishaAngle / 60;
+    if (isNaN(t.fajr) || t.sunrise - t.fajr > fajrMax) t.fajr = t.sunrise - fajrMax;
+    if (isNaN(t.isha) || t.isha - t.sunset > ishaMax) t.isha = t.sunset + ishaMax;
+    const out = { fajr: t.fajr, sunrise: t.sunrise, dhuhr: t.dhuhr, asr: t.asr, maghrib: t.sunset, isha: t.isha };
+    for (const k in out) out[k] += (cfg.offsets[k] || 0) / 60;
+    return out;
+  }
+  const fmt = h => { const mins = Math.round(h * 60); return String(Math.floor(mins / 60) % 24).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0'); };
+  return { times, fmt };
+})();
+
+
+const P=[
+  {k:'fajr',de:'Morgengebet',lat:'Fajr',ar:'الفجر'},
+  {k:'dhuhr',de:'Mittagsgebet',lat:'Dhuhr',ar:'الظهر'},
+  {k:'asr',de:'Nachmittagsgebet',lat:'Asr',ar:'العصر'},
+  {k:'maghrib',de:'Abendgebet',lat:'Maghrib',ar:'المغرب'},
+  {k:'isha',de:'Nachtgebet',lat:'Isha',ar:'العشاء'}];
+const KEYS=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
+const DEF={fajr:2,sunrise:-4,dhuhr:7,asr:7,maghrib:3.5,isha:1.5};
+const KEY='gebetszeiten-offsets-v1';
+let user={};try{user=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const cfg=()=>({lat:53.5511,lng:9.9937,fajrAngle:16,ishaAngle:18,asrFactor:1,offsets:Object.fromEntries(KEYS.map(k=>[k,DEF[k]+(+user[k]||0)]))});
+const MON=['Muharram','Safar','Rabi al-Awwal','Rabi al-Achir','Dschumada al-Ula','Dschumada al-Achira','Radschab','Schaban','Ramadan','Schawwal','Dhu l-Qada','Dhu l-Hiddscha'];
+const WD=['Al-Ahad','Al-Ithnain','Ath-Thulatha','Al-Arbia','Al-Chamis','Al-Dschumua','As-Sabt'];
+function hijri(d){
+  try{const parts=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);
+    const g=t=>+parts.find(p=>p.type===t).value.replace(/\D/g,'');
+    return WD[d.getDay()]+', '+g('day')+'. '+MON[g('month')-1]+' '+g('year')+' n. H.';}catch(e){return ''}
+}
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dayOnly=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const toDate=(day,h)=>new Date(day.getTime()+Math.round(h*60)*60000);
+const hhmm=/^([01]\d|2[0-3]):[0-5]\d$/;
+const fromHHMM=s=>{const [h,m]=s.split(':').map(Number);return h+m/60};
+// Von ivwp.de abgerufene Tage (Datum -> Zeiten), gefüllt aus der Datenbank
+const ivwp={};
+function timesFor(day){
+  const r=ivwp[iso(day)];
+  if(r&&KEYS.every(k=>typeof r[k]==='string'&&hhmm.test(r[k])))return {src:'ivwp',t:Object.fromEntries(KEYS.map(k=>[k,fromHHMM(r[k])]))};
+  return {src:'calc',t:Calc.times(day,cfg())};
+}
+$('rows').innerHTML=P.map(p=>`<div class="row" id="r-${p.k}"><div><div class="n">${p.de}</div><div class="s">${p.lat} · <span lang="ar">${p.ar}</span></div></div><div class="seg t"><span class="g">88:88</span><span class="v" id="t-${p.k}">--:--</span></div></div>`).join('');
+let cur={key:null};
+function tick(){
+  const now=new Date(),day=dayOnly(now);
+  $('clock').textContent=pad(now.getHours())+':'+pad(now.getMinutes());
+  const key=iso(day)+JSON.stringify(ivwp[iso(day)]||0)+JSON.stringify(user);
+  if(cur.key!==key){
+    cur.key=key;cur.today=timesFor(day);cur.tom=timesFor(addDays(day,1));
+    $('date').textContent=now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    $('hijri').textContent=hijri(now);
+    $('rise').textContent=Calc.fmt(cur.today.t.sunrise);
+    $('src').textContent=cur.today.src==='ivwp'?'ivwp.de':'berechnet';
+    $('srcnote').textContent=cur.today.src==='ivwp'?'':'Die Zeiten von ivwp.de für heute sind noch nicht abgerufen, daher berechnet.';
+    renderWeek();
+  }
+  let next=P.find(p=>toDate(day,cur.today.t[p.k])>now),nextAt,tomorrow=!next;
+  if(next)nextAt=toDate(day,cur.today.t[next.k]);else{next=P[0];nextAt=toDate(addDays(day,1),cur.tom.t.fajr)}
+  for(const p of P){
+    const useT=(tomorrow&&p.k==='fajr')?cur.tom.t:cur.today.t;
+    $('t-'+p.k).textContent=Calc.fmt(useT[p.k]);
+    $('r-'+p.k).classList.toggle('next',p===next);
+  }
+  const mins=Math.max(0,Math.ceil((nextAt-now)/60000));
+  $('cd').textContent='Nächstes Gebet: '+next.de+(tomorrow?' (morgen)':'')+' in '+Math.floor(mins/60)+' Std '+(mins%60)+' Min';
+}
+let weekOff=0;
+function renderWeek(){
+  const today=dayOnly(new Date()),mon=addDays(today,-((today.getDay()+6)%7)+weekOff*7);
+  const rows=[];
+  for(let i=0;i<7;i++){const d=addDays(mon,i),r=timesFor(d);
+    rows.push(`<tr class="${d.getTime()===today.getTime()?'today':''}"><td>${d.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')} ${d.getDate()}.${d.getMonth()+1}.</td>${KEYS.map(k=>'<td>'+Calc.fmt(r.t[k])+'</td>').join('')}</tr>`)}
+  $('week').innerHTML=rows.join('');
+}
+$('prev').onclick=()=>{weekOff--;renderWeek()};$('next').onclick=()=>{weekOff++;renderWeek()};$('now').onclick=()=>{weekOff=0;renderWeek()};
+const names={fajr:'Fajr',sunrise:'Sonnenaufgang',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'};
+function renderOffs(){$('offs').innerHTML=KEYS.map(k=>`<label for="o-${k}">${names[k]} (Min.)<input id="o-${k}" type="number" step="1" inputmode="numeric" value="${+user[k]||0}"></label>`).join('')}
+renderOffs();
+$('offs').addEventListener('input',e=>{const k=e.target.id.slice(2);user[k]=+e.target.value||0;try{localStorage.setItem(KEY,JSON.stringify(user))}catch(x){}tick()});
+$('reset').onclick=()=>{user={};try{localStorage.removeItem(KEY)}catch(x){}renderOffs();tick()};
+tick();setInterval(tick,1000);
+try{document.fonts.load('20px "DSEG7 Classic"').then(f=>{if(f.length)document.documentElement.classList.add('dseg')})}catch(e){}
+
+// ---- Gebetsruf ----
+const aud=$('aud');let armed=false,lastFired='',audioUrl='';
+const AKEY='gebetszeiten-adhan-v1';
+let aset={fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true};try{Object.assign(aset,JSON.parse(localStorage.getItem(AKEY)||'{}'))}catch(e){}
+$('achk').innerHTML=P.map(p=>`<label><input type="checkbox" id="a-${p.k}" ${aset[p.k]?'checked':''}>${p.de}</label>`).join('');
+$('achk').addEventListener('change',e=>{aset[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem(AKEY,JSON.stringify(aset))}catch(x){}});
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('gebetszeiten',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function saveFile(f){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction('f','readwrite');tx.objectStore('f').put({blob:f,name:f.name},'adhan');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function loadFile(){const db=await idb();return new Promise(res=>{const r=db.transaction('f').objectStore('f').get('adhan');r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
+function useFile(rec){if(!rec)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(rec.blob);aud.src=audioUrl;$('astat').textContent='Datei: '+rec.name}
+loadFile().then(useFile).catch(()=>{});
+$('afile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;useFile({blob:f,name:f.name});try{await saveFile(f)}catch(x){$('astat').textContent='Datei: '+f.name+' (konnte nicht dauerhaft gespeichert werden, nach Neuladen bitte neu wählen)'}});
+function showPlaying(t){$('ptext').textContent=t;$('playing').classList.add('show')}
+function play(t){if(!aud.src){$('astat').textContent='Bitte zuerst eine Audiodatei wählen.';return}aud.currentTime=0;aud.play().then(()=>showPlaying(t)).catch(()=>{$('astat').textContent='Ton wurde vom Browser blockiert. Tippe auf „Gebetsruf aktivieren“.';armed=false;$('arm').classList.remove('on');$('arm').textContent='Gebetsruf aktivieren'})}
+aud.addEventListener('ended',()=>$('playing').classList.remove('show'));
+$('stop').onclick=()=>{aud.pause();$('playing').classList.remove('show')};
+$('atest').onclick=()=>play('Gebetsruf (Probe)');
+$('arm').onclick=()=>{
+  if(armed){armed=false;$('arm').classList.remove('on');$('arm').textContent='Gebetsruf aktivieren';return}
+  if(!aud.src){$('astat').textContent='Bitte zuerst unten eine Audiodatei wählen.';$('adh').scrollIntoView({behavior:'smooth'});return}
+  aud.muted=true;aud.play().then(()=>{aud.pause();aud.currentTime=0;aud.muted=false;armed=true;$('arm').classList.add('on');$('arm').textContent='Gebetsruf aktiv ✓'}).catch(()=>{aud.muted=false;$('astat').textContent='Der Browser lässt keinen Ton zu.'})
+};
+setInterval(()=>{
+  if(!armed||!cur.today)return;const now=new Date(),day=dayOnly(now);
+  for(const p of P){if(!aset[p.k])continue;const at=toDate(day,cur.today.t[p.k]),id=iso(day)+p.k;
+    if(now>=at&&now-at<60000&&lastFired!==id){lastFired=id;play(p.de+' ('+p.lat+')')}}
+},1000);
+// IVWP-Zeiten aus ivwp.json (wird jede Nacht von einer GitHub Action von ivwp.de geholt)
+async function loadIvwp(){
+  try{
+    const r=await fetch('ivwp.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)return;
+    const data=await r.json();
+    for(const [k,v] of Object.entries(data.days||{}))ivwp[k]=v;
+    tick();
+  }catch(e){}
+}
+loadIvwp();setInterval(loadIvwp,60*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadIvwp()});
+}
+</script>
+</body>
+</html>
