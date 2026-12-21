@@ -141,7 +141,6 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
       <div class="foot"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f5b335"/><g stroke="#f5b335" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg> Sonnenaufgang <span id="rise">--:--</span> Uhr</span><span>· Quelle: <span id="src">ivwp.de</span></span></div>
     </section>
     <div class="src" id="srcnote"></div>
-    <div class="adhan" id="armwrap" hidden><button id="arm" type="button">Gebetsruf aktivieren</button></div>
   </section>
 
   <section class="view" id="v-kalender" aria-labelledby="mtitle" hidden>
@@ -191,8 +190,8 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
     <h2 class="vh" id="sh">EINSTELLUNGEN</h2>
     <section class="panel" aria-labelledby="adh">
       <h2 id="adh">Gebetsruf</h2>
-      <p class="note">Wähle eine Audiodatei mit dem Gebetsruf (MP3 oder M4A). Sie bleibt nur auf diesem Gerät. Der Ruf spielt zur Gebetszeit, solange die App offen ist und du nach dem Öffnen einmal „Gebetsruf aktivieren“ getippt hast (der Knopf erscheint dann auch auf der Startseite).</p>
-      <label class="file" for="afile">Audiodatei wählen<input id="afile" type="file" accept="audio/*"></label>
+      <p class="note">Wähle eine Audiodatei mit dem Gebetsruf (MP3 oder M4A). Sie bleibt nur auf diesem Gerät. Der Ruf spielt zur Gebetszeit, solange die App offen ist und du nach dem Öffnen einmal „Gebetsruf aktivieren“ getippt hast.</p>
+      <label class="file" for="afile">Audiodatei wählen<input id="afile" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.caf,.ogg,.opus,.mp4"></label>
       <button id="atest" type="button">Probehören</button>
       <button id="arm2" type="button">Gebetsruf aktivieren</button>
       <div class="status" id="astat">Noch keine Datei gewählt.</div>
@@ -476,7 +475,7 @@ $('achk').addEventListener('change',e=>{aset[e.target.id.slice(2)]=e.target.chec
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('gebetszeiten',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function saveFile(f){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction('f','readwrite');tx.objectStore('f').put({blob:f,name:f.name},'adhan');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
 async function loadFile(){const db=await idb();return new Promise(res=>{const r=db.transaction('f').objectStore('f').get('adhan');r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
-function setArmUI(){for(const b of [$('arm'),$('arm2')]){b.classList.toggle('on',armed);b.textContent=armed?'Gebetsruf aktiv ✓':'Gebetsruf aktivieren'}$('armwrap').hidden=!aud.src}
+function setArmUI(){const b=$('arm2');b.classList.toggle('on',armed);b.textContent=armed?'Gebetsruf aktiv ✓':'Gebetsruf aktivieren'}
 function useFile(rec){if(!rec)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(rec.blob);aud.src=audioUrl;$('astat').textContent='Datei: '+rec.name;setArmUI()}
 loadFile().then(useFile).catch(()=>{});
 $('afile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;useFile({blob:f,name:f.name});try{await saveFile(f)}catch(x){$('astat').textContent='Datei: '+f.name+' (konnte nicht dauerhaft gespeichert werden, nach Neuladen bitte neu wählen)'}});
@@ -490,7 +489,7 @@ function toggleArm(){
   if(!aud.src){$('astat').textContent='Bitte zuerst eine Audiodatei wählen.';location.hash='#einstellungen';return}
   aud.muted=true;aud.play().then(()=>{aud.pause();aud.currentTime=0;aud.muted=false;armed=true;setArmUI()}).catch(()=>{aud.muted=false;$('astat').textContent='Der Browser lässt keinen Ton zu.'})
 }
-$('arm').onclick=toggleArm;$('arm2').onclick=toggleArm;
+$('arm2').onclick=toggleArm;
 setInterval(()=>{
   if(!armed||!cur.today)return;const now=new Date(),day=dayOnly(now);
   for(const p of P){if(!aset[p.k])continue;const at=toDate(day,cur.today.t[p.k]),id=iso(day)+p.k;
