@@ -79,47 +79,145 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .playing{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#0e2618;border:1px solid var(--green);color:var(--green);border-radius:14px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:12px;z-index:5;max-width:calc(100% - 24px)}
 .playing.show{display:flex}
 @media(max-width:380px){th,td{padding:8px 3px;font-size:13px}}
+/* Menü und Ansichten */
+.wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.view[hidden]{display:none}
+.tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;padding:6px;background:#161a21ee;border:1px solid var(--edge);border-radius:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:4;width:min(440px,calc(100% - 24px))}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:16px;color:var(--mute);text-decoration:none;font-size:12px}
+.tabbar a svg{width:24px;height:24px}
+.tabbar a[aria-current=page]{color:var(--gold);background:#242a33}
+.tabbar a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.vh{color:var(--gold);font-size:clamp(20px,5.5vw,26px);letter-spacing:.1em;font-weight:700;text-align:center;margin:0 0 16px;text-shadow:0 0 14px #f5b33544}
+/* Kalender */
+.mnav{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:8px 0 12px;background:var(--bg)}
+.mnav h2{margin:0;text-align:center;font-size:20px}
+.mnav button{width:48px;padding:0;font-size:22px}
+.days{display:grid;gap:10px}
+.day{background:#11141a;border:1px solid var(--edge);border-radius:16px;padding:12px}
+.day.today{border:2px solid var(--gold);box-shadow:0 0 18px #f5b33530}
+.dh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.dn{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--card);border:1px solid var(--edge);font-size:20px;font-weight:700}
+.day.today .dn{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.dw{flex:1;font-weight:500}
+.dw small{display:block;color:var(--gold);font-weight:400;font-size:13px}
+.cnt{color:var(--mute);font-variant-numeric:tabular-nums}
+.cnt.full{color:var(--green);font-weight:700}
+.pr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pb{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:76px;padding:6px 2px;border-radius:12px;border:1px solid var(--edge);background:var(--card);color:var(--ink);font-size:13px}
+.pb .tm{font-family:'DSEG7 Classic',ui-monospace,monospace;color:var(--led);font-size:clamp(11px,3.2vw,15px)}
+.pb .ck{width:22px;height:22px;border-radius:50%;border:2px solid #5a606b;display:grid;place-items:center}
+.pb .ck svg{width:14px;height:14px;display:none}
+.pb[aria-pressed=true]{border-color:var(--green);background:#0e2618}
+.pb[aria-pressed=true] .ck{border-color:var(--green);background:var(--green)}
+.pb[aria-pressed=true] .ck svg{display:block}
+.pb:disabled{cursor:default;opacity:.75}
+.pb:disabled .ck{border-style:dashed;border-color:#3a3f48}
+.stats{color:var(--mute);font-size:14px;text-align:center;margin:12px 0 0}
+/* Qibla */
+.compass{position:relative;width:min(340px,86vw);aspect-ratio:1;margin:8px auto 18px}
+.compass svg{width:100%;height:100%;display:block}
+#dial{transition:transform .15s linear}
+.qstate{text-align:center;border:1px solid var(--edge);background:#11141a;border-radius:14px;padding:14px;margin-top:8px}
+.qstate.ok{border-color:var(--green);background:#0e2618;color:var(--green)}
+.qstate b{display:block;font-size:18px;margin-bottom:2px}
+.qinfo{text-align:center;color:var(--mute);margin-top:12px}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+/* Einstellungen */
+.panel .file,.panel>button{margin:4px 4px 4px 0}
+.offs input{width:100%}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <section class="board" aria-label="Anzeigetafel">
-    <h1>GEBETSZEITEN HAMBURG</h1>
-    <div class="date" id="date"></div>
-    <div class="date" id="hijri"></div>
-    <div class="clockbox"><div class="seg clock"><span class="g">88:88</span><span class="v" id="clock">--:--</span></div></div>
-    <div class="rows" id="rows"></div>
-    <div class="cd" id="cd"></div>
-    <div class="foot"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f5b335"/><g stroke="#f5b335" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg> Sonnenaufgang <span id="rise">--:--</span> Uhr</span><span>· Quelle: <span id="src">ivwp.de</span></span></div>
-  </section>
-  <div class="src" id="srcnote"></div>
-  <div class="adhan"><button id="arm" type="button">Gebetsruf aktivieren</button></div>
-
-  <h2>Woche</h2>
-  <div class="nav">
-    <button id="prev" type="button">‹ Zurück</button>
-    <button id="now" type="button">Heute</button>
-    <button id="next" type="button">Weiter ›</button>
-  </div>
-  <div class="scroll"><table><thead><tr><th>Tag</th><th>Fajr</th><th>Sonne</th><th>Dhuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr></thead><tbody id="week"></tbody></table></div>
-  <p class="note">Die Woche ist berechnet (auf IVWP abgestimmt, kann um 1 bis 2 Minuten abweichen). Für heute zeigt die Tafel oben die Zeiten direkt von ivwp.de, sobald sie abgerufen sind.</p>
-
-  <section class="panel" aria-labelledby="adh">
-    <h2 id="adh">Gebetsruf</h2>
-    <p class="note">Wähle eine Audiodatei mit dem Gebetsruf (MP3 oder M4A), z. B. die Tonspur, die du selbst gespeichert hast. Sie bleibt nur auf diesem Gerät. Der Ruf spielt zur Gebetszeit, solange die App offen ist und du nach dem Öffnen einmal „Gebetsruf aktivieren“ getippt hast.</p>
-    <label class="file" for="afile">Audiodatei wählen<input id="afile" type="file" accept="audio/*"></label>
-    <button id="atest" type="button">Probehören</button>
-    <div class="status" id="astat">Noch keine Datei gewählt.</div>
-    <div class="chk" id="achk"></div>
+  <main>
+  <section class="view" id="v-home" aria-label="Gebetszeiten">
+    <section class="board" aria-label="Anzeigetafel">
+      <h1>GEBETSZEITEN HAMBURG</h1>
+      <div class="date" id="date"></div>
+      <div class="date" id="hijri"></div>
+      <div class="clockbox"><div class="seg clock"><span class="g">88:88</span><span class="v" id="clock">--:--</span></div></div>
+      <div class="rows" id="rows"></div>
+      <div class="cd" id="cd"></div>
+      <div class="foot"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f5b335"/><g stroke="#f5b335" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg> Sonnenaufgang <span id="rise">--:--</span> Uhr</span><span>· Quelle: <span id="src">ivwp.de</span></span></div>
+    </section>
+    <div class="src" id="srcnote"></div>
+    <div class="adhan" id="armwrap" hidden><button id="arm" type="button">Gebetsruf aktivieren</button></div>
   </section>
 
-  <details>
-    <summary>Feinabgleich der Berechnung</summary>
-    <p class="note">Gilt nur für berechnete Zeiten. Weicht eine Zeit von der Moschee ab, trage hier die Minuten ein (z. B. 2 oder -1). Wird auf diesem Gerät gespeichert.</p>
-    <div class="offs" id="offs"></div>
-    <button id="reset" type="button">Auf Standard zurücksetzen</button>
-  </details>
+  <section class="view" id="v-kalender" aria-labelledby="mtitle" hidden>
+    <div class="mnav">
+      <button id="mprev" type="button" aria-label="Voriger Monat">‹</button>
+      <h2 id="mtitle"></h2>
+      <button id="mnext" type="button" aria-label="Nächster Monat">›</button>
+    </div>
+    <div class="days" id="days"></div>
+    <p class="stats" id="mstats"></p>
+    <p class="note">Tippe auf ein Gebet, um es als verrichtet abzuhaken. Die Häkchen bleiben nur auf diesem Gerät gespeichert. Zeiten von ivwp.de, wo abgerufen, sonst berechnet.</p>
+  </section>
+
+  <section class="view" id="v-qibla" aria-labelledby="qh" hidden>
+    <h2 class="vh" id="qh">GEBETSRICHTUNG</h2>
+    <div class="compass">
+      <svg viewBox="-110 -110 220 220" role="img" aria-label="Kompass mit Richtung zur Kaaba">
+        <polygon points="0,-108 -6,-98 6,-98" fill="var(--gold)"/>
+        <g id="dial">
+          <circle r="100" fill="#050506" stroke="var(--edge)" stroke-width="2"/>
+          <g id="ticks"></g>
+          <g font-family="Roboto,sans-serif" font-size="12" text-anchor="middle" fill="var(--mute)">
+            <text y="-74" fill="var(--red)" font-weight="700">N</text><text x="78" y="4">O</text><text y="82">S</text><text x="-78" y="4">W</text>
+          </g>
+          <g id="kaaba">
+            <line x1="0" y1="-30" x2="0" y2="-64" stroke="var(--gold)" stroke-width="2"/>
+            <g id="kicon"><circle cy="-80" r="13" fill="#11141a" stroke="var(--gold)" stroke-width="2"/>
+            <rect x="-6.5" y="-86" width="13" height="12" rx="1" fill="#1a1205" stroke="var(--gold)" stroke-width="1.5"/>
+            <line x1="-6.5" y1="-82" x2="6.5" y2="-82" stroke="var(--gold)" stroke-width="1.5"/></g>
+          </g>
+        </g>
+        <circle r="28" fill="#11141a" stroke="var(--edge)" stroke-width="2" id="hub"/>
+        <path id="hubok" d="M-9 0l6 6 12-12" fill="none" stroke="var(--green)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" visibility="hidden"/>
+        <text id="hubtxt" y="5" text-anchor="middle" font-size="13" fill="var(--mute)" font-family="Roboto,sans-serif"></text>
+      </svg>
+    </div>
+    <div class="qstate" id="qstate" role="status"></div>
+    <div class="qinfo" id="qinfo"></div>
+    <div class="qbtns">
+      <button id="qstart" type="button">Kompass starten</button>
+      <button id="qloc" type="button">Meinen Standort verwenden</button>
+    </div>
+    <p class="note">Halte das Handy flach. Die goldene Spitze oben zeigt, wohin die Oberkante deines Handys zeigt. Drehe dich, bis die Kaaba oben steht. Metall und Magnete in der Nähe können den Kompass stören.</p>
+  </section>
+
+  <section class="view" id="v-einstellungen" aria-labelledby="sh" hidden>
+    <h2 class="vh" id="sh">EINSTELLUNGEN</h2>
+    <section class="panel" aria-labelledby="adh">
+      <h2 id="adh">Gebetsruf</h2>
+      <p class="note">Wähle eine Audiodatei mit dem Gebetsruf (MP3 oder M4A). Sie bleibt nur auf diesem Gerät. Der Ruf spielt zur Gebetszeit, solange die App offen ist und du nach dem Öffnen einmal „Gebetsruf aktivieren“ getippt hast (der Knopf erscheint dann auch auf der Startseite).</p>
+      <label class="file" for="afile">Audiodatei wählen<input id="afile" type="file" accept="audio/*"></label>
+      <button id="atest" type="button">Probehören</button>
+      <button id="arm2" type="button">Gebetsruf aktivieren</button>
+      <div class="status" id="astat">Noch keine Datei gewählt.</div>
+      <div class="chk" id="achk"></div>
+    </section>
+    <section class="panel" aria-labelledby="oh">
+      <h2 id="oh">Feinabgleich der Berechnung</h2>
+      <p class="note">Gilt nur für berechnete Zeiten. Weicht eine Zeit von der Moschee ab, trage hier die Minuten ein (z. B. 2 oder -1). Wird auf diesem Gerät gespeichert.</p>
+      <div class="offs" id="offs"></div>
+      <button id="reset" type="button">Auf Standard zurücksetzen</button>
+    </section>
+    <section class="panel" aria-labelledby="ih">
+      <h2 id="ih">Über die App</h2>
+      <p class="note">Die Zeiten für heute kommen von ivwp.de und werden jede Nacht automatisch abgerufen. Für andere Tage berechnet die App die Zeiten selbst (auf IVWP abgestimmt, kann um 1 bis 2 Minuten abweichen). Hidschri-Datum nach Umm al-Qura.</p>
+      <p class="note" id="upd"></p>
+    </section>
+  </section>
+  </main>
 </div>
+<nav class="tabbar" aria-label="Menü">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#kalender" data-v="kalender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg>Kalender</a>
+  <a href="#qibla" data-v="qibla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Qibla</a>
+  <a href="#einstellungen" data-v="einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Einstellungen</a>
+</nav>
 <div class="playing" id="playing" role="status"><span id="ptext">Gebetsruf</span><button id="stop" type="button">Stopp</button></div>
 <audio id="aud" preload="auto"></audio>
 <script>
@@ -184,6 +282,7 @@ const Calc = (() => {
 })();
 
 
+
 const P=[
   {k:'fajr',de:'Morgengebet',lat:'Fajr',ar:'الفجر'},
   {k:'dhuhr',de:'Mittagsgebet',lat:'Dhuhr',ar:'الظهر'},
@@ -192,9 +291,11 @@ const P=[
   {k:'isha',de:'Nachtgebet',lat:'Isha',ar:'العشاء'}];
 const KEYS=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
 const DEF={fajr:2,sunrise:-4,dhuhr:7,asr:7,maghrib:3.5,isha:1.5};
+const HOME={lat:53.5511,lng:9.9937};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const KEY='gebetszeiten-offsets-v1';
-let user={};try{user=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-const cfg=()=>({lat:53.5511,lng:9.9937,fajrAngle:16,ishaAngle:18,asrFactor:1,offsets:Object.fromEntries(KEYS.map(k=>[k,DEF[k]+(+user[k]||0)]))});
+let user=store.get(KEY,{});
+const cfg=()=>({lat:HOME.lat,lng:HOME.lng,fajrAngle:16,ishaAngle:18,asrFactor:1,offsets:Object.fromEntries(KEYS.map(k=>[k,DEF[k]+(+user[k]||0)]))});
 const MON=['Muharram','Safar','Rabi al-Awwal','Rabi al-Achir','Dschumada al-Ula','Dschumada al-Achira','Radschab','Schaban','Ramadan','Schawwal','Dhu l-Qada','Dhu l-Hiddscha'];
 const WD=['Al-Ahad','Al-Ithnain','Ath-Thulatha','Al-Arbia','Al-Chamis','Al-Dschumua','As-Sabt'];
 function hijri(d){
@@ -210,13 +311,31 @@ const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const toDate=(day,h)=>new Date(day.getTime()+Math.round(h*60)*60000);
 const hhmm=/^([01]\d|2[0-3]):[0-5]\d$/;
 const fromHHMM=s=>{const [h,m]=s.split(':').map(Number);return h+m/60};
-// Von ivwp.de abgerufene Tage (Datum -> Zeiten), gefüllt aus der Datenbank
-const ivwp={};
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#06140c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+// Von ivwp.de abgerufene Tage (Datum -> Zeiten), aus ivwp.json
+const ivwp={};let ivwpUpdated='';
 function timesFor(day){
   const r=ivwp[iso(day)];
   if(r&&KEYS.every(k=>typeof r[k]==='string'&&hhmm.test(r[k])))return {src:'ivwp',t:Object.fromEntries(KEYS.map(k=>[k,fromHHMM(r[k])]))};
   return {src:'calc',t:Calc.times(day,cfg())};
 }
+
+// ---- Ansichten / Menü ----
+const VIEWS=['home','kalender','qibla','einstellungen'];
+let view='home';
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  view=v;
+  for(const x of VIEWS)$('v-'+x).hidden=x!==v;
+  document.querySelectorAll('.tabbar a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='kalender')renderCal();
+  if(v==='qibla')renderQibla();
+  window.scrollTo(0,0);
+  if(v==='kalender')scrollToToday();
+}
+window.addEventListener('hashchange',route);
+
+// ---- Home: Anzeigetafel ----
 $('rows').innerHTML=P.map(p=>`<div class="row" id="r-${p.k}"><div><div class="n">${p.de}</div><div class="s">${p.lat} · <span lang="ar">${p.ar}</span></div></div><div class="seg t"><span class="g">88:88</span><span class="v" id="t-${p.k}">--:--</span></div></div>`).join('');
 let cur={key:null};
 function tick(){
@@ -224,13 +343,15 @@ function tick(){
   $('clock').textContent=pad(now.getHours())+':'+pad(now.getMinutes());
   const key=iso(day)+JSON.stringify(ivwp[iso(day)]||0)+JSON.stringify(user);
   if(cur.key!==key){
+    const dayChanged=!cur.key||cur.key.slice(0,10)!==key.slice(0,10);
     cur.key=key;cur.today=timesFor(day);cur.tom=timesFor(addDays(day,1));
     $('date').textContent=now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
     $('hijri').textContent=hijri(now);
     $('rise').textContent=Calc.fmt(cur.today.t.sunrise);
     $('src').textContent=cur.today.src==='ivwp'?'ivwp.de':'berechnet';
     $('srcnote').textContent=cur.today.src==='ivwp'?'':'Die Zeiten von ivwp.de für heute sind noch nicht abgerufen, daher berechnet.';
-    renderWeek();
+    if(dayChanged)calMonth=new Date(day.getFullYear(),day.getMonth(),1);
+    if(view==='kalender')renderCal();
   }
   let next=P.find(p=>toDate(day,cur.today.t[p.k])>now),nextAt,tomorrow=!next;
   if(next)nextAt=toDate(day,cur.today.t[next.k]);else{next=P[0];nextAt=toDate(addDays(day,1),cur.tom.t.fajr)}
@@ -242,62 +363,154 @@ function tick(){
   const mins=Math.max(0,Math.ceil((nextAt-now)/60000));
   $('cd').textContent='Nächstes Gebet: '+next.de+(tomorrow?' (morgen)':'')+' in '+Math.floor(mins/60)+' Std '+(mins%60)+' Min';
 }
-let weekOff=0;
-function renderWeek(){
-  const today=dayOnly(new Date()),mon=addDays(today,-((today.getDay()+6)%7)+weekOff*7);
-  const rows=[];
-  for(let i=0;i<7;i++){const d=addDays(mon,i),r=timesFor(d);
-    rows.push(`<tr class="${d.getTime()===today.getTime()?'today':''}"><td>${d.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')} ${d.getDate()}.${d.getMonth()+1}.</td>${KEYS.map(k=>'<td>'+Calc.fmt(r.t[k])+'</td>').join('')}</tr>`)}
-  $('week').innerHTML=rows.join('');
+
+// ---- Kalender mit verrichteten Gebeten ----
+const DKEY='gebetszeiten-verrichtet-v1';
+let done=store.get(DKEY,{});
+let calMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+function renderCal(){
+  const today=dayOnly(new Date()),now=new Date();
+  const y=calMonth.getFullYear(),m=calMonth.getMonth(),n=new Date(y,m+1,0).getDate();
+  $('mtitle').textContent=calMonth.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
+  let html='',sum=0,possible=0;
+  for(let i=1;i<=n;i++){
+    const d=new Date(y,m,i),id=iso(d),r=timesFor(d),dd=done[id]||[],isToday=d.getTime()===today.getTime();
+    const cnt=P.filter(p=>dd.includes(p.k)).length;
+    html+=`<div class="day${isToday?' today':''}" id="d-${id}"><div class="dh"><div class="dn">${i}</div><div class="dw">${d.toLocaleDateString('de-DE',{weekday:'long'})}${isToday?'<small>Heute</small>':''}</div><div class="cnt${cnt===5?' full':''}">${cnt}/5</div></div><div class="pr">`;
+    for(const p of P){
+      const at=toDate(d,r.t[p.k]),future=at>now,on=dd.includes(p.k);
+      if(!future){possible++;if(on)sum++}
+      html+=`<button type="button" class="pb" data-d="${id}" data-k="${p.k}" aria-pressed="${on}" ${future&&!on?'disabled':''} aria-label="${p.lat} ${Calc.fmt(r.t[p.k])}${on?' verrichtet':''}"><span>${p.lat}</span><span class="tm">${Calc.fmt(r.t[p.k])}</span><span class="ck">${CHECK}</span></button>`;
+    }
+    html+='</div></div>';
+  }
+  $('days').innerHTML=html;
+  $('mstats').textContent=possible?`In diesem Monat ${sum} von ${possible} fälligen Gebeten verrichtet.`:'';
 }
-$('prev').onclick=()=>{weekOff--;renderWeek()};$('next').onclick=()=>{weekOff++;renderWeek()};$('now').onclick=()=>{weekOff=0;renderWeek()};
+function scrollToToday(){const el=$('d-'+iso(new Date()));if(el&&!$('v-kalender').hidden)requestAnimationFrame(()=>el.scrollIntoView({block:'center'}))}
+$('days').addEventListener('click',e=>{
+  const b=e.target.closest('.pb');if(!b||b.disabled)return;
+  const {d,k}=b.dataset,list=done[d]||[];
+  done[d]=list.includes(k)?list.filter(x=>x!==k):[...list,k];
+  if(!done[d].length)delete done[d];
+  store.set(DKEY,done);
+  const y=window.scrollY;renderCal();window.scrollTo(0,y);
+});
+$('mprev').onclick=()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()-1,1);renderCal();window.scrollTo(0,0)};
+$('mnext').onclick=()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+1,1);renderCal();window.scrollTo(0,0)};
+
+// ---- Qibla ----
+const KAABA={lat:21.4225,lng:39.8262};
+let qpos=store.get('gebetszeiten-ort-v1',null)||{...HOME,name:'Hamburg'};
+let heading=null,compassOn=false;
+const rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI;
+function bearing(a,b){const y=Math.sin(rad(b.lng-a.lng))*Math.cos(rad(b.lat)),x=Math.cos(rad(a.lat))*Math.sin(rad(b.lat))-Math.sin(rad(a.lat))*Math.cos(rad(b.lat))*Math.cos(rad(b.lng-a.lng));return (deg(Math.atan2(y,x))+360)%360}
+function dist(a,b){const h=Math.sin(rad(b.lat-a.lat)/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(rad(b.lng-a.lng)/2)**2;return 6371*2*Math.asin(Math.sqrt(h))}
+const DIRS=['Nord','Nordost','Ost','Südost','Süd','Südwest','West','Nordwest'];
+$('ticks').innerHTML=Array.from({length:72},(_,i)=>{const a=i*5,l=a%90===0?12:a%30===0?8:4;return `<line x1="0" y1="-98" x2="0" y2="${-98+l}" stroke="${a%30===0?'#6b717c':'#3a3f48'}" stroke-width="${a%30===0?1.6:1}" transform="rotate(${a})"/>`}).join('');
+function renderQibla(){
+  const q=bearing(qpos,KAABA);
+  $('kaaba').setAttribute('transform',`rotate(${q.toFixed(1)})`);$('kicon').setAttribute('transform',`rotate(${(-q).toFixed(1)} 0 -80)`);
+  $('qinfo').textContent=`${Math.round(q)}° ${DIRS[Math.round(q/45)%8]} · ${Math.round(dist(qpos,KAABA)).toLocaleString('de-DE')} km bis Mekka · Standort: ${qpos.name}`;
+  const st=$('qstate');
+  if(heading==null){
+    $('dial').style.transform='';$('hubok').setAttribute('visibility','hidden');$('hubtxt').textContent='Qibla';$('hub').setAttribute('stroke','var(--edge)');
+    st.className='qstate';
+    st.innerHTML=compassOn?'<b>Warte auf Kompass …</b>Bewege das Handy kurz in einer Acht.':'<b>Kompass aus</b>Tippe auf „Kompass starten“. Ohne Kompass gilt: Norden ist oben, die Kaaba zeigt die Richtung.';
+    return;
+  }
+  $('dial').style.transform=`rotate(${-heading}deg)`;
+  const diff=((q-heading+540)%360)-180,ok=Math.abs(diff)<=5;
+  $('hubok').setAttribute('visibility',ok?'visible':'hidden');$('hubtxt').textContent=ok?'':Math.abs(Math.round(diff))+'°';
+  $('hub').setAttribute('stroke',ok?'var(--green)':'var(--edge)');
+  st.className='qstate'+(ok?' ok':'');
+  st.innerHTML=ok?'<b>Du bist ausgerichtet</b>Die Oberkante deines Handys zeigt zur Qibla.':`<b>Drehe dich ${diff>0?'nach rechts':'nach links'}</b>noch ${Math.abs(Math.round(diff))}°`;
+}
+let lastQ=0;
+function onOrient(e){
+  let h=null;
+  if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;
+  else if(e.absolute&&typeof e.alpha==='number')h=360-e.alpha;
+  if(h==null)return;
+  const so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+  heading=(h+so+360)%360;
+  const t=performance.now();if(t-lastQ>80&&view==='qibla'){lastQ=t;renderQibla()}
+}
+$('qstart').onclick=async()=>{
+  try{
+    if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+      const r=await DeviceOrientationEvent.requestPermission();
+      if(r!=='granted'){$('qstate').innerHTML='<b>Kein Zugriff auf den Kompass</b>Bitte in Safari „Bewegung & Ausrichtung“ erlauben.';return}
+    }
+    if('ondeviceorientationabsolute' in window)window.addEventListener('deviceorientationabsolute',onOrient);
+    else window.addEventListener('deviceorientation',onOrient);
+    compassOn=true;$('qstart').hidden=true;renderQibla();
+    setTimeout(()=>{if(heading==null&&view==='qibla')$('qstate').innerHTML='<b>Kein Kompass gefunden</b>Dieses Gerät liefert keine Himmelsrichtung. Die Kaaba-Markierung gilt, wenn Norden oben ist.'},4000);
+  }catch(e){$('qstate').innerHTML='<b>Kompass nicht verfügbar</b>'}
+};
+$('qloc').onclick=()=>{
+  if(!navigator.geolocation){$('qinfo').textContent='Standort nicht verfügbar.';return}
+  $('qloc').textContent='Suche Standort …';
+  navigator.geolocation.getCurrentPosition(p=>{
+    qpos={lat:p.coords.latitude,lng:p.coords.longitude,name:'aktueller Ort'};store.set('gebetszeiten-ort-v1',qpos);
+    $('qloc').textContent='Standort aktualisieren';renderQibla();
+  },()=>{$('qloc').textContent='Meinen Standort verwenden';$('qinfo').textContent='Standort wurde nicht freigegeben, es gilt Hamburg.'},{enableHighAccuracy:false,timeout:15000});
+};
+
+// ---- Einstellungen: Feinabgleich ----
 const names={fajr:'Fajr',sunrise:'Sonnenaufgang',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'};
 function renderOffs(){$('offs').innerHTML=KEYS.map(k=>`<label for="o-${k}">${names[k]} (Min.)<input id="o-${k}" type="number" step="1" inputmode="numeric" value="${+user[k]||0}"></label>`).join('')}
 renderOffs();
-$('offs').addEventListener('input',e=>{const k=e.target.id.slice(2);user[k]=+e.target.value||0;try{localStorage.setItem(KEY,JSON.stringify(user))}catch(x){}tick()});
+$('offs').addEventListener('input',e=>{const k=e.target.id.slice(2);user[k]=+e.target.value||0;store.set(KEY,user);tick()});
 $('reset').onclick=()=>{user={};try{localStorage.removeItem(KEY)}catch(x){}renderOffs();tick()};
+calMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 tick();setInterval(tick,1000);
 try{document.fonts.load('20px "DSEG7 Classic"').then(f=>{if(f.length)document.documentElement.classList.add('dseg')})}catch(e){}
 
 // ---- Gebetsruf ----
 const aud=$('aud');let armed=false,lastFired='',audioUrl='';
 const AKEY='gebetszeiten-adhan-v1';
-let aset={fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true};try{Object.assign(aset,JSON.parse(localStorage.getItem(AKEY)||'{}'))}catch(e){}
+let aset={fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true};Object.assign(aset,store.get(AKEY,{}));
 $('achk').innerHTML=P.map(p=>`<label><input type="checkbox" id="a-${p.k}" ${aset[p.k]?'checked':''}>${p.de}</label>`).join('');
-$('achk').addEventListener('change',e=>{aset[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem(AKEY,JSON.stringify(aset))}catch(x){}});
+$('achk').addEventListener('change',e=>{aset[e.target.id.slice(2)]=e.target.checked;store.set(AKEY,aset)});
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('gebetszeiten',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function saveFile(f){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction('f','readwrite');tx.objectStore('f').put({blob:f,name:f.name},'adhan');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
 async function loadFile(){const db=await idb();return new Promise(res=>{const r=db.transaction('f').objectStore('f').get('adhan');r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
-function useFile(rec){if(!rec)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(rec.blob);aud.src=audioUrl;$('astat').textContent='Datei: '+rec.name}
+function setArmUI(){for(const b of [$('arm'),$('arm2')]){b.classList.toggle('on',armed);b.textContent=armed?'Gebetsruf aktiv ✓':'Gebetsruf aktivieren'}$('armwrap').hidden=!aud.src}
+function useFile(rec){if(!rec)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(rec.blob);aud.src=audioUrl;$('astat').textContent='Datei: '+rec.name;setArmUI()}
 loadFile().then(useFile).catch(()=>{});
 $('afile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;useFile({blob:f,name:f.name});try{await saveFile(f)}catch(x){$('astat').textContent='Datei: '+f.name+' (konnte nicht dauerhaft gespeichert werden, nach Neuladen bitte neu wählen)'}});
 function showPlaying(t){$('ptext').textContent=t;$('playing').classList.add('show')}
-function play(t){if(!aud.src){$('astat').textContent='Bitte zuerst eine Audiodatei wählen.';return}aud.currentTime=0;aud.play().then(()=>showPlaying(t)).catch(()=>{$('astat').textContent='Ton wurde vom Browser blockiert. Tippe auf „Gebetsruf aktivieren“.';armed=false;$('arm').classList.remove('on');$('arm').textContent='Gebetsruf aktivieren'})}
+function play(t){if(!aud.src){$('astat').textContent='Bitte zuerst eine Audiodatei wählen.';return}aud.currentTime=0;aud.play().then(()=>showPlaying(t)).catch(()=>{$('astat').textContent='Ton wurde vom Browser blockiert. Tippe auf „Gebetsruf aktivieren“.';armed=false;setArmUI()})}
 aud.addEventListener('ended',()=>$('playing').classList.remove('show'));
 $('stop').onclick=()=>{aud.pause();$('playing').classList.remove('show')};
 $('atest').onclick=()=>play('Gebetsruf (Probe)');
-$('arm').onclick=()=>{
-  if(armed){armed=false;$('arm').classList.remove('on');$('arm').textContent='Gebetsruf aktivieren';return}
-  if(!aud.src){$('astat').textContent='Bitte zuerst unten eine Audiodatei wählen.';$('adh').scrollIntoView({behavior:'smooth'});return}
-  aud.muted=true;aud.play().then(()=>{aud.pause();aud.currentTime=0;aud.muted=false;armed=true;$('arm').classList.add('on');$('arm').textContent='Gebetsruf aktiv ✓'}).catch(()=>{aud.muted=false;$('astat').textContent='Der Browser lässt keinen Ton zu.'})
-};
+function toggleArm(){
+  if(armed){armed=false;setArmUI();return}
+  if(!aud.src){$('astat').textContent='Bitte zuerst eine Audiodatei wählen.';location.hash='#einstellungen';return}
+  aud.muted=true;aud.play().then(()=>{aud.pause();aud.currentTime=0;aud.muted=false;armed=true;setArmUI()}).catch(()=>{aud.muted=false;$('astat').textContent='Der Browser lässt keinen Ton zu.'})
+}
+$('arm').onclick=toggleArm;$('arm2').onclick=toggleArm;
 setInterval(()=>{
   if(!armed||!cur.today)return;const now=new Date(),day=dayOnly(now);
   for(const p of P){if(!aset[p.k])continue;const at=toDate(day,cur.today.t[p.k]),id=iso(day)+p.k;
     if(now>=at&&now-at<60000&&lastFired!==id){lastFired=id;play(p.de+' ('+p.lat+')')}}
 },1000);
-// IVWP-Zeiten aus ivwp.json (wird jede Nacht von einer GitHub Action von ivwp.de geholt)
+
+// ---- IVWP-Zeiten aus ivwp.json (jede Nacht per GitHub Action von ivwp.de geholt) ----
 async function loadIvwp(){
   try{
     const r=await fetch('ivwp.json?t='+Date.now(),{cache:'no-store'});
     if(!r.ok)return;
     const data=await r.json();
     for(const [k,v] of Object.entries(data.days||{}))ivwp[k]=v;
-    tick();
+    if(data.updated)$('upd').textContent='Zuletzt von ivwp.de abgerufen: '+new Date(data.updated).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})+' Uhr';
+    cur.key=null;tick();
   }catch(e){}
 }
 loadIvwp();setInterval(loadIvwp,60*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadIvwp()});
+route();
 }
 </script>
 </body>
