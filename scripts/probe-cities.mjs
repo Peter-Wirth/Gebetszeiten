@@ -71,6 +71,8 @@ async function probeIvwp(name, st) {
   return { result: sawError ? 'error' : 'none' };
 }
 
+// Diyanet schreibt manche Städte anders; Leer fehlt dort, nächstgelegen ist Papenburg (ca. 20 km)
+const DITIB_ALIAS = { 'Zürich': 'ZURIH', 'Leer': 'PAPENBURG' };
 const ilceCache = {};
 async function ilceler(id) {
   if (!ilceCache[id]) {
@@ -81,6 +83,7 @@ async function ilceler(id) {
 }
 let swissIds = null;
 async function ditibCity(name, st) {
+  name = DITIB_ALIAS[name] || name;
   if (st === 'CH') {
     if (!swissIds) {
       const u = await get('https://ezanvakti.emushaf.net/ulkeler');
@@ -111,7 +114,7 @@ for (const [name, st] of CANDIDATES) {
   const id = norm(deumlaut(name.toLowerCase())).toLowerCase();
   const country = st === 'CH' ? 'CH' : 'DE';
   if (iv.result === 'ivwp') cities.push({ id, name, country, source: 'ivwp', url: iv.url, ditib: dt?.id ?? null });
-  else if (iv.result === 'none' && dt) cities.push({ id, name, country, source: 'ditib', ditib: dt.id });
+  else if (iv.result === 'none' && dt) cities.push({ id, name, country, source: 'ditib', ditib: dt.id, ...(DITIB_ALIAS[name] && norm(DITIB_ALIAS[name]) !== norm(name) && !/ZURIH/.test(DITIB_ALIAS[name]) ? { note: 'DITIB-Zeiten von ' + dt.name } : {}) });
   report.push(`${name.padEnd(16)} ivwp=${iv.result}${iv.times ? ' Fajr ' + iv.times.fajr : ''}  ditib=${dt ? dt.name + '#' + dt.id : '-'}`);
 }
 console.log(report.join('\n'));
