@@ -1,0 +1,332 @@
+{
+  "checked": "2026-12-23T16:28:58.052Z",
+  "cities": [
+    {
+      "id": "hamburg",
+      "name": "Hamburg",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_hamburg/germany.php",
+      "ditib": "11012"
+    },
+    {
+      "id": "ahrensburg",
+      "name": "Ahrensburg",
+      "source": "ditib",
+      "ditib": "20031"
+    },
+    {
+      "id": "badbramstedt",
+      "name": "Bad Bramstedt",
+      "source": "ditib",
+      "ditib": "10899"
+    },
+    {
+      "id": "badoldesloe",
+      "name": "Bad Oldesloe",
+      "source": "ditib",
+      "ditib": "10051"
+    },
+    {
+      "id": "badschwartau",
+      "name": "Bad Schwartau",
+      "source": "ditib",
+      "ditib": "10683"
+    },
+    {
+      "id": "badsegeberg",
+      "name": "Bad Segeberg",
+      "source": "ditib",
+      "ditib": "10682"
+    },
+    {
+      "id": "brunsbuettel",
+      "name": "Brunsbüttel",
+      "source": "ditib",
+      "ditib": "10668"
+    },
+    {
+      "id": "eckernfoerde",
+      "name": "Eckernförde",
+      "source": "ditib",
+      "ditib": "10985"
+    },
+    {
+      "id": "elmshorn",
+      "name": "Elmshorn",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_elmshorn/germany.php",
+      "ditib": "10989"
+    },
+    {
+      "id": "eutin",
+      "name": "Eutin",
+      "source": "ditib",
+      "ditib": "10090"
+    },
+    {
+      "id": "flensburg",
+      "name": "Flensburg",
+      "source": "ditib",
+      "ditib": "11118"
+    },
+    {
+      "id": "geesthacht",
+      "name": "Geesthacht",
+      "source": "ditib",
+      "ditib": "10102"
+    },
+    {
+      "id": "glinde",
+      "name": "Glinde",
+      "source": "ditib",
+      "ditib": "10654"
+    },
+    {
+      "id": "glueckstadt",
+      "name": "Glückstadt",
+      "source": "ditib",
+      "ditib": "10016"
+    },
+    {
+      "id": "heide",
+      "name": "Heide",
+      "source": "ditib",
+      "ditib": "10117"
+    },
+    {
+      "id": "husum",
+      "name": "Husum",
+      "source": "ditib",
+      "ditib": "10145"
+    },
+    {
+      "id": "itzehoe",
+      "name": "Itzehoe",
+      "source": "ditib",
+      "ditib": "10150"
+    },
+    {
+      "id": "kaltenkirchen",
+      "name": "Kaltenkirchen",
+      "source": "ditib",
+      "ditib": "10153"
+    },
+    {
+      "id": "kiel",
+      "name": "Kiel",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_kiel/germany.php",
+      "ditib": "11016"
+    },
+    {
+      "id": "lauenburg",
+      "name": "Lauenburg",
+      "source": "ditib",
+      "ditib": "10414"
+    },
+    {
+      "id": "luebeck",
+      "name": "Lübeck",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_luebeck/germany.php",
+      "ditib": "11117"
+    },
+    {
+      "id": "moelln",
+      "name": "Mölln",
+      "source": "ditib",
+      "ditib": "10450"
+    },
+    {
+      "id": "neumuenster",
+      "name": "Neumünster",
+      "source": "ditib",
+      "ditib": "10223"
+    },
+    {
+      "id": "norderstedt",
+      "name": "Norderstedt",
+      "source": "ditib",
+      "ditib": "10466"
+    },
+    {
+      "id": "pinneberg",
+      "name": "Pinneberg",
+      "source": "ditib",
+      "ditib": "10250"
+    },
+    {
+      "id": "quickborn",
+      "name": "Quickborn",
+      "source": "ditib",
+      "ditib": "10253"
+    },
+    {
+      "id": "ratzeburg",
+      "name": "Ratzeburg",
+      "source": "ditib",
+      "ditib": "10656"
+    },
+    {
+      "id": "reinbek",
+      "name": "Reinbek",
+      "source": "ditib",
+      "ditib": "10657"
+    },
+    {
+      "id": "rendsburg",
+      "name": "Rendsburg",
+      "source": "ditib",
+      "ditib": "10259"
+    },
+    {
+      "id": "schleswig",
+      "name": "Schleswig",
+      "source": "ditib",
+      "ditib": "10275"
+    },
+    {
+      "id": "schwarzenbek",
+      "name": "Schwarzenbek",
+      "source": "ditib",
+      "ditib": "10499"
+    },
+    {
+      "id": "uetersen",
+      "name": "Uetersen",
+      "source": "ditib",
+      "ditib": "10316"
+    },
+    {
+      "id": "wedel",
+      "name": "Wedel",
+      "source": "ditib",
+      "ditib": "10339"
+    },
+    {
+      "id": "buxtehude",
+      "name": "Buxtehude",
+      "source": "ditib",
+      "ditib": "10653"
+    },
+    {
+      "id": "stade",
+      "name": "Stade",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_stade/germany.php",
+      "ditib": "10658"
+    },
+    {
+      "id": "lueneburg",
+      "name": "Lüneburg",
+      "source": "ditib",
+      "ditib": "11101"
+    },
+    {
+      "id": "winsen",
+      "name": "Winsen",
+      "source": "ditib",
+      "ditib": "10540"
+    },
+    {
+      "id": "cuxhaven",
+      "name": "Cuxhaven",
+      "source": "ditib",
+      "ditib": "11129"
+    },
+    {
+      "id": "hannover",
+      "name": "Hannover",
+      "source": "ditib",
+      "ditib": "11013"
+    },
+    {
+      "id": "braunschweig",
+      "name": "Braunschweig",
+      "source": "ditib",
+      "ditib": "16754"
+    },
+    {
+      "id": "oldenburg",
+      "name": "Oldenburg",
+      "source": "ditib",
+      "ditib": "10555"
+    },
+    {
+      "id": "osnabrueck",
+      "name": "Osnabrück",
+      "source": "ditib",
+      "ditib": "11055"
+    },
+    {
+      "id": "bremen",
+      "name": "Bremen",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_bremen/germany.php",
+      "ditib": "11005"
+    },
+    {
+      "id": "berlin",
+      "name": "Berlin",
+      "source": "ditib",
+      "ditib": "11002"
+    },
+    {
+      "id": "koeln",
+      "name": "Köln",
+      "source": "ditib",
+      "ditib": "11019"
+    },
+    {
+      "id": "duesseldorf",
+      "name": "Düsseldorf",
+      "source": "ditib",
+      "ditib": "11008"
+    },
+    {
+      "id": "dortmund",
+      "name": "Dortmund",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_dortmund/germany.php",
+      "ditib": "11006"
+    },
+    {
+      "id": "essen",
+      "name": "Essen",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_essen/germany.php",
+      "ditib": "11009"
+    },
+    {
+      "id": "duisburg",
+      "name": "Duisburg",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_duisburg/germany.php",
+      "ditib": "11007"
+    },
+    {
+      "id": "frankfurt",
+      "name": "Frankfurt",
+      "source": "ditib",
+      "ditib": "11010"
+    },
+    {
+      "id": "stuttgart",
+      "name": "Stuttgart",
+      "source": "ditib",
+      "ditib": "11027"
+    },
+    {
+      "id": "muenchen",
+      "name": "München",
+      "source": "ditib",
+      "ditib": "11022"
+    },
+    {
+      "id": "nuernberg",
+      "name": "Nürnberg",
+      "source": "ditib",
+      "ditib": "11024"
+    }
+  ]
+}
