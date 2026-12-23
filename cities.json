@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23T16:48:12.596Z",
+  "checked": "2026-12-23T16:52:49.009Z",
   "cities": [
     {
       "id": "hamburg",
@@ -419,6 +419,14 @@
       "ditib": null
     },
     {
+      "id": "leer",
+      "name": "Leer",
+      "country": "DE",
+      "source": "ditib",
+      "ditib": "10566",
+      "note": "DITIB-Zeiten von PAPENBURG"
+    },
+    {
       "id": "herford",
       "name": "Herford",
       "country": "DE",
@@ -483,6 +491,13 @@
       "country": "DE",
       "source": "ditib",
       "ditib": "11026"
+    },
+    {
+      "id": "zuerich",
+      "name": "Zürich",
+      "country": "CH",
+      "source": "ditib",
+      "ditib": "14547"
     },
     {
       "id": "basel",
