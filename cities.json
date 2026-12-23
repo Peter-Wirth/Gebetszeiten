@@ -1,9 +1,10 @@
 {
-  "checked": "2026-12-23T16:28:58.052Z",
+  "checked": "2026-12-23T16:48:12.596Z",
   "cities": [
     {
       "id": "hamburg",
       "name": "Hamburg",
+      "country": "DE",
       "source": "ivwp",
       "url": "https://www.ivwp.de/salah_hamburg/germany.php",
       "ditib": "11012"
@@ -11,48 +12,56 @@
     {
       "id": "ahrensburg",
       "name": "Ahrensburg",
+      "country": "DE",
       "source": "ditib",
       "ditib": "20031"
     },
     {
       "id": "badbramstedt",
       "name": "Bad Bramstedt",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10899"
     },
     {
       "id": "badoldesloe",
       "name": "Bad Oldesloe",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10051"
     },
     {
       "id": "badschwartau",
       "name": "Bad Schwartau",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10683"
     },
     {
       "id": "badsegeberg",
       "name": "Bad Segeberg",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10682"
     },
     {
       "id": "brunsbuettel",
       "name": "Brunsbüttel",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10668"
     },
     {
       "id": "eckernfoerde",
       "name": "Eckernförde",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10985"
     },
     {
       "id": "elmshorn",
       "name": "Elmshorn",
+      "country": "DE",
       "source": "ivwp",
       "url": "https://www.ivwp.de/salah_elmshorn/germany.php",
       "ditib": "10989"
@@ -60,60 +69,70 @@
     {
       "id": "eutin",
       "name": "Eutin",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10090"
     },
     {
       "id": "flensburg",
       "name": "Flensburg",
+      "country": "DE",
       "source": "ditib",
       "ditib": "11118"
     },
     {
       "id": "geesthacht",
       "name": "Geesthacht",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10102"
     },
     {
       "id": "glinde",
       "name": "Glinde",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10654"
     },
     {
       "id": "glueckstadt",
       "name": "Glückstadt",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10016"
     },
     {
       "id": "heide",
       "name": "Heide",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10117"
     },
     {
       "id": "husum",
       "name": "Husum",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10145"
     },
     {
       "id": "itzehoe",
       "name": "Itzehoe",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10150"
     },
     {
       "id": "kaltenkirchen",
       "name": "Kaltenkirchen",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10153"
     },
     {
       "id": "kiel",
       "name": "Kiel",
+      "country": "DE",
       "source": "ivwp",
       "url": "https://www.ivwp.de/salah_kiel/germany.php",
       "ditib": "11016"
@@ -121,12 +140,14 @@
     {
       "id": "lauenburg",
       "name": "Lauenburg",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10414"
     },
     {
       "id": "luebeck",
       "name": "Lübeck",
+      "country": "DE",
       "source": "ivwp",
       "url": "https://www.ivwp.de/salah_luebeck/germany.php",
       "ditib": "11117"
@@ -134,84 +155,98 @@
     {
       "id": "moelln",
       "name": "Mölln",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10450"
     },
     {
       "id": "neumuenster",
       "name": "Neumünster",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10223"
     },
     {
       "id": "norderstedt",
       "name": "Norderstedt",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10466"
     },
     {
       "id": "pinneberg",
       "name": "Pinneberg",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10250"
     },
     {
       "id": "quickborn",
       "name": "Quickborn",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10253"
     },
     {
       "id": "ratzeburg",
       "name": "Ratzeburg",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10656"
     },
     {
       "id": "reinbek",
       "name": "Reinbek",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10657"
     },
     {
       "id": "rendsburg",
       "name": "Rendsburg",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10259"
     },
     {
       "id": "schleswig",
       "name": "Schleswig",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10275"
     },
     {
       "id": "schwarzenbek",
       "name": "Schwarzenbek",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10499"
     },
     {
       "id": "uetersen",
       "name": "Uetersen",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10316"
     },
     {
       "id": "wedel",
       "name": "Wedel",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10339"
     },
     {
       "id": "buxtehude",
       "name": "Buxtehude",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10653"
     },
     {
       "id": "stade",
       "name": "Stade",
+      "country": "DE",
       "source": "ivwp",
       "url": "https://www.ivwp.de/salah_stade/germany.php",
       "ditib": "10658"
@@ -219,48 +254,56 @@
     {
       "id": "lueneburg",
       "name": "Lüneburg",
+      "country": "DE",
       "source": "ditib",
       "ditib": "11101"
     },
     {
       "id": "winsen",
       "name": "Winsen",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10540"
     },
     {
       "id": "cuxhaven",
       "name": "Cuxhaven",
+      "country": "DE",
       "source": "ditib",
       "ditib": "11129"
     },
     {
       "id": "hannover",
       "name": "Hannover",
+      "country": "DE",
       "source": "ditib",
       "ditib": "11013"
     },
     {
       "id": "braunschweig",
       "name": "Braunschweig",
+      "country": "DE",
       "source": "ditib",
       "ditib": "16754"
     },
     {
       "id": "oldenburg",
       "name": "Oldenburg",
+      "country": "DE",
       "source": "ditib",
       "ditib": "10555"
     },
     {
       "id": "osnabrueck",
       "name": "Osnabrück",
+      "country": "DE",
       "source": "ditib",
       "ditib": "11055"
     },
     {
       "id": "bremen",
       "name": "Bremen",
+      "country": "DE",
       "source": "ivwp",
       "url": "https://www.ivwp.de/salah_bremen/germany.php",
       "ditib": "11005"
@@ -268,24 +311,28 @@
     {
       "id": "berlin",
       "name": "Berlin",
+      "country": "DE",
       "source": "ditib",
       "ditib": "11002"
     },
     {
       "id": "koeln",
       "name": "Köln",
+      "country": "DE",
       "source": "ditib",
       "ditib": "11019"
     },
     {
       "id": "duesseldorf",
       "name": "Düsseldorf",
+      "country": "DE",
       "source": "ditib",
       "ditib": "11008"
     },
     {
       "id": "dortmund",
       "name": "Dortmund",
+      "country": "DE",
       "source": "ivwp",
       "url": "https://www.ivwp.de/salah_dortmund/germany.php",
       "ditib": "11006"
@@ -293,6 +340,7 @@
     {
       "id": "essen",
       "name": "Essen",
+      "country": "DE",
       "source": "ivwp",
       "url": "https://www.ivwp.de/salah_essen/germany.php",
       "ditib": "11009"
@@ -300,6 +348,7 @@
     {
       "id": "duisburg",
       "name": "Duisburg",
+      "country": "DE",
       "source": "ivwp",
       "url": "https://www.ivwp.de/salah_duisburg/germany.php",
       "ditib": "11007"
@@ -307,26 +356,140 @@
     {
       "id": "frankfurt",
       "name": "Frankfurt",
+      "country": "DE",
       "source": "ditib",
       "ditib": "11010"
     },
     {
       "id": "stuttgart",
       "name": "Stuttgart",
+      "country": "DE",
       "source": "ditib",
       "ditib": "11027"
     },
     {
       "id": "muenchen",
       "name": "München",
+      "country": "DE",
       "source": "ditib",
       "ditib": "11022"
     },
     {
       "id": "nuernberg",
       "name": "Nürnberg",
+      "country": "DE",
       "source": "ditib",
       "ditib": "11024"
+    },
+    {
+      "id": "wildeshausen",
+      "name": "Wildeshausen",
+      "country": "DE",
+      "source": "ditib",
+      "ditib": "10355"
+    },
+    {
+      "id": "wilhelmshaven",
+      "name": "Wilhelmshaven",
+      "country": "DE",
+      "source": "ditib",
+      "ditib": "10356"
+    },
+    {
+      "id": "peine",
+      "name": "Peine",
+      "country": "DE",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_peine/germany.php",
+      "ditib": "10476"
+    },
+    {
+      "id": "salzgitter",
+      "name": "Salzgitter",
+      "country": "DE",
+      "source": "ditib",
+      "ditib": "11078"
+    },
+    {
+      "id": "diepholz",
+      "name": "Diepholz",
+      "country": "DE",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_diepholz/germany.php",
+      "ditib": null
+    },
+    {
+      "id": "herford",
+      "name": "Herford",
+      "country": "DE",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_herford/germany.php",
+      "ditib": "10124"
+    },
+    {
+      "id": "gelsenkirchen",
+      "name": "Gelsenkirchen",
+      "country": "DE",
+      "source": "ditib",
+      "ditib": "11037"
+    },
+    {
+      "id": "wuppertal",
+      "name": "Wuppertal",
+      "country": "DE",
+      "source": "ditib",
+      "ditib": "11031"
+    },
+    {
+      "id": "siegen",
+      "name": "Siegen",
+      "country": "DE",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_siegen/germany.php",
+      "ditib": "11102"
+    },
+    {
+      "id": "dueren",
+      "name": "Düren",
+      "country": "DE",
+      "source": "ditib",
+      "ditib": "11122"
+    },
+    {
+      "id": "euskirchen",
+      "name": "Euskirchen",
+      "country": "DE",
+      "source": "ditib",
+      "ditib": "9981"
+    },
+    {
+      "id": "wiesbaden",
+      "name": "Wiesbaden",
+      "country": "DE",
+      "source": "ditib",
+      "ditib": "11056"
+    },
+    {
+      "id": "mannheim",
+      "name": "Mannheim",
+      "country": "DE",
+      "source": "ivwp",
+      "url": "https://www.ivwp.de/salah_mannheim/germany.php",
+      "ditib": "11021"
+    },
+    {
+      "id": "saarbruecken",
+      "name": "Saarbrücken",
+      "country": "DE",
+      "source": "ditib",
+      "ditib": "11026"
+    },
+    {
+      "id": "basel",
+      "name": "Basel",
+      "country": "CH",
+      "source": "ditib",
+      "ditib": "14525"
     }
   ]
 }
