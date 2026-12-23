@@ -127,6 +127,12 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .qinfo{text-align:center;color:var(--mute);margin-top:12px}
 .qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 /* Einstellungen */
+.sw{display:inline-flex;align-items:center;gap:10px;margin-top:8px}
+.sw .box{width:24px;height:24px;border-radius:6px;border:2px solid #5a606b;display:grid;place-items:center}
+.sw .box svg{width:16px;height:16px;display:none}
+.sw.on{border-color:var(--green);color:var(--green);background:#0e2618}
+.sw.on .box{background:var(--green);border-color:var(--green)}
+.sw.on .box svg{display:block}
 .voices{border:0;padding:0;margin:12px 0;display:grid;gap:6px}
 .voices legend{color:var(--mute);font-size:14px;margin-bottom:6px;padding:0}
 .voices label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;background:var(--card);cursor:pointer}
@@ -154,6 +160,7 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
       <div class="foot"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f5b335"/><g stroke="#f5b335" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg> Sonnenaufgang <span id="rise">--:--</span> Uhr</span><span>· Quelle: <span id="src">ivwp.de</span></span></div>
     </section>
     <div class="src" id="srcnote"></div>
+    <div class="src" id="adhint" hidden>Gebetsruf: Tippe einmal auf den Bildschirm, damit er zur Gebetszeit spielen darf.</div>
   </section>
 
   <section class="view" id="v-kalender" aria-labelledby="mtitle" hidden>
@@ -203,11 +210,11 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
     <h2 class="vh" id="sh">EINSTELLUNGEN</h2>
     <section class="panel" aria-labelledby="adh">
       <h2 id="adh">Gebetsruf</h2>
-      <p class="note">Wähle einen Gebetsruf aus den Beispielen oder nimm eine eigene Audiodatei (MP3 oder M4A, bleibt nur auf diesem Gerät). Der Ruf spielt zur Gebetszeit, solange die App offen ist und du nach dem Öffnen einmal „Gebetsruf aktivieren“ getippt hast.</p>
+      <p class="note">Wähle einen Gebetsruf aus den Beispielen oder nimm eine eigene Audiodatei (MP3 oder M4A, bleibt nur auf diesem Gerät). Der Ruf spielt zur Gebetszeit, solange die App offen und im Vordergrund ist. Bei gesperrtem Handy oder geschlossener App kann eine Web-App keinen Ton abspielen.</p>
       <fieldset class="voices" id="voices"><legend>Gebetsruf von</legend></fieldset>
       <label class="file" for="afile" id="afilelbl">Eigene Datei wählen<input id="afile" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.caf,.ogg,.opus,.mp4"></label>
       <button id="atest" type="button">Probehören</button>
-      <button id="arm2" type="button">Gebetsruf aktivieren</button>
+      <br><button id="arm2" type="button" role="switch" aria-checked="false" class="sw"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#06140c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span id="armtxt">Gebetsruf ist aus</span></button>
       <div class="status" id="astat"></div>
       <div class="chk" id="achk"></div>
     </section>
@@ -501,7 +508,9 @@ tick();setInterval(tick,1000);
 try{document.fonts.load('20px "DSEG7 Classic"').then(f=>{if(f.length)document.documentElement.classList.add('dseg')})}catch(e){}
 
 // ---- Gebetsruf ----
-const aud=$('aud');let armed=false,lastFired='',audioUrl='';
+const aud=$('aud');let audioUrl='';
+const ONKEY='gebetszeiten-adhan-an-v1';
+let adhanOn=store.get(ONKEY,false),unlocked=false,playing=false;
 const AKEY='gebetszeiten-adhan-v1';
 let aset={fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true};Object.assign(aset,store.get(AKEY,{}));
 $('achk').innerHTML=P.map(p=>`<label><input type="checkbox" id="a-${p.k}" ${aset[p.k]?'checked':''}>${p.de}</label>`).join('');
@@ -511,7 +520,6 @@ function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('gebetszeit
 async function saveFile(f){const buf=await f.arrayBuffer();const db=await idb();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   return new Promise((res,rej)=>{const tx=db.transaction('f','readwrite');tx.objectStore('f').put({buf,type:f.type||'audio/mpeg',name:f.name},'adhan');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
 async function loadFile(){const db=await idb();return new Promise(res=>{const r=db.transaction('f').objectStore('f').get('adhan');r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
-function setArmUI(){const b=$('arm2');b.classList.toggle('on',armed);b.textContent=armed?'Gebetsruf aktiv ✓':'Gebetsruf aktivieren'}
 const VOICES=[
   {id:'ali-ibn-ahmad-mala',name:'Ali Ibn Ahmad Mala'},
   {id:'muhammad-ramadan-saad',name:'Muhammad Ramadan Saad'},
@@ -539,21 +547,47 @@ applyVoice();
 loadFile().then(useFile).catch(()=>{});
 $('afile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;voice='own';store.set(VKEY,voice);useFile({blob:f,name:f.name});try{await saveFile(f);$('astat').textContent='Datei: '+f.name+' (gespeichert)'}catch(x){$('astat').textContent='Datei: '+f.name+' (konnte nicht dauerhaft gespeichert werden, nach Neuladen bitte neu wählen)'}});
 function showPlaying(t){$('ptext').textContent=t;$('playing').classList.add('show')}
-function play(t){if(!aud.src){$('astat').textContent='Bitte zuerst eine Audiodatei wählen.';return}aud.currentTime=0;aud.play().then(()=>showPlaying(t)).catch(()=>{$('astat').textContent='Ton wurde vom Browser blockiert. Tippe auf „Gebetsruf aktivieren“.';armed=false;setArmUI()})}
-aud.addEventListener('ended',()=>$('playing').classList.remove('show'));
-$('stop').onclick=()=>{aud.pause();$('playing').classList.remove('show')};
-$('atest').onclick=()=>play('Gebetsruf (Probe)');
-function toggleArm(){
-  if(armed){armed=false;setArmUI();return}
-  if(!aud.src){$('astat').textContent='Bitte zuerst eine Audiodatei wählen.';location.hash='#einstellungen';return}
-  aud.muted=true;aud.play().then(()=>{aud.pause();aud.currentTime=0;aud.muted=false;armed=true;setArmUI()}).catch(()=>{aud.muted=false;$('astat').textContent='Der Browser lässt keinen Ton zu.'})
+// Gebetsruf an/aus bleibt gespeichert. Browser erlauben Ton erst nach einem Tipp auf die Seite,
+// darum wird der Ton beim ersten Tipp nach dem Öffnen still „freigeschaltet“.
+function setArmUI(){
+  const b=$('arm2');b.setAttribute('aria-checked',adhanOn);b.classList.toggle('on',adhanOn);
+  $('armtxt').textContent=adhanOn?'Gebetsruf ist aktiv':'Gebetsruf ist aus';
+  $('adhint').hidden=!(adhanOn&&!unlocked);
 }
-$('arm2').onclick=toggleArm;
-setInterval(()=>{
-  if(!armed||!cur.today)return;const now=new Date(),day=dayOnly(now);
+function unlock(){
+  if(unlocked||!adhanOn||playing||!aud.src)return;
+  aud.muted=true;
+  let pr;try{pr=aud.play()}catch(e){aud.muted=false;return}
+  Promise.resolve(pr).then(()=>{if(!playing){aud.pause();try{aud.currentTime=0}catch(e){}}aud.muted=false;unlocked=true;setArmUI()}).catch(()=>{aud.muted=false});
+}
+['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,true));
+function play(t,fromTap){
+  if(!aud.src){$('astat').textContent='Bitte zuerst einen Gebetsruf wählen.';return}
+  aud.muted=false;try{aud.currentTime=0}catch(e){}
+  playing=true;showPlaying(t);
+  let pr;try{pr=aud.play()}catch(e){pr=Promise.reject(e)}
+  Promise.resolve(pr).then(()=>{unlocked=true;setArmUI()}).catch(()=>{
+    playing=false;$('playing').classList.remove('show');
+    if(fromTap)$('astat').textContent='Der Ton konnte nicht abgespielt werden. Bitte noch einmal tippen.';
+    else{unlocked=false;setArmUI()}
+  });
+}
+aud.addEventListener('ended',()=>{playing=false;$('playing').classList.remove('show')});
+aud.addEventListener('pause',()=>{if(!aud.muted){playing=false;$('playing').classList.remove('show')}});
+$('stop').onclick=()=>{aud.pause();playing=false;$('playing').classList.remove('show')};
+$('atest').onclick=()=>play('Gebetsruf (Probe)',true);
+$('arm2').onclick=()=>{adhanOn=!adhanOn;store.set(ONKEY,adhanOn);if(adhanOn)unlock();setArmUI()};
+setArmUI();
+// Zur Gebetszeit abspielen (auch wenn die App bis zu 3 Minuten später wieder geöffnet wird)
+const FKEY='gebetszeiten-adhan-gespielt-v1';
+let lastFired=store.get(FKEY,'');
+function checkAdhan(){
+  if(!adhanOn||!cur.today||playing)return;const now=new Date(),day=dayOnly(now);
   for(const p of P){if(!aset[p.k])continue;const at=toDate(day,cur.today.t[p.k]),id=iso(day)+p.k;
-    if(now>=at&&now-at<60000&&lastFired!==id){lastFired=id;play(p.de+' ('+p.lat+')')}}
-},1000);
+    if(now>=at&&now-at<3*60000&&lastFired!==id){lastFired=id;store.set(FKEY,id);play(p.de+' ('+p.lat+')',false);break}}
+}
+setInterval(checkAdhan,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAdhan()});
 
 // ---- IVWP-Zeiten aus ivwp.json (jede Nacht per GitHub Action von ivwp.de geholt) ----
 async function loadIvwp(){
