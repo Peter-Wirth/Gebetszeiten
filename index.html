@@ -160,7 +160,7 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
       <div class="foot"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f5b335"/><g stroke="#f5b335" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg> Sonnenaufgang <span id="rise">--:--</span> Uhr</span><span>· Quelle: <span id="src">ivwp.de</span></span></div>
     </section>
     <div class="src" id="srcnote"></div>
-    <div class="src" id="adhint" hidden>Gebetsruf: Tippe einmal auf den Bildschirm, damit er zur Gebetszeit spielen darf.</div>
+    <div class="src" id="adhint" hidden>Tippe einmal auf den Bildschirm, damit der Gebetsruf spielen darf.</div>
   </section>
 
   <section class="view" id="v-kalender" aria-labelledby="mtitle" hidden>
@@ -473,20 +473,23 @@ function listen(){
   if(view==='qibla')renderQibla();
   setTimeout(()=>{if(heading==null&&view==='qibla'&&!permDenied)$('qstate').innerHTML='<b>Kein Kompass gefunden</b>Dieses Gerät liefert keine Himmelsrichtung. Die Kaaba-Markierung gilt, wenn Norden oben ist.'},5000);
 }
+let permPending=false;
 function startCompass(){ // muss direkt aus einem Tipp aufgerufen werden
-  if(listening)return;
+  if(listening||permPending)return;
   if(!needsPerm){listen();return}
   try{
-    DeviceOrientationEvent.requestPermission().then(r=>{
+    permPending=true;
+    DeviceOrientationEvent.requestPermission().then(r=>{permPending=false;
       if(r==='granted'){permDenied=false;$('qstart').hidden=true;listen()}
       else{permDenied=true;$('qstart').hidden=false;$('qstate').className='qstate';$('qstate').innerHTML='<b>Kein Zugriff auf den Kompass</b>Am iPhone: Einstellungen → Apps → Safari → „Bewegung & Ausrichtung“ einschalten. Danach die App neu öffnen.'}
-    }).catch(()=>{$('qstart').hidden=false});
+    }).catch(()=>{permPending=false;$('qstart').hidden=false});
   }catch(e){$('qstart').hidden=false}
 }
 document.querySelector('.tabbar a[data-v=qibla]').addEventListener('click',startCompass);
 $('qstart').onclick=startCompass;
-// Direkt auf der Qibla-Seite geöffnet: erster Tipp irgendwo startet den Kompass
-document.addEventListener('click',()=>{if(view==='qibla')startCompass()},true);
+// Das iPhone vergisst die Freigabe bei jedem Öffnen und fragt nur nach einem Tipp.
+// Darum: erster Tipp irgendwo in der App fragt sofort nach (einmal pro Öffnen).
+document.addEventListener('click',()=>{if(!permDenied)startCompass()},true);
 $('qstart').hidden=true;
 $('qloc').onclick=()=>{
   if(!navigator.geolocation){$('qinfo').textContent='Standort nicht verfügbar.';return}
