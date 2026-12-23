@@ -83,6 +83,22 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .playing{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#0e2618;border:1px solid var(--green);color:var(--green);border-radius:14px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:12px;z-index:5;max-width:calc(100% - 24px)}
 .playing.show{display:flex}
 @media(max-width:380px){th,td{padding:8px 3px;font-size:13px}}
+/* Städteauswahl */
+.cbar{display:flex;justify-content:flex-end;margin:-10px -4px 6px 0}
+.citybtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;font-size:15px;border-radius:999px;border:1px solid var(--edge);background:#161a21;color:var(--ink)}
+.citybtn svg{width:16px;height:16px}
+.citybtn.ditib,.ci.ditib{border-color:#a8382b;background:#3a1410;color:#ffc2b8}
+.sheet{position:fixed;inset:0;z-index:8;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheetin{width:min(600px,100%);max-height:85vh;display:flex;flex-direction:column;background:#11141a;border:1px solid var(--edge);border-radius:20px 20px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.sheethd{display:flex;align-items:center;justify-content:space-between}
+.sheethd h2{margin:0}
+.sheethd button{width:44px;padding:0}
+.redtag{display:inline-block;padding:0 6px;border-radius:6px;background:#3a1410;border:1px solid #a8382b;color:#ffc2b8}
+.clist{overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:4px 2px 8px}
+.ci{text-align:left;font-size:15px;min-height:46px;padding:0 12px;background:var(--card)}
+.ci[aria-current=true]{border:2px solid var(--gold);color:var(--gold)}
+.ci.ditib[aria-current=true]{border-color:var(--gold)}
 /* Menü und Ansichten */
 .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .view[hidden]{display:none}
@@ -151,7 +167,8 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
   <main>
   <section class="view" id="v-home" aria-label="Gebetszeiten">
     <section class="board" aria-label="Anzeigetafel">
-      <h1>GEBETSZEITEN HAMBURG</h1>
+      <div class="cbar"><button type="button" id="citybtn" class="citybtn" aria-haspopup="dialog"><span id="citylbl">Hamburg</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+      <h1>GEBETSZEITEN <span id="cityname">HAMBURG</span></h1>
       <div class="date" id="date"></div>
       <div class="date" id="hijri"></div>
       <div class="clockbox"><div class="seg clock"><span class="g">88:88</span><span class="v" id="clock">--:--</span></div></div>
@@ -171,7 +188,7 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
     </div>
     <div class="days" id="days"></div>
     <p class="stats" id="mstats"></p>
-    <p class="note">Tippe auf ein Gebet, um es als verrichtet abzuhaken. Die Häkchen bleiben nur auf diesem Gerät gespeichert. Zeiten von ivwp.de, wo abgerufen, sonst berechnet.</p>
+    <p class="note">Tippe auf ein Gebet, um es als verrichtet abzuhaken. Die Häkchen bleiben nur auf diesem Gerät gespeichert. Die Zeiten gelten für die auf Home gewählte Stadt.</p>
   </section>
 
   <section class="view" id="v-qibla" aria-labelledby="qh" hidden>
@@ -232,12 +249,19 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
     </section>
     <section class="panel" aria-labelledby="ih">
       <h2 id="ih">Über die App</h2>
-      <p class="note">Die Zeiten für heute kommen von ivwp.de und werden jede Nacht automatisch abgerufen. Für andere Tage berechnet die App die Zeiten selbst (auf IVWP abgestimmt, kann um 1 bis 2 Minuten abweichen). Hidschri-Datum nach Umm al-Qura.</p>
+      <p class="note">Die Zeiten kommen von ivwp.de und werden jede Nacht automatisch abgerufen. Für Städte ohne IVWP-Seite (in der Auswahl rot) kommen sie von DITIB (Diyanet). Für Tage, die bei IVWP noch nicht abgerufen sind, berechnet die App die Zeiten selbst (auf IVWP abgestimmt, kann um 1 bis 2 Minuten abweichen). Hidschri-Datum nach Umm al-Qura.</p>
       <p class="note">Einstellungen und Gebetskalender liegen nur lokal auf deinem Handy, im Browser-Speicher der App. Sie werden nicht auf einen Server übertragen und nicht mit anderen Geräten abgeglichen. Löschst du die App oder die Website-Daten, sind sie weg. Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt von Safari.</p>
       <p class="note" id="upd"></p>
     </section>
   </section>
   </main>
+</div>
+<div class="sheet" id="citysheet" role="dialog" aria-modal="true" aria-labelledby="cth" hidden>
+  <div class="sheetin">
+    <div class="sheethd"><h2 id="cth">Stadt wählen</h2><button type="button" id="cityclose" aria-label="Schließen">✕</button></div>
+    <p class="note"><span class="redtag">Rot</span> = keine Zeiten von IVWP, angezeigt werden die Zeiten von DITIB.</p>
+    <div class="clist" id="citylist"></div>
+  </div>
 </div>
 <nav class="tabbar" aria-label="Menü">
   <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
@@ -322,7 +346,7 @@ const HOME={lat:53.5511,lng:9.9937};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const KEY='gebetszeiten-offsets-v1';
 let user=store.get(KEY,{});
-const cfg=()=>({lat:HOME.lat,lng:HOME.lng,fajrAngle:16,ishaAngle:18,asrFactor:1,offsets:Object.fromEntries(KEYS.map(k=>[k,DEF[k]+(+user[k]||0)]))});
+const cfg=(co=[HOME.lat,HOME.lng])=>({lat:co[0],lng:co[1],fajrAngle:16,ishaAngle:18,asrFactor:1,offsets:Object.fromEntries(KEYS.map(k=>[k,DEF[k]+(+user[k]||0)]))});
 const MON=['Muharram','Safar','Rabi al-Awwal','Rabi al-Achir','Dschumada al-Ula','Dschumada al-Achira','Radschab','Schaban','Ramadan','Schawwal','Dhu l-Qada','Dhu l-Hiddscha'];
 const WD=['Al-Ahad','Al-Ithnain','Ath-Thulatha','Al-Arbia','Al-Chamis','Al-Dschumua','As-Sabt'];
 function hijri(d){
@@ -339,12 +363,20 @@ const toDate=(day,h)=>new Date(day.getTime()+Math.round(h*60)*60000);
 const hhmm=/^([01]\d|2[0-3]):[0-5]\d$/;
 const fromHHMM=s=>{const [h,m]=s.split(':').map(Number);return h+m/60};
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#06140c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
-// Von ivwp.de abgerufene Tage (Datum -> Zeiten), aus ivwp.json
-const ivwp={};let ivwpUpdated='';
+// ---- Städte ----
+// Koordinaten der IVWP-Städte: für Tage ohne abgerufene Zeiten wird mit IVWP-Einstellungen gerechnet
+const COORDS={hamburg:[53.5511,9.9937],elmshorn:[53.7539,9.6527],kiel:[54.3233,10.1228],luebeck:[53.8655,10.6866],stade:[53.5976,9.4760],bremen:[53.0793,8.8017],dortmund:[51.5136,7.4653],essen:[51.4556,7.0116],duisburg:[51.4344,6.7623],peine:[52.3192,10.2335],diepholz:[52.6075,8.3711],herford:[52.1146,8.6734],siegen:[50.8748,8.0243],mannheim:[49.4875,8.4660]};
+const CKEY='gebetszeiten-stadt-v1';
+let cities=[{id:'hamburg',name:'Hamburg',source:'ivwp'}];
+let cityId=store.get(CKEY,'hamburg');
+const city=()=>cities.find(c=>c.id===cityId)||cities[0];
+const cityDays={};
 function timesFor(day){
-  const r=ivwp[iso(day)];
-  if(r&&KEYS.every(k=>typeof r[k]==='string'&&hhmm.test(r[k])))return {src:'ivwp',t:Object.fromEntries(KEYS.map(k=>[k,fromHHMM(r[k])]))};
-  return {src:'calc',t:Calc.times(day,cfg())};
+  const c=city(),r=(cityDays[c.id]||{})[iso(day)];
+  if(r&&KEYS.every(k=>typeof r[k]==='string'&&hhmm.test(r[k])))return {src:c.source,t:Object.fromEntries(KEYS.map(k=>[k,fromHHMM(r[k])]))};
+  const co=COORDS[c.id];
+  if(co)return {src:'calc',t:Calc.times(day,cfg(co))};
+  return null;
 }
 
 // ---- Ansichten / Menü ----
@@ -368,19 +400,24 @@ let cur={key:null};
 function tick(){
   const now=new Date(),day=dayOnly(now);
   $('clock').textContent=pad(now.getHours())+':'+pad(now.getMinutes());
-  const key=iso(day)+JSON.stringify(ivwp[iso(day)]||0)+JSON.stringify(user);
+  const key=iso(day)+cityId+JSON.stringify((cityDays[cityId]||{})[iso(day)]||0)+JSON.stringify(user);
   if(cur.key!==key){
     const dayChanged=!cur.key||cur.key.slice(0,10)!==key.slice(0,10);
     cur.key=key;cur.today=timesFor(day);cur.tom=timesFor(addDays(day,1));
     $('date').textContent=now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
     $('hijri').textContent=hijri(now);
-    $('rise').textContent=Calc.fmt(cur.today.t.sunrise);
-    $('src').textContent=cur.today.src==='ivwp'?'ivwp.de':'berechnet';
-    $('srcnote').textContent=cur.today.src==='ivwp'?'':'Die Zeiten von ivwp.de für heute sind noch nicht abgerufen, daher berechnet.';
+    const c=city();
+    $('cityname').textContent=c.name.toUpperCase();$('citylbl').textContent=c.name;$('citybtn').classList.toggle('ditib',c.source==='ditib');
+    $('rise').textContent=cur.today?Calc.fmt(cur.today.t.sunrise):'--:--';
+    $('src').textContent=!cur.today?'–':cur.today.src==='ivwp'?'ivwp.de':cur.today.src==='ditib'?'DITIB':'berechnet';
+    const nt=c.note?'Für '+c.name+' gibt es keine eigenen Zeiten, angezeigt werden die '+c.note.replace(/von (\S+)/,(m,x)=>'von '+x[0]+x.slice(1).toLowerCase())+'.':'';
+    $('srcnote').textContent=!cur.today?'Für '+c.name+' sind gerade keine Zeiten geladen. Bitte später noch einmal öffnen.':cur.today.src==='calc'?'Die Zeiten von ivwp.de für heute sind noch nicht abgerufen, daher berechnet.':nt;
     if(dayChanged)calMonth=new Date(day.getFullYear(),day.getMonth(),1);
     if(view==='kalender')renderCal();
   }
+  if(!cur.today){for(const p of P){$('t-'+p.k).textContent='--:--';$('r-'+p.k).classList.remove('next')}$('cd').textContent='';return}
   let next=P.find(p=>toDate(day,cur.today.t[p.k])>now),nextAt,tomorrow=!next;
+  if(tomorrow&&!cur.tom){for(const p of P){$('t-'+p.k).textContent=Calc.fmt(cur.today.t[p.k]);$('r-'+p.k).classList.remove('next')}$('cd').textContent='';return}
   if(next)nextAt=toDate(day,cur.today.t[next.k]);else{next=P[0];nextAt=toDate(addDays(day,1),cur.tom.t.fajr)}
   for(const p of P){
     const useT=(tomorrow&&p.k==='fajr')?cur.tom.t:cur.today.t;
@@ -405,6 +442,7 @@ function renderCal(){
     const cnt=P.filter(p=>dd.includes(p.k)).length;
     html+=`<div class="day${isToday?' today':''}" id="d-${id}"><div class="dh"><div class="dn">${i}</div><div class="dw">${d.toLocaleDateString('de-DE',{weekday:'long'})}${isToday?'<small>Heute</small>':''}</div><div class="cnt${cnt===5?' full':''}">${cnt}/5</div></div><div class="pr">`;
     for(const p of P){
+      if(!r){const on=dd.includes(p.k);html+=`<button type="button" class="pb" data-d="${id}" data-k="${p.k}" aria-pressed="${on}" ${d>now&&!on?'disabled':''}><span>${p.lat}</span><span class="tm">--:--</span><span class="ck">${CHECK}</span></button>`;continue}
       const at=toDate(d,r.t[p.k]),future=at>now,on=dd.includes(p.k);
       if(!future){possible++;if(on)sum++}
       html+=`<button type="button" class="pb" data-d="${id}" data-k="${p.k}" aria-pressed="${on}" ${future&&!on?'disabled':''} aria-label="${p.lat} ${Calc.fmt(r.t[p.k])}${on?' verrichtet':''}"><span>${p.lat}</span><span class="tm">${Calc.fmt(r.t[p.k])}</span><span class="ck">${CHECK}</span></button>`;
@@ -593,19 +631,39 @@ function checkAdhan(){
 setInterval(checkAdhan,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAdhan()});
 
-// ---- IVWP-Zeiten aus ivwp.json (jede Nacht per GitHub Action von ivwp.de geholt) ----
-async function loadIvwp(){
+// ---- Zeiten der gewählten Stadt (jede Nacht per GitHub Action abgerufen) ----
+async function loadCity(){
+  const id=cityId;
   try{
-    const r=await fetch('ivwp.json?t='+Date.now(),{cache:'no-store'});
+    let r=await fetch('data/'+id+'.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok&&id==='hamburg')r=await fetch('ivwp.json?t='+Date.now(),{cache:'no-store'});
     if(!r.ok)return;
     const data=await r.json();
-    for(const [k,v] of Object.entries(data.days||{}))ivwp[k]=v;
-    if(data.updated)$('upd').textContent='Zuletzt von ivwp.de abgerufen: '+new Date(data.updated).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})+' Uhr';
-    cur.key=null;tick();
+    cityDays[id]=Object.assign(cityDays[id]||{},data.days||{});
+    if(id===cityId&&data.updated)$('upd').textContent='Zeiten für '+city().name+' zuletzt abgerufen: '+new Date(data.updated).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})+' Uhr';
+    if(id===cityId){cur.key=null;tick();if(view==='kalender')renderCal()}
   }catch(e){}
 }
-loadIvwp();setInterval(loadIvwp,60*60*1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadIvwp()});
+function renderCities(){
+  const list=[...cities].sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  $('citylist').innerHTML=list.map(c=>`<button type="button" class="ci${c.source==='ditib'?' ditib':''}" data-id="${c.id}" aria-current="${c.id===cityId}">${c.name}</button>`).join('');
+}
+function openCities(){renderCities();$('citysheet').hidden=false;const cur=$('citylist').querySelector('[aria-current=true]');if(cur)cur.scrollIntoView({block:'center'});$('cityclose').focus()}
+function closeCities(){$('citysheet').hidden=true;$('citybtn').focus()}
+$('citybtn').onclick=openCities;$('cityclose').onclick=closeCities;
+$('citysheet').addEventListener('click',e=>{if(e.target===$('citysheet'))closeCities()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('citysheet').hidden)closeCities()});
+$('citylist').addEventListener('click',e=>{
+  const b=e.target.closest('.ci');if(!b)return;
+  cityId=b.dataset.id;store.set(CKEY,cityId);closeCities();cur.key=null;tick();if(view==='kalender')renderCal();loadCity();
+});
+(async()=>{
+  try{const r=await fetch('cities.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d.cities)&&d.cities.length)cities=d.cities}}catch(e){}
+  if(!cities.some(c=>c.id===cityId))cityId='hamburg';
+  cur.key=null;tick();loadCity();
+})();
+setInterval(loadCity,60*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadCity()});
 
 // ---- Zum Home-Bildschirm ----
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
