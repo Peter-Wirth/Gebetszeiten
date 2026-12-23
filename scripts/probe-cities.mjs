@@ -5,7 +5,7 @@ import { writeFile } from 'node:fs/promises';
 import { parse } from './fetch-ivwp.mjs';
 
 // [Anzeigename, Bundesland-ID bei Diyanet]
-const STATES = { BW: 850, BY: 851, BE: 852, HB: 854, HH: 855, HE: 856, NI: 857, NW: 859, SH: 865 };
+const STATES = { BW: 850, BY: 851, BE: 852, HB: 854, HH: 855, HE: 856, NI: 857, NW: 859, SL: 861, SH: 865 };
 const CANDIDATES = [
   ['Hamburg', 'HH'],
   // Schleswig-Holstein
@@ -21,6 +21,11 @@ const CANDIDATES = [
   // Große Städte
   ['Berlin', 'BE'], ['Köln', 'NW'], ['Düsseldorf', 'NW'], ['Dortmund', 'NW'], ['Essen', 'NW'], ['Duisburg', 'NW'],
   ['Frankfurt', 'HE'], ['Stuttgart', 'BW'], ['München', 'BY'], ['Nürnberg', 'BY'],
+  // Aus dem Masjid-Tab (Faith Compass)
+  ['Wildeshausen', 'NI'], ['Wilhelmshaven', 'NI'], ['Peine', 'NI'], ['Salzgitter', 'NI'], ['Diepholz', 'NI'], ['Leer', 'NI'],
+  ['Herford', 'NW'], ['Gelsenkirchen', 'NW'], ['Wuppertal', 'NW'], ['Siegen', 'NW'], ['Düren', 'NW'], ['Euskirchen', 'NW'],
+  ['Wiesbaden', 'HE'], ['Mannheim', 'BW'], ['Saarbrücken', 'SL'],
+  ['Zürich', 'CH'], ['Basel', 'CH'],
 ];
 
 const deumlaut = s => s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
@@ -47,10 +52,11 @@ async function get(url, tries = 3) {
   }
 }
 
-async function probeIvwp(name) {
+async function probeIvwp(name, st) {
   let sawError = false;
-  for (const slug of slugs(name)) {
-    const url = `https://www.ivwp.de/salah_${slug}/germany.php`;
+  const pages = st === 'CH' ? ['switzerland.php', 'schweiz.php', 'germany.php'] : ['germany.php'];
+  for (const slug of slugs(name)) for (const page of pages) {
+    const url = `https://www.ivwp.de/salah_${slug}/${page}`;
     const r = await get(url);
     await sleep(700);
     if (r.status === 0) { sawError = true; continue; }
@@ -66,12 +72,31 @@ async function probeIvwp(name) {
 }
 
 const ilceCache = {};
-async function ditibCity(name, st) {
-  const id = STATES[st];
+async function ilceler(id) {
   if (!ilceCache[id]) {
     const r = await get(`https://ezanvakti.emushaf.net/ilceler/${id}`);
     ilceCache[id] = r.status === 200 ? JSON.parse(r.text) : [];
   }
+  return ilceCache[id];
+}
+let swissIds = null;
+async function ditibCity(name, st) {
+  if (st === 'CH') {
+    if (!swissIds) {
+      const u = await get('https://ezanvakti.emushaf.net/ulkeler');
+      const ch = u.status === 200 ? JSON.parse(u.text).find(x => /ISVICRE|SWITZERLAND/i.test(x.UlkeAdi + ' ' + (x.UlkeAdiEn || ''))) : null;
+      const r = ch ? await get(`https://ezanvakti.emushaf.net/sehirler/${ch.UlkeID}`) : { status: 0 };
+      swissIds = r.status === 200 ? JSON.parse(r.text).map(x => x.SehirID) : [];
+    }
+    const want = norm(name);
+    for (const sid of swissIds) {
+      const hit = (await ilceler(sid)).find(x => norm(x.IlceAdi) === want || norm(x.IlceAdiEn || '') === want || norm(x.IlceAdi) === norm(deumlaut(name.toLowerCase())));
+      if (hit) return { id: hit.IlceID, name: hit.IlceAdi };
+    }
+    return null;
+  }
+  const id = STATES[st];
+  await ilceler(id);
   const want = norm(name);
   const list = ilceCache[id];
   const hit = list.find(x => norm(x.IlceAdi) === want || norm(x.IlceAdiEn || '') === want)
@@ -81,11 +106,12 @@ async function ditibCity(name, st) {
 
 const cities = [], report = [];
 for (const [name, st] of CANDIDATES) {
-  const iv = await probeIvwp(name);
+  const iv = await probeIvwp(name, st);
   const dt = await ditibCity(name, st);
   const id = norm(deumlaut(name.toLowerCase())).toLowerCase();
-  if (iv.result === 'ivwp') cities.push({ id, name, source: 'ivwp', url: iv.url, ditib: dt?.id ?? null });
-  else if (iv.result === 'none' && dt) cities.push({ id, name, source: 'ditib', ditib: dt.id });
+  const country = st === 'CH' ? 'CH' : 'DE';
+  if (iv.result === 'ivwp') cities.push({ id, name, country, source: 'ivwp', url: iv.url, ditib: dt?.id ?? null });
+  else if (iv.result === 'none' && dt) cities.push({ id, name, country, source: 'ditib', ditib: dt.id });
   report.push(`${name.padEnd(16)} ivwp=${iv.result}${iv.times ? ' Fajr ' + iv.times.fajr : ''}  ditib=${dt ? dt.name + '#' + dt.id : '-'}`);
 }
 console.log(report.join('\n'));
