@@ -7,3 +7,15 @@ Anzeigetafel mit den Gebetszeiten der IVWP-Moschee Hamburg.
 - Fehlt der heutige Tag in `ivwp.json`, berechnet die App die Zeiten selbst (auf IVWP abgestimmt).
 
 Manuell abrufen: Reiter **Actions** → „IVWP-Gebetszeiten abrufen“ → **Run workflow**.
+
+## Gebete lernen
+
+- `lernen.js`: Ablauf der fünf Pflichtgebete je Rechtsschule und Lernziel, Figur und Wiedergabe.
+- `lernen-daten.js`: arabische Texte, Umschrift, Übersetzung und die Liste der vorhandenen Aufnahmen (`aufnahmen`).
+- `audio/gebet/<formel>.mp3` und `audio/gebet/quran/<sure><vers>.mp3`. Eine neue Aufnahme (z. B. `amin.mp3`) hier ablegen und den Namen in `aufnahmen.formeln` eintragen.
+
+Quellen der Aufnahmen (nur nicht kommerzieller Gebrauch, die Rechte liegen bei den Rezitatoren und Herausgebern):
+
+- Koranverse und Ta'awwudh: Mahmoud Khalil Al-Hussary, everyayah.com
+- Takbir und Formeln aus „Hisn al-Muslim“: assabile.com
+- Friedensgruß: Scheich Sudais, Mekka, archive.org/details/Night11makkahWitrAndDuaAlQunootAudio
