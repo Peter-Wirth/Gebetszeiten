@@ -327,7 +327,7 @@ function zeigeSchritt(){
   bewege(abs[0].pose);knoepfe();
 }
 function zeigeTonHinweis(){
-  $('ltonnote').textContent='Für das Amin, den malikitischen Qunut und den schafiitischen und malikitischen Taschahhud gibt es noch keine Aufnahme. '+(stimme?'Diese Stellen spricht die arabische Stimme deines Geräts.':'Diese Stellen bleiben stumm, weil dein Gerät keine arabische Stimme hat.');
+  $('ltonnote').textContent='Für das Amin, den malikitischen Qunut, den schafiitischen und malikitischen Taschahhud und den kurzen Segen im ersten schafiitischen Sitzen gibt es noch keine Aufnahme. '+(stimme?'Diese Stellen spricht die arabische Stimme deines Geräts.':'Diese Stellen bleiben stumm, weil dein Gerät keine arabische Stimme hat.');
 }
 function waehle(k){
   halt();gebet=k;const g=GEBETE[k];
