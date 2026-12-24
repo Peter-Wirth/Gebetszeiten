@@ -3,7 +3,8 @@
 window.LERNEN_DATEN={
 // Vorhandene Aufnahmen in audio/gebet/. Fehlt eine Formel hier, spricht die arabische Gerätestimme.
 // Koranverse werden nie von der Gerätestimme gesprochen.
-aufnahmen:{formeln:[],suren:[]},
+aufnahmen:{formeln:['ighfir','ighfirLang','qunutSchafii','rabbana','ruku','salam','salamKurz','salawat','sami','sudschud','takbir','taschahhudMasud','tawwudh','thana','wadschahtu','zuflucht'],
+  suren:[1,93,94,95,97,103,108,109,112,113,114]},
 // Suren: [arabisch, Umschrift, Bedeutung] je Vers
 suren:{
   1:{"name":"Al-Fatiha","de":"Die Eröffnende","v":[["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","Bismi llahi r-rahmani r-rahim","Im Namen Allahs, des Allerbarmers, des Barmherzigen"],["ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","Al-hamdu lillahi rabbi l-alamin","Alles Lob gebührt Allah, dem Herrn der Welten"],["ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","Ar-rahmani r-rahim","dem Allerbarmer, dem Barmherzigen"],["مَٰلِكِ يَوۡمِ ٱلدِّينِ","Maliki yaumi d-din","dem Herrscher am Tag des Gerichts"],["إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ","Iyyaka nabudu wa iyyaka nastain","Dir allein dienen wir und Dich allein bitten wir um Hilfe"],["ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ","Ihdina s-sirata l-mustaqim","Führe uns den geraden Weg"],["صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ","Sirata lladhina anamta alaihim ghairi l-maghdubi alaihim wa la d-dallin","den Weg derer, denen Du Gnade erwiesen hast, nicht derer, die Zorn auf sich zogen, und nicht der Irregehenden"]]},

@@ -309,7 +309,8 @@ function knoepfe(ende=false){
 }
 function markiere(i){
   document.querySelectorAll('#ltext .ab').forEach(e=>{const an=+e.dataset.i===i;e.classList.toggle('an',an);
-    if(an&&spielt){const b=e.getBoundingClientRect(),u=innerHeight-190;if(b.bottom>u||b.top<0)scrollBy({top:b.bottom-u+10,behavior:ruhig.matches?'auto':'smooth'})}});
+    if(an&&spielt){const b=e.getBoundingClientRect(),o=document.querySelector('.buehne').offsetHeight+16,u=innerHeight-190;
+      if(b.top<o||b.bottom>u)scrollBy({top:b.top<o||b.height>u-o?b.top-o:b.bottom-u+10,behavior:ruhig.matches?'auto':'smooth'})}});
 }
 function zeigeSchritt(){
   const s=schritte[si],g=GEBETE[gebet],anf=opt.ziel==='anfaenger',abs=abschnitte(s);
@@ -326,12 +327,7 @@ function zeigeSchritt(){
   bewege(abs[0].pose);knoepfe();
 }
 function zeigeTonHinweis(){
-  const a=D.aufnahmen;
-  const fehlt=Object.keys(F).some(k=>!F[k].koran&&!a.formeln.includes(k));
-  const t=[];
-  if(!a.suren.length)t.push('Für die Koranverse fehlen noch die Aufnahmen, sie werden im Text mitgeführt.');
-  if(fehlt)t.push(stimme?'Formeln ohne Aufnahme spricht die arabische Stimme deines Geräts.':'Formeln ohne Aufnahme bleiben stumm, weil dein Gerät keine arabische Stimme hat.');
-  $('ltonnote').textContent=t.join(' ');
+  $('ltonnote').textContent='Für das Amin, den malikitischen Qunut und den schafiitischen und malikitischen Taschahhud gibt es noch keine Aufnahme. '+(stimme?'Diese Stellen spricht die arabische Stimme deines Geräts.':'Diese Stellen bleiben stumm, weil dein Gerät keine arabische Stimme hat.');
 }
 function waehle(k){
   halt();gebet=k;const g=GEBETE[k];
