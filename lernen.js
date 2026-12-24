@@ -309,8 +309,14 @@ function knoepfe(ende=false){
 }
 function markiere(i){
   document.querySelectorAll('#ltext .ab').forEach(e=>{const an=+e.dataset.i===i;e.classList.toggle('an',an);
-    if(an&&spielt){const b=e.getBoundingClientRect(),o=document.querySelector('.buehne').offsetHeight+16,u=innerHeight-190;
-      if(b.top<o||b.bottom>u)scrollBy({top:b.top<o||b.height>u-o?b.top-o:b.bottom-u+10,behavior:ruhig.matches?'auto':'smooth'})}});
+    if(an&&spielt)scrolleZu(e)});
+}
+// Sichtbarer Textbereich: unter dem Bild des Imams bis zum Ende von .lscroll
+function scrolleZu(e,oben=false){
+  const l=$('lscroll'),r=l.getBoundingClientRect(),b=e.getBoundingClientRect();
+  const o=r.top+document.querySelector('.buehne').offsetHeight+8,u=r.bottom-8;
+  if(oben){if(b.top<o)l.scrollTop+=b.top-o;return}
+  if(b.top<o||b.bottom>u)l.scrollBy({top:b.top<o||b.height>u-o?b.top-o:b.bottom-u,behavior:ruhig.matches?'auto':'smooth'});
 }
 function zeigeSchritt(){
   const s=schritte[si],g=GEBETE[gebet],anf=opt.ziel==='anfaenger',abs=abschnitte(s);
@@ -324,7 +330,7 @@ function zeigeSchritt(){
   $('ltext').innerHTML=abs.map((x,i)=>x.ruhe?'':`<div class="ab" data-i="${i}"><div class="abk"><span class="${x.laut?'laut':'leise'}">${x.laut?'laut':'leise'}</span>${x.mal>1?`<span>${x.mal}-mal</span>`:''}</div><p class="ar" lang="ar" dir="rtl">${x.ar}</p><p class="um">${x.um}</p><p class="de">${x.de}</p></div>`).join('')||'<p class="note">Hier wird nichts gesprochen.</p>';
   $('ltext').classList.toggle('kurz',!anf);
   document.querySelectorAll('#labl button').forEach((b,i)=>{if(i===si)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
-  bewege(abs[0].pose);knoepfe();
+  bewege(abs[0].pose);knoepfe();scrolleZu($('ltitel'),true);
 }
 function zeigeTonHinweis(){
   $('ltonnote').textContent='Für das Amin, den malikitischen Qunut, den schafiitischen und malikitischen Taschahhud und den kurzen Segen im ersten schafiitischen Sitzen gibt es noch keine Aufnahme. '+(stimme?'Diese Stellen spricht die arabische Stimme deines Geräts.':'Diese Stellen bleiben stumm, weil dein Gerät keine arabische Stimme hat.');
@@ -348,7 +354,7 @@ $('lplay').onclick=()=>{if(spielt)halt();else{if($('lplay').dataset.ende){si=0;z
 $('lprev').onclick=()=>gehe(si-1);
 $('lnext').onclick=()=>gehe(si+1,spielt||$('lnext').classList.contains('bereit'));
 $('lhoer').onclick=()=>{zi=0;start(true)};
-$('labl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gehe(+b.dataset.i);$('lpanel').scrollIntoView({block:'start'})});
+$('labl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gehe(+b.dataset.i)});
 addEventListener('hashchange',()=>{if(location.hash!=='#lernen'&&spielt)halt()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&spielt)halt()});
 // Der Gebetsruf hat Vorrang

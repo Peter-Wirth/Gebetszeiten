@@ -160,7 +160,15 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .howto svg{width:18px;height:18px;vertical-align:-3px}
 .panel .file,.panel>button{margin:4px 4px 4px 0}
 .offs input{width:100%}
-/* Gebete lernen */
+/* Gebete lernen: die Seite selbst scrollt hier nicht, nur der Bereich .lscroll.
+   Sonst verschiebt das iPhone beim automatischen Mitscrollen die unteren Leisten. */
+button,a{touch-action:manipulation}
+html.lv,html.lv body{height:100%;overflow:hidden}
+html.lv .wrap{max-width:none;height:100vh;height:100dvh;padding:0 0 calc(86px + env(safe-area-inset-bottom,0px))}
+html.lv main{height:100%}
+html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
+.lscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin-top:env(safe-area-inset-top,0px);padding:0 max(14px,calc(50% - 286px)) 12px}
+.lscroll .vh{padding-top:20px}
 .ltabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}
 .ltabs button{min-height:52px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(11px,3.3vw,15px);line-height:1.25}
 .ltabs b{font-weight:500}
@@ -168,7 +176,7 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .ltabs button[aria-selected=true]{border-color:var(--gold);color:var(--gold);background:#242a33}
 .lkopf{text-align:center;font-weight:700;font-size:18px;margin:0}
 .lsub{text-align:center;color:var(--mute);font-size:14px;margin:2px 0 10px}
-.buehne{position:sticky;top:max(6px,env(safe-area-inset-top,0px));z-index:2;border:1px solid var(--edge);border-radius:18px;background:#0a1512;overflow:hidden}
+.buehne{position:sticky;top:0;z-index:2;border:1px solid var(--edge);border-radius:18px;background:#0a1512;overflow:hidden}
 .buehne>svg{display:block;width:100%;height:auto;max-height:min(31vh,320px)}
 .lrak{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:14px;color:var(--mute);flex-wrap:wrap}
 .lrak ol{display:flex;gap:6px;list-style:none;margin:0;padding:0}
@@ -195,7 +203,7 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .ab .um{font-weight:500}
 .ab .de{color:var(--mute);font-size:15px;margin-top:2px}
 .kurz .de{display:none}
-.lbtns{position:sticky;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:3;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;margin-top:14px;padding:8px;border:1px solid var(--edge);border-radius:16px;background:#11141af2}
+.lbtns{flex:none;width:min(572px,calc(100% - 28px));margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;padding:8px;border:1px solid var(--edge);border-radius:16px;background:#11141af2}
 .lbtns button{padding:0 8px}
 .lbtns button:disabled{opacity:.4;cursor:default}
 #lplay{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-color:var(--gold);color:var(--gold)}
@@ -273,6 +281,7 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
   </section>
 
   <section class="view" id="v-lernen" aria-labelledby="lh" hidden>
+    <div class="lscroll" id="lscroll">
     <h2 class="vh" id="lh">GEBETE LERNEN</h2>
     <div class="ltabs" id="ltabs" role="tablist" aria-label="Gebete">
       <button type="button" id="lback"><b>‹ Zurück</b><span>Home</span></button>
@@ -298,11 +307,12 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
       <div class="ldet" id="ldet"></div>
       <p id="lstand" role="status"></p>
       <div class="qbtns"><button type="button" id="lhoer">Leise Stellen anhören</button></div>
-      <div class="lbtns"><button type="button" id="lprev">Vorher</button><button type="button" id="lplay"></button><button type="button" id="lnext">Weiter</button></div>
       <details><summary>Ablauf im Überblick</summary><div id="labl"></div></details>
       <p class="note" id="ltonnote"></p>
       <p class="note">Gezeigt werden die Pflichteinheiten in der Haltung für Männer, jeweils nach der verbreiteten Ansicht der gewählten Rechtsschule. Für Frauen gelten in einigen Haltungen Abweichungen. Bei Fragen hilft dir der Imam deiner Moschee.</p>
     </div>
+    </div>
+    <div class="lbtns"><button type="button" id="lprev">Vorher</button><button type="button" id="lplay"></button><button type="button" id="lnext">Weiter</button></div>
   </section>
 
   <section class="view" id="v-einstellungen" aria-labelledby="sh" hidden>
@@ -476,7 +486,7 @@ const VIEWS=['home','kalender','qibla','lernen','einstellungen'];
 let view='home';
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
-  view=v;
+  view=v;document.documentElement.classList.toggle('lv',v==='lernen');
   for(const x of VIEWS)$('v-'+x).hidden=x!==v;
   document.querySelectorAll('.tabbar a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='kalender')renderCal();
