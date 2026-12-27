@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gebetszeiten">
 <title>Gebetszeiten Hamburg</title>
+<script src="sprache.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -58,9 +59,9 @@ button:hover{border-color:#454b56}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .scroll{overflow-x:auto;border:1px solid var(--edge);border-radius:12px;background:#11141a}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:9px 4px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--edge);font-size:14px}
-th:first-child,td:first-child{text-align:left;padding-left:12px}
-th:last-child,td:last-child{padding-right:12px}
+th,td{padding:9px 4px;text-align:end;white-space:nowrap;border-bottom:1px solid var(--edge);font-size:14px}
+th:first-child,td:first-child{text-align:start;padding-inline-start:12px}
+th:last-child,td:last-child{padding-inline-end:12px}
 th{color:var(--mute);font-weight:400;font-size:13px}
 tr.today td{color:var(--led)}
 tr:last-child td{border-bottom:0}
@@ -84,7 +85,7 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .playing.show{display:flex}
 @media(max-width:380px){th,td{padding:8px 3px;font-size:13px}}
 /* Städteauswahl */
-.cbar{display:flex;justify-content:flex-end;margin:-10px -4px 6px 0}
+.cbar{display:flex;justify-content:flex-end;margin:-10px 0 6px;margin-inline-end:-4px}
 .citybtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;font-size:15px;border-radius:999px;border:1px solid var(--edge);background:#161a21;color:var(--ink)}
 .citybtn svg{width:16px;height:16px}
 .citybtn.ditib,.ci.ditib{border-color:#a8382b;background:#3a1410;color:#ffc2b8}
@@ -96,7 +97,7 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .sheethd button{width:44px;padding:0}
 .redtag{display:inline-block;padding:0 6px;border-radius:6px;background:#3a1410;border:1px solid #a8382b;color:#ffc2b8}
 .clist{overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:4px 2px 8px}
-.ci{text-align:left;font-size:15px;min-height:46px;padding:0 12px;background:var(--card)}
+.ci{text-align:start;font-size:15px;min-height:46px;padding:0 12px;background:var(--card)}
 .ci[aria-current=true]{border:2px solid var(--gold);color:var(--gold)}
 .ci.ditib[aria-current=true]{border-color:var(--gold)}
 /* Menü und Ansichten */
@@ -161,10 +162,10 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .zbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #zid{overflow-wrap:anywhere}
 .howto{margin-top:12px;border:1px solid var(--edge);border-radius:12px;background:var(--card);padding:12px 16px}
-.howto ol{margin:6px 0 0;padding-left:22px}
+.howto ol{margin:6px 0 0;padding-inline-start:22px}
 .howto li{margin:6px 0}
 .howto svg{width:18px;height:18px;vertical-align:-3px}
-.panel .file,.panel>button{margin:4px 4px 4px 0}
+.panel .file,.panel>button{margin-block:4px;margin-inline:0 4px}
 .offs input{width:100%}
 .spanel[hidden]{display:none}
 .spanel .panel{margin-top:14px}
@@ -174,7 +175,7 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .spanel .kaffee a{display:grid;place-items:center;min-height:52px;border:1px solid var(--gold);border-radius:10px;background:#161a21;font-weight:700;text-decoration:none}
 .kaffee a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #vliste h3{font-size:16px;margin:12px 0 4px;color:var(--gold);font-weight:500}
-#vliste ul{margin:0;padding-left:20px}
+#vliste ul{margin:0;padding-inline-start:20px}
 #vliste li{margin:4px 0}
 /* Gebete lernen: die Seite selbst scrollt hier nicht, nur der Bereich .lscroll.
    Sonst verschiebt das iPhone beim automatischen Mitscrollen die unteren Leisten. */
@@ -203,7 +204,7 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
 .lrak li{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--edge);font-size:14px}
 .lrak li.an{border-color:var(--gold);background:var(--gold);color:#1a1205;font-weight:700}
 .lrak li.fertig{border-color:var(--green);color:var(--green)}
-#lnr{margin-left:auto}
+#lnr{margin-inline-start:auto}
 .lbar{height:4px;background:var(--edge)}
 .lbar i{display:block;height:100%;background:var(--gold)}
 #ltitel{font-size:21px;font-weight:700;margin:16px 0 4px;color:var(--gold)}
@@ -217,7 +218,7 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
 .ldet figure{margin:0;flex:0 1 150px;text-align:center;border:1px solid var(--edge);border-radius:12px;background:var(--card);padding:8px}
 .ldet svg{width:100%;max-width:110px;height:auto}
 .ldet figcaption{font-size:13px;color:var(--mute);line-height:1.3;margin-top:4px}
-.ab{border:1px solid var(--edge);border-left:4px solid var(--edge);border-radius:12px;background:var(--card);padding:10px 14px;margin-top:8px}
+.ab{border:1px solid var(--edge);border-inline-start:4px solid var(--edge);border-radius:12px;background:var(--card);padding:10px 14px;margin-top:8px}
 .ab.an{border-color:var(--green)}
 .ab p{margin:0}
 .abk{display:flex;gap:8px;font-size:13px;color:var(--mute)}
@@ -237,11 +238,11 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
 .lzeile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .lzeile details{margin:0;padding:4px 14px}
 .lzeile details[open],.lzeile details[open]+#twbtn{grid-column:1/-1}
-#twbtn{min-height:54px;padding:4px 14px;border-radius:12px;background:#11141a;font-size:16px;text-align:left}
+#twbtn{min-height:54px;padding:4px 14px;border-radius:12px;background:#11141a;font-size:16px;text-align:start}
 .twin{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 2px 8px}
 .twin h3{font-size:17px;margin:18px 0 4px;color:var(--gold);font-weight:500}
 .twin p{margin:6px 0}
-.twin ul{margin:0;padding-left:20px}
+.twin ul{margin:0;padding-inline-start:20px}
 .twl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .twk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 14px;align-items:center;border:1px solid var(--edge);border-radius:12px;background:var(--card);padding:12px}
 .twk svg{display:block;width:100%;max-width:240px;margin:0 auto;border-radius:10px;background:#10241d}
@@ -251,11 +252,15 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
 .twk .ar{font-family:Amiri,serif;font-size:24px;line-height:1.9;text-align:right}
 #labl h3{font-size:15px;color:var(--gold);margin:12px 0 6px;font-weight:500}
 #labl div{display:grid;gap:4px}
-#labl button{text-align:left;min-height:44px}
+#labl button{text-align:start;min-height:44px}
 #labl button[aria-current]{border-color:var(--gold);color:var(--gold)}
 .voices small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
 .voices label:has(small){padding:10px 12px}
 .voices input,.chk input{flex:none}
+/* Arabisch: verbundene Schrift verträgt keinen Buchstabenabstand, Uhrzeiten laufen von links nach rechts */
+[dir=rtl] :is(h1,.vh){letter-spacing:0}
+.seg,.pb .tm{direction:ltr}
+[dir=rtl] address{unicode-bidi:plaintext;text-align:right}
 </style>
 </head>
 <body>
@@ -417,6 +422,10 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
       <h2 id="fh">Fehler gefunden?</h2>
       <p class="note">Wenn dir in der App ein Fehler auffällt, schreib bitte eine E-Mail an <a href="mailto:islam@pm-wirth.de?subject=Fehler%20in%20der%20Gebetszeiten-App">islam@pm-wirth.de</a>.</p>
     </section>
+    <section class="panel" aria-labelledby="sprph">
+      <h2 id="sprph">Sprache (Language)</h2>
+      <fieldset class="voices" id="sprachen" aria-labelledby="sprph"></fieldset>
+    </section>
     <section class="panel" aria-labelledby="hh">
       <h2 id="hh">Auf den Home-Bildschirm</h2>
       <p class="note" id="instnote">Lege die App als Symbol auf deinen Home-Bildschirm. Sie öffnet sich dann wie eine eigene App, ohne Adresszeile.</p>
@@ -487,6 +496,7 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
 <audio id="lton" preload="auto"></audio>
 <script>
 {
+T.seite();
 // Gebetszeiten-Berechnung (angelehnt an PrayTimes.org-Algorithmus)
 const Calc = (() => {
   const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
@@ -549,11 +559,11 @@ const Calc = (() => {
 
 
 const P=[
-  {k:'fajr',de:'Morgengebet',lat:'Fajr',ar:'الفجر'},
-  {k:'dhuhr',de:'Mittagsgebet',lat:'Dhuhr',ar:'الظهر'},
-  {k:'asr',de:'Nachmittagsgebet',lat:'Asr',ar:'العصر'},
-  {k:'maghrib',de:'Abendgebet',lat:'Maghrib',ar:'المغرب'},
-  {k:'isha',de:'Nachtgebet',lat:'Isha',ar:'العشاء'}];
+  {k:'fajr',de:T('Morgengebet'),lat:T('Fajr'),latein:'Fajr',ar:'الفجر'},
+  {k:'dhuhr',de:T('Mittagsgebet'),lat:T('Dhuhr'),latein:'Dhuhr',ar:'الظهر'},
+  {k:'asr',de:T('Nachmittagsgebet'),lat:T('Asr'),latein:'Asr',ar:'العصر'},
+  {k:'maghrib',de:T('Abendgebet'),lat:T('Maghrib'),latein:'Maghrib',ar:'المغرب'},
+  {k:'isha',de:T('Nachtgebet'),lat:T('Isha'),latein:'Isha',ar:'العشاء'}];
 const KEYS=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
 const DEF={fajr:2,sunrise:-4,dhuhr:7,asr:7,maghrib:3.5,isha:1.5};
 const HOME={lat:53.5511,lng:9.9937};
@@ -561,12 +571,12 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 const KEY='gebetszeiten-offsets-v1';
 let user=store.get(KEY,{});
 const cfg=(co=[HOME.lat,HOME.lng])=>({lat:co[0],lng:co[1],fajrAngle:16,ishaAngle:18,asrFactor:1,offsets:Object.fromEntries(KEYS.map(k=>[k,DEF[k]+(+user[k]||0)]))});
-const MON=['Muharram','Safar','Rabi al-Awwal','Rabi al-Achir','Dschumada al-Ula','Dschumada al-Achira','Radschab','Schaban','Ramadan','Schawwal','Dhu l-Qada','Dhu l-Hiddscha'];
-const WD=['Al-Ahad','Al-Ithnain','Ath-Thulatha','Al-Arbia','Al-Chamis','Al-Dschumua','As-Sabt'];
+const MON=[T('Muharram'),T('Safar'),T('Rabi al-Awwal'),T('Rabi al-Achir'),T('Dschumada al-Ula'),T('Dschumada al-Achira'),T('Radschab'),T('Schaban'),T('Ramadan'),T('Schawwal'),T('Dhu l-Qada'),T('Dhu l-Hiddscha')];
+const WD=[T('Al-Ahad'),T('Al-Ithnain'),T('Ath-Thulatha'),T('Al-Arbia'),T('Al-Chamis'),T('Al-Dschumua'),T('As-Sabt')];
 function hijri(d){
   try{const parts=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);
     const g=t=>+parts.find(p=>p.type===t).value.replace(/\D/g,'');
-    return WD[d.getDay()]+', '+g('day')+'. '+MON[g('month')-1]+' '+g('year')+' n. H.';}catch(e){return ''}
+    return T('{wt}, {tag}. {monat} {jahr} n. H.',{wt:WD[d.getDay()],tag:g('day'),monat:MON[g('month')-1],jahr:g('year')});}catch(e){return ''}
 }
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
@@ -609,7 +619,7 @@ function route(){
 window.addEventListener('hashchange',route);
 
 // ---- Home: Anzeigetafel ----
-$('rows').innerHTML=P.map(p=>`<div class="row" id="r-${p.k}"><div><div class="n">${p.de}</div><div class="s">${p.lat} · <span lang="ar">${p.ar}</span></div></div><div class="seg t"><span class="g">88:88</span><span class="v" id="t-${p.k}">--:--</span></div></div>`).join('');
+$('rows').innerHTML=P.map(p=>`<div class="row" id="r-${p.k}"><div><div class="n">${p.de}</div><div class="s">${T.code==='ar'?p.latein:`${p.lat} · <span lang="ar">${p.ar}</span>`}</div></div><div class="seg t"><span class="g">88:88</span><span class="v" id="t-${p.k}">--:--</span></div></div>`).join('');
 let cur={key:null};
 function tick(){
   const now=new Date(),day=dayOnly(now);
@@ -618,14 +628,14 @@ function tick(){
   if(cur.key!==key){
     const dayChanged=!cur.key||cur.key.slice(0,10)!==key.slice(0,10);
     cur.key=key;cur.today=timesFor(day);cur.tom=timesFor(addDays(day,1));
-    $('date').textContent=now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    $('date').textContent=now.toLocaleDateString(T.locale,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
     $('hijri').textContent=hijri(now);
     const c=city();
     $('cityname').textContent=c.name.toUpperCase();$('citylbl').textContent=c.name;$('citybtn').classList.toggle('ditib',c.source==='ditib');
     $('rise').textContent=cur.today?Calc.fmt(cur.today.t.sunrise):'--:--';
-    $('src').textContent=!cur.today?'–':cur.today.src==='ivwp'?'ivwp.de':cur.today.src==='ditib'?'DITIB':'berechnet';
-    const nt=c.note?'Für '+c.name+' gibt es keine eigenen Zeiten, angezeigt werden die '+c.note.replace(/von (\S+)/,(m,x)=>'von '+x[0]+x.slice(1).toLowerCase())+'.':'';
-    $('srcnote').textContent=!cur.today?'Für '+c.name+' sind gerade keine Zeiten geladen. Bitte später noch einmal öffnen.':cur.today.src==='calc'?'Die Zeiten von ivwp.de für heute sind noch nicht abgerufen, daher berechnet.':nt;
+    $('src').textContent=!cur.today?'–':cur.today.src==='ivwp'?'ivwp.de':cur.today.src==='ditib'?'DITIB':T('berechnet');
+    const nt=c.note?T('Für {stadt} gibt es keine eigenen Zeiten, angezeigt werden die DITIB-Zeiten von {ort}.',{stadt:c.name,ort:c.note.replace(/^.*von (\S)(\S*)$/,(m,a,b)=>a+b.toLowerCase())}):'';
+    $('srcnote').textContent=!cur.today?T('Für {stadt} sind gerade keine Zeiten geladen. Bitte später noch einmal öffnen.',{stadt:c.name}):cur.today.src==='calc'?T('Die Zeiten von ivwp.de für heute sind noch nicht abgerufen, daher berechnet.'):nt;
     if(dayChanged)calMonth=new Date(day.getFullYear(),day.getMonth(),1);
     if(view==='kalender')renderCal();
   }
@@ -639,7 +649,8 @@ function tick(){
     $('r-'+p.k).classList.toggle('next',p===next);
   }
   const mins=Math.max(0,Math.ceil((nextAt-now)/60000));
-  $('cd').textContent='Nächstes Gebet: '+next.de+(tomorrow?' (morgen)':'')+' in '+Math.floor(mins/60)+' Std '+(mins%60)+' Min';
+  const wann={gebet:T.klein(next.de),h:Math.floor(mins/60),m:mins%60};
+  $('cd').textContent=(tomorrow?T('Nächstes Gebet: {gebet} (morgen) in {h} Std {m} Min',wann):T('Nächstes Gebet: {gebet} in {h} Std {m} Min',wann));
 }
 
 // ---- Kalender mit verrichteten Gebeten ----
@@ -649,22 +660,22 @@ let calMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 function renderCal(){
   const today=dayOnly(new Date()),now=new Date();
   const y=calMonth.getFullYear(),m=calMonth.getMonth(),n=new Date(y,m+1,0).getDate();
-  $('mtitle').textContent=calMonth.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
+  $('mtitle').textContent=calMonth.toLocaleDateString(T.locale,{month:'long',year:'numeric'});
   let html='',sum=0,possible=0;
   for(let i=1;i<=n;i++){
     const d=new Date(y,m,i),id=iso(d),r=timesFor(d),dd=done[id]||[],isToday=d.getTime()===today.getTime();
     const cnt=P.filter(p=>dd.includes(p.k)).length;
-    html+=`<div class="day${isToday?' today':''}" id="d-${id}"><div class="dh"><div class="dn">${i}</div><div class="dw">${d.toLocaleDateString('de-DE',{weekday:'long'})}${isToday?'<small>Heute</small>':''}</div><div class="cnt${cnt===5?' full':''}">${cnt}/5</div></div><div class="pr">`;
+    html+=`<div class="day${isToday?' today':''}" id="d-${id}"><div class="dh"><div class="dn">${i}</div><div class="dw">${d.toLocaleDateString(T.locale,{weekday:'long'})}${isToday?`<small>${T('Heute')}</small>`:''}</div><div class="cnt${cnt===5?' full':''}">${cnt}/5</div></div><div class="pr">`;
     for(const p of P){
       if(!r){const on=dd.includes(p.k);html+=`<button type="button" class="pb" data-d="${id}" data-k="${p.k}" aria-pressed="${on}" ${d>now&&!on?'disabled':''}><span>${p.lat}</span><span class="tm">--:--</span><span class="ck">${CHECK}</span></button>`;continue}
       const at=toDate(d,r.t[p.k]),future=at>now,on=dd.includes(p.k);
       if(!future){possible++;if(on)sum++}
-      html+=`<button type="button" class="pb" data-d="${id}" data-k="${p.k}" aria-pressed="${on}" ${future&&!on?'disabled':''} aria-label="${p.lat} ${Calc.fmt(r.t[p.k])}${on?' verrichtet':''}"><span>${p.lat}</span><span class="tm">${Calc.fmt(r.t[p.k])}</span><span class="ck">${CHECK}</span></button>`;
+      html+=`<button type="button" class="pb" data-d="${id}" data-k="${p.k}" aria-pressed="${on}" ${future&&!on?'disabled':''} aria-label="${p.lat} ${Calc.fmt(r.t[p.k])}${on?' '+T('verrichtet'):''}"><span>${p.lat}</span><span class="tm">${Calc.fmt(r.t[p.k])}</span><span class="ck">${CHECK}</span></button>`;
     }
     html+='</div></div>';
   }
   $('days').innerHTML=html;
-  $('mstats').textContent=possible?`In diesem Monat ${sum} von ${possible} fälligen Gebeten verrichtet.`:'';
+  $('mstats').textContent=possible?T('In diesem Monat {n} von {alle} fälligen Gebeten verrichtet.',{n:sum,alle:possible}):'';
 }
 function scrollToToday(){const el=$('d-'+iso(new Date()));if(el&&!$('v-kalender').hidden)requestAnimationFrame(()=>el.scrollIntoView({block:'center'}))}
 $('days').addEventListener('click',e=>{
@@ -685,17 +696,18 @@ let heading=null,compassOn=false;
 const rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI;
 function bearing(a,b){const y=Math.sin(rad(b.lng-a.lng))*Math.cos(rad(b.lat)),x=Math.cos(rad(a.lat))*Math.sin(rad(b.lat))-Math.sin(rad(a.lat))*Math.cos(rad(b.lat))*Math.cos(rad(b.lng-a.lng));return (deg(Math.atan2(y,x))+360)%360}
 function dist(a,b){const h=Math.sin(rad(b.lat-a.lat)/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(rad(b.lng-a.lng)/2)**2;return 6371*2*Math.asin(Math.sqrt(h))}
-const DIRS=['Nord','Nordost','Ost','Südost','Süd','Südwest','West','Nordwest'];
+const DIRS=[T('Nord'),T('Nordost'),T('Ost'),T('Südost'),T('Süd'),T('Südwest'),T('West'),T('Nordwest')];
 $('ticks').innerHTML=Array.from({length:72},(_,i)=>{const a=i*5,l=a%90===0?12:a%30===0?8:4;return `<line x1="0" y1="-98" x2="0" y2="${-98+l}" stroke="${a%30===0?'#6b717c':'#3a3f48'}" stroke-width="${a%30===0?1.6:1}" transform="rotate(${a})"/>`}).join('');
+const fett=(b,t='')=>`<b>${b}</b>${t}`;
 function renderQibla(){
   const q=bearing(qpos,KAABA);
   $('kaaba').setAttribute('transform',`rotate(${q.toFixed(1)})`);$('kicon').setAttribute('transform',`rotate(${(-q).toFixed(1)} 0 -80)`);
-  $('qinfo').textContent=`${Math.round(q)}° ${DIRS[Math.round(q/45)%8]} · ${Math.round(dist(qpos,KAABA)).toLocaleString('de-DE')} km bis Mekka · Standort: ${qpos.name}`;
+  $('qinfo').textContent=T('{grad}° {richtung} · {km} km bis Mekka · Standort: {ort}',{grad:Math.round(q),richtung:DIRS[Math.round(q/45)%8],km:Math.round(dist(qpos,KAABA)).toLocaleString(T.locale),ort:qpos.name==='aktueller Ort'?T('aktueller Ort'):qpos.name});
   const st=$('qstate');
   if(heading==null){
-    $('dial').style.transform='';$('hubok').setAttribute('visibility','hidden');$('hubtxt').textContent='Qibla';$('hub').setAttribute('stroke','var(--edge)');
+    $('dial').style.transform='';$('hubok').setAttribute('visibility','hidden');$('hubtxt').textContent=T('Qibla');$('hub').setAttribute('stroke','var(--edge)');
     st.className='qstate';
-    st.innerHTML=compassOn?'<b>Warte auf Kompass …</b>Bewege das Handy kurz in einer Acht.':(needsPerm?'<b>Tippe einmal auf den Bildschirm</b>Dann startet der Kompass.':'<b>Kompass startet …</b>');
+    st.innerHTML=compassOn?fett(T('Warte auf Kompass …'),T('Bewege das Handy kurz in einer Acht.')):(needsPerm?fett(T('Tippe einmal auf den Bildschirm'),T('Dann startet der Kompass.')):fett(T('Kompass startet …')));
     return;
   }
   $('dial').style.transform=`rotate(${-heading}deg)`;
@@ -703,7 +715,7 @@ function renderQibla(){
   $('hubok').setAttribute('visibility',ok?'visible':'hidden');$('hubtxt').textContent=ok?'':Math.abs(Math.round(diff))+'°';
   $('hub').setAttribute('stroke',ok?'var(--green)':'var(--edge)');
   st.className='qstate'+(ok?' ok':'');
-  st.innerHTML=ok?'<b>Du bist ausgerichtet</b>Die Oberkante deines Handys zeigt zur Qibla.':`<b>Drehe dich ${diff>0?'nach rechts':'nach links'}</b>noch ${Math.abs(Math.round(diff))}°`;
+  st.innerHTML=ok?fett(T('Du bist ausgerichtet'),T('Die Oberkante deines Handys zeigt zur Qibla.')):fett(diff>0?T('Drehe dich nach rechts'):T('Drehe dich nach links'),T('noch {n}°',{n:Math.abs(Math.round(diff))}));
 }
 let lastQ=0;
 function onOrient(e){
@@ -724,7 +736,7 @@ function listen(){
   if('ondeviceorientationabsolute' in window)window.addEventListener('deviceorientationabsolute',onOrient);
   else window.addEventListener('deviceorientation',onOrient);
   if(view==='qibla')renderQibla();
-  setTimeout(()=>{if(heading==null&&view==='qibla'&&!permDenied)$('qstate').innerHTML='<b>Kein Kompass gefunden</b>Dieses Gerät liefert keine Himmelsrichtung. Die Kaaba-Markierung gilt, wenn Norden oben ist.'},5000);
+  setTimeout(()=>{if(heading==null&&view==='qibla'&&!permDenied)$('qstate').innerHTML=fett(T('Kein Kompass gefunden'),T('Dieses Gerät liefert keine Himmelsrichtung. Die Kaaba-Markierung gilt, wenn Norden oben ist.'))},5000);
 }
 let permPending=false;
 function startCompass(){ // muss direkt aus einem Tipp aufgerufen werden
@@ -734,7 +746,7 @@ function startCompass(){ // muss direkt aus einem Tipp aufgerufen werden
     permPending=true;
     DeviceOrientationEvent.requestPermission().then(r=>{permPending=false;
       if(r==='granted'){permDenied=false;$('qstart').hidden=true;listen()}
-      else{permDenied=true;$('qstart').hidden=false;$('qstate').className='qstate';$('qstate').innerHTML='<b>Kein Zugriff auf den Kompass</b>Am iPhone: Einstellungen → Apps → Safari → „Bewegung & Ausrichtung“ einschalten. Danach die App neu öffnen.'}
+      else{permDenied=true;$('qstart').hidden=false;$('qstate').className='qstate';$('qstate').innerHTML=fett(T('Kein Zugriff auf den Kompass'),T('Am iPhone: Einstellungen → Apps → Safari → „Bewegung & Ausrichtung“ einschalten. Danach die App neu öffnen.'))}
     }).catch(()=>{permPending=false;$('qstart').hidden=false});
   }catch(e){$('qstart').hidden=false}
 }
@@ -745,12 +757,12 @@ $('qstart').onclick=startCompass;
 document.addEventListener('click',()=>{if(!permDenied)startCompass()},true);
 $('qstart').hidden=true;
 $('qloc').onclick=()=>{
-  if(!navigator.geolocation){$('qinfo').textContent='Standort nicht verfügbar.';return}
-  $('qloc').textContent='Suche Standort …';
+  if(!navigator.geolocation){$('qinfo').textContent=T('Standort nicht verfügbar.');return}
+  $('qloc').textContent=T('Suche Standort …');
   navigator.geolocation.getCurrentPosition(p=>{
     qpos={lat:p.coords.latitude,lng:p.coords.longitude,name:'aktueller Ort'};store.set('gebetszeiten-ort-v1',qpos);
-    $('qloc').textContent='Standort aktualisieren';renderQibla();
-  },()=>{$('qloc').textContent='Meinen Standort verwenden';$('qinfo').textContent='Standort wurde nicht freigegeben, es gilt Hamburg.'},{enableHighAccuracy:false,timeout:15000});
+    $('qloc').textContent=T('Standort aktualisieren');renderQibla();
+  },()=>{$('qloc').textContent=T('Meinen Standort verwenden');$('qinfo').textContent=T('Standort wurde nicht freigegeben, es gilt Hamburg.')},{enableHighAccuracy:false,timeout:15000});
 };
 
 // ---- Einstellungen: Tabs ----
@@ -758,13 +770,15 @@ const STABS=[...document.querySelectorAll('#stabs button')];
 function zeigeTab(k){for(const b of STABS){const an=b.dataset.s===k;b.setAttribute('aria-selected',an);b.tabIndex=an?0:-1;$('sp-'+b.dataset.s).hidden=!an}}
 $('stabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zeigeTab(b.dataset.s)});
 $('stabs').addEventListener('keydown',e=>{
-  const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;
+  const d={ArrowRight:1,ArrowLeft:-1}[e.key]*(T.code==='ar'?-1:1);if(!d)return;
   e.preventDefault();const b=STABS[(STABS.indexOf(document.activeElement)+d+STABS.length)%STABS.length];zeigeTab(b.dataset.s);b.focus();
 });
-zeigeTab('ruf');
+let nachWechsel=false;try{nachWechsel=!!sessionStorage.getItem('gebetszeiten-sprachwechsel');sessionStorage.removeItem('gebetszeiten-sprachwechsel')}catch(e){}
+zeigeTab(nachWechsel?'sonst':'ruf'); // nach dem Sprachwechsel dort weiter, wo er ausgelöst wurde
 
 // ---- Versionen (neueste zuerst; bei jeder Änderung einen Eintrag ergänzen) ----
 const VERSIONEN=[
+  {nr:'1.13',datum:'27.12.2026',neu:['Die App spricht jetzt vier Sprachen: Deutsch, Englisch, Französisch und Arabisch. Umschalten unter Einstellungen → Sonstiges']},
   {nr:'1.12',datum:'27.12.2026',neu:['Schafiitisch Pflicht: Friedensgruß jetzt zweimal, nach rechts und nach links (der zweite ist Sunnah)','Armhaltungen berichtigt: verschränkte Arme auch bei „Pflicht“, schafiitisch über dem Bauchnabel, mit Nabellinie im Bild']},
   {nr:'1.11',datum:'27.12.2026',neu:['Sonstiges: „Buy me a coffee“ steht jetzt oben, darunter die E-Mail-Adresse für gefundene Fehler']},
   {nr:'1.10',datum:'27.12.2026',neu:['„Vor dem Gebet“ und „Teilwaschung“ stehen jetzt oben, vor den Gebetseinheiten','„Zurück“ bei „Gebete lernen“ entfernt, das Menü unten führt zu den anderen Seiten']},
@@ -785,11 +799,11 @@ const VERSIONEN=[
     'Vier Lernziele: für Anfänger und zum Auffrischen, jeweils Sunnah oder nur Pflicht',
     'Impressum und Versionsübersicht']}];
 $('vnr').textContent=VERSIONEN[0].nr;
-$('vliste').innerHTML=VERSIONEN.map(v=>`<h3>${v.nr} vom ${v.datum}</h3><ul>${v.neu.map(t=>`<li>${t}</li>`).join('')}</ul>`).join('');
+$('vliste').innerHTML=VERSIONEN.map(v=>`<h3>${T('{nr} vom {datum}',v)}</h3><ul>${v.neu.map(t=>`<li>${T(t)}</li>`).join('')}</ul>`).join('');
 
 // ---- Einstellungen: Feinabgleich ----
-const names={fajr:'Fajr',sunrise:'Sonnenaufgang',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'};
-function renderOffs(){$('offs').innerHTML=KEYS.map(k=>`<label for="o-${k}">${names[k]} (Min.)<input id="o-${k}" type="number" step="1" inputmode="numeric" value="${+user[k]||0}"></label>`).join('')}
+const names={fajr:T('Fajr'),sunrise:T('Sonnenaufgang'),dhuhr:T('Dhuhr'),asr:T('Asr'),maghrib:T('Maghrib'),isha:T('Isha')};
+function renderOffs(){$('offs').innerHTML=KEYS.map(k=>`<label for="o-${k}">${T('{name} (Min.)',{name:names[k]})}<input id="o-${k}" type="number" step="1" inputmode="numeric" value="${+user[k]||0}"></label>`).join('')}
 renderOffs();
 $('offs').addEventListener('input',e=>{const k=e.target.id.slice(2);user[k]=+e.target.value||0;store.set(KEY,user);tick()});
 $('reset').onclick=()=>{user={};try{localStorage.removeItem(KEY)}catch(x){}renderOffs();tick()};
@@ -816,12 +830,12 @@ const VOICES=[
   {id:'moazzam-mirza',name:'Moazzam Mirza'}];
 const VKEY='gebetszeiten-adhan-wahl-v1';
 let voice=store.get(VKEY,null),ownRec=null;
-$('voices').insertAdjacentHTML('beforeend',VOICES.map(v=>`<label><input type="radio" name="voice" value="${v.id}">${v.name}</label>`).join('')+'<label><input type="radio" name="voice" value="own"><span id="ownname">Eigene Datei</span></label>');
+$('voices').insertAdjacentHTML('beforeend',VOICES.map(v=>`<label><input type="radio" name="voice" value="${v.id}">${v.name}</label>`).join('')+'<label><input type="radio" name="voice" value="own"><span id="ownname"></span></label>');
 function applyVoice(){
   let v=voice;
   if(v==='own'?!ownRec:!VOICES.some(x=>x.id===v))v=VOICES[0].id; // auch für Stimmen, die es nicht mehr gibt
   document.querySelectorAll('#voices input').forEach(i=>i.checked=i.value===v);
-  $('ownname').textContent=ownRec?'Eigene Datei: '+ownRec.name:'Eigene Datei (noch keine gewählt)';
+  $('ownname').textContent=ownRec?T('Eigene Datei: {name}',{name:ownRec.name}):T('Eigene Datei (noch keine gewählt)');
   if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=''}
   if(v==='own'){const blob=ownRec.buf?new Blob([ownRec.buf],{type:ownRec.type}):ownRec.blob;audioUrl=URL.createObjectURL(blob);aud.src=audioUrl}
   else aud.src='audio/'+v+'.mp3';
@@ -834,13 +848,13 @@ $('voices').addEventListener('change',e=>{
 });
 applyVoice();
 loadFile().then(useFile).catch(()=>{});
-$('afile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;voice='own';store.set(VKEY,voice);useFile({blob:f,name:f.name});try{await saveFile(f);$('astat').textContent='Datei: '+f.name+' (gespeichert)'}catch(x){$('astat').textContent='Datei: '+f.name+' (konnte nicht dauerhaft gespeichert werden, nach Neuladen bitte neu wählen)'}});
+$('afile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;voice='own';store.set(VKEY,voice);useFile({blob:f,name:f.name});try{await saveFile(f);$('astat').textContent=T('Datei: {name} (gespeichert)',{name:f.name})}catch(x){$('astat').textContent=T('Datei: {name} (konnte nicht dauerhaft gespeichert werden, nach Neuladen bitte neu wählen)',{name:f.name})}});
 function showPlaying(t){$('ptext').textContent=t;$('playing').classList.add('show')}
 // Gebetsruf an/aus bleibt gespeichert. Browser erlauben Ton erst nach einem Tipp auf die Seite,
 // darum wird der Ton beim ersten Tipp nach dem Öffnen still „freigeschaltet“.
 function setArmUI(){
   const b=$('arm2');b.setAttribute('aria-checked',adhanOn);b.classList.toggle('on',adhanOn);
-  $('armtxt').textContent=adhanOn?'Gebetsruf ist aktiv':'Gebetsruf ist aus';
+  $('armtxt').textContent=adhanOn?T('Gebetsruf ist aktiv'):T('Gebetsruf ist aus');
   $('adhint').hidden=!(adhanOn&&!unlocked);
 }
 function unlock(){
@@ -851,20 +865,20 @@ function unlock(){
 }
 ['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,true));
 function play(t,fromTap){
-  if(!aud.src){$('astat').textContent='Bitte zuerst einen Gebetsruf wählen.';return}
+  if(!aud.src){$('astat').textContent=T('Bitte zuerst einen Gebetsruf wählen.');return}
   aud.muted=false;try{aud.currentTime=0}catch(e){}
   playing=true;showPlaying(t);
   let pr;try{pr=aud.play()}catch(e){pr=Promise.reject(e)}
   Promise.resolve(pr).then(()=>{unlocked=true;setArmUI()}).catch(()=>{
     playing=false;$('playing').classList.remove('show');
-    if(fromTap)$('astat').textContent='Der Ton konnte nicht abgespielt werden. Bitte noch einmal tippen.';
+    if(fromTap)$('astat').textContent=T('Der Ton konnte nicht abgespielt werden. Bitte noch einmal tippen.');
     else{unlocked=false;setArmUI()}
   });
 }
 aud.addEventListener('ended',()=>{playing=false;$('playing').classList.remove('show')});
 aud.addEventListener('pause',()=>{if(!aud.muted){playing=false;$('playing').classList.remove('show')}});
 $('stop').onclick=()=>{aud.pause();playing=false;$('playing').classList.remove('show')};
-$('atest').onclick=()=>play('Gebetsruf (Probe)',true);
+$('atest').onclick=()=>play(T('Gebetsruf (Probe)'),true);
 $('arm2').onclick=()=>{adhanOn=!adhanOn;store.set(ONKEY,adhanOn);if(adhanOn)unlock();setArmUI()};
 setArmUI();
 // Zur Gebetszeit abspielen (auch wenn die App bis zu 3 Minuten später wieder geöffnet wird)
@@ -873,7 +887,7 @@ let lastFired=store.get(FKEY,'');
 function checkAdhan(){
   if(!adhanOn||!cur.today||playing)return;const now=new Date(),day=dayOnly(now);
   for(const p of P){if(!aset[p.k])continue;const at=toDate(day,cur.today.t[p.k]),id=iso(day)+p.k;
-    if(now>=at&&now-at<3*60000&&lastFired!==id){lastFired=id;store.set(FKEY,id);play(p.de+' ('+p.lat+')',false);break}}
+    if(now>=at&&now-at<3*60000&&lastFired!==id){lastFired=id;store.set(FKEY,id);play(T('{gebet} ({name})',{gebet:p.de,name:p.lat}),false);break}}
 }
 setInterval(checkAdhan,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAdhan()});
@@ -887,7 +901,7 @@ async function loadCity(){
     if(!r.ok)return;
     const data=await r.json();
     cityDays[id]=Object.assign(cityDays[id]||{},data.days||{});
-    if(id===cityId&&data.updated)$('upd').textContent='Zeiten für '+city().name+' zuletzt abgerufen: '+new Date(data.updated).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})+' Uhr';
+    if(id===cityId&&data.updated)$('upd').textContent=T('Zeiten für {stadt} zuletzt abgerufen: {wann} Uhr',{stadt:city().name,wann:new Date(data.updated).toLocaleString(T.locale,{dateStyle:'medium',timeStyle:'short'})});
     if(id===cityId){cur.key=null;tick();if(view==='kalender')renderCal()}
   }catch(e){}
 }
@@ -929,13 +943,14 @@ async function zLoeschen(){const id=zst&&zst.weg;if(id&&await zSende('/loeschen'
 function zaehle(){
   if(zst&&zst.weg)zLoeschen();
   if(!zst||!zst.an||document.hidden)return;
+  if(nachWechsel){nachWechsel=false;zZuletzt=Date.now();return} // das Neuladen ist kein neuer Aufruf
   zZuletzt=Date.now();zSende('/aufruf',zst.id);
 }
 function zUI(){
   const an=!!(zst&&zst.an),b=$('zan');
   b.setAttribute('aria-checked',an);b.classList.toggle('on',an);
-  $('ztxt').textContent=an?'Aufrufe werden gezählt (antippen zum Abwählen)':'Aufrufe werden nicht gezählt';
-  $('zid').textContent=an?'Kennung dieses Geräts: '+zst.id:'';
+  $('ztxt').textContent=an?T('Aufrufe werden gezählt (antippen zum Abwählen)'):T('Aufrufe werden nicht gezählt');
+  $('zid').textContent=an?T('Kennung dieses Geräts: {id}',{id:zst.id}):'';
   $('zfrage').hidden=zst!==null;
 }
 function zSetze(an){
@@ -950,23 +965,28 @@ if(ZURL){
   document.addEventListener('visibilitychange',()=>{if(document.hidden)zVersteckt=Date.now();else if(!zZuletzt||Date.now()-zVersteckt>ZPAUSE)zaehle()});
 }
 
+// ---- Sprache ----
+$('sprachen').innerHTML=Object.entries(T.liste).map(([c,n])=>`<label lang="${c}"><input type="radio" name="sprache" value="${c}"${c===T.code?' checked':''}>${n}</label>`).join('');
+$('sprachen').addEventListener('change',e=>T.setze(e.target.value));
+
 // ---- Zum Home-Bildschirm ----
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 let installEvt=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+const punkte=(...p)=>`<ol>${p.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
 window.addEventListener('appinstalled',()=>{installEvt=null;setInstallUI()});
-function setInstallUI(){if(standalone()){$('inst').hidden=true;$('instnote').textContent='Die App ist schon auf deinem Home-Bildschirm. ✓'}}
+function setInstallUI(){if(standalone()){$('inst').hidden=true;$('instnote').textContent=T('Die App ist schon auf deinem Home-Bildschirm. ✓')}}
 setInstallUI();
 $('inst').onclick=async()=>{
   const h=$('howto');
-  if(installEvt){installEvt.prompt();const r=await installEvt.userChoice;installEvt=null;if(r.outcome==='accepted'){h.hidden=false;h.textContent='Fertig, die App ist jetzt auf deinem Home-Bildschirm.'}return}
+  if(installEvt){installEvt.prompt();const r=await installEvt.userChoice;installEvt=null;if(r.outcome==='accepted'){h.hidden=false;h.textContent=T('Fertig, die App ist jetzt auf deinem Home-Bildschirm.')}return}
   h.hidden=false;
-  if(isIOS)h.innerHTML='Auf dem iPhone geht das nur über Safari selbst:<ol><li>Unten (oder oben) auf <b>Teilen</b> '+SHARE+' tippen.</li><li>Nach unten scrollen und <b>Zum Home-Bildschirm</b> wählen.</li><li>Oben rechts auf <b>Hinzufügen</b> tippen.</li></ol>Öffnest du die Seite in einer anderen App (z. B. WhatsApp), zuerst „In Safari öffnen“ wählen.';
-  else if(/Android/.test(ua))h.innerHTML='<ol><li>Oben rechts auf das Menü <b>⋮</b> tippen.</li><li><b>Zum Startbildschirm hinzufügen</b> oder <b>App installieren</b> wählen.</li><li>Mit <b>Hinzufügen</b> bestätigen.</li></ol>';
-  else h.innerHTML='Am Computer: In Chrome oder Edge rechts in der Adresszeile auf das Installieren-Symbol klicken. Am Handy öffnest du diese Seite und tippst hier erneut.';
+  if(isIOS)h.innerHTML=T('Auf dem iPhone geht das nur über Safari selbst:')+punkte(T('Unten (oder oben) auf <b>Teilen</b> {symbol} tippen.',{symbol:SHARE}),T('Nach unten scrollen und <b>Zum Home-Bildschirm</b> wählen.'),T('Oben rechts auf <b>Hinzufügen</b> tippen.'))+T('Öffnest du die Seite in einer anderen App (z. B. WhatsApp), zuerst „In Safari öffnen“ wählen.');
+  else if(/Android/.test(ua))h.innerHTML=punkte(T('Oben rechts auf das Menü <b>⋮</b> tippen.'),T('<b>Zum Startbildschirm hinzufügen</b> oder <b>App installieren</b> wählen.'),T('Mit <b>Hinzufügen</b> bestätigen.'));
+  else h.innerHTML=T('Am Computer: In Chrome oder Edge rechts in der Adresszeile auf das Installieren-Symbol klicken. Am Handy öffnest du diese Seite und tippst hier erneut.');
 };
 route();
 }
