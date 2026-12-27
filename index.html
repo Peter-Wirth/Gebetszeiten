@@ -327,6 +327,14 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
       <div class="ldet" id="ldet"></div>
       <p id="lstand" role="status"></p>
       <div class="qbtns"><button type="button" id="lhoer">Leise Stellen anhören</button></div>
+      <details id="lvorher" hidden><summary>Vor dem Gebet</summary><ul>
+        <li>Die Gebetszeit ist eingetreten.</li>
+        <li>Du hast die Teilwaschung (Wudu), wenn nötig auch die Großwaschung (Ghusl).</li>
+        <li>Körper, Kleidung, Gebetsplatz und alles, was du bei dir trägst, sind frei von Unreinheit.</li>
+        <li>Bedeckt sind bei der Frau der ganze Körper außer Gesicht und Händen, beim Mann der Bereich zwischen Bauchnabel und Knie.</li>
+        <li>Du stehst in Richtung Qibla.</li></ul>
+        <p>Sprich auch die leisen Pflichtteile so, dass du dich selbst hören könntest.</p>
+        <p class="note">Nach „Die Zusammenfassung“ von Abdullah al-Harari, Kapitel 5 bis 17.</p></details>
       <details><summary>Ablauf im Überblick</summary><div id="labl"></div></details>
       <p class="note" id="ltonnote"></p>
       <p class="note" id="lpflicht" hidden></p>
@@ -728,6 +736,7 @@ zeigeTab('ruf');
 
 // ---- Versionen (neueste zuerst; bei jeder Änderung einen Eintrag ergänzen) ----
 const VERSIONEN=[
+  {nr:'1.6',datum:'27.12.2026',neu:['Schafiitische Gebete genauer erklärt: Absicht, leises Sprechen, Niederwerfung, Taschahhud und was vor dem Gebet nötig ist','Umschrift von Al-Fatiha, At-Tin und Al-Kafirun berichtigt']},
   {nr:'1.5',datum:'27.12.2026',neu:['Aufrufe zählen: nur mit deiner Zustimmung, jederzeit abwählbar unter Sonstiges']},
   {nr:'1.4',datum:'27.12.2026',neu:['Aufnahmen für das Amin und den schafiitischen Taschahhud']},
   {nr:'1.3',datum:'27.12.2026',neu:['Buy me a coffee läuft jetzt über PayPal.Me']},
