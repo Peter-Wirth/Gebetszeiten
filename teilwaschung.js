@@ -1,8 +1,13 @@
-// Teilwaschung (Wudu) nach schafiitischer Rechtsschule: Schritte und eigene Zeichnungen für das Popup in „Vor dem Gebet“.
-// Pflichten und Ungültigkeit nach „Die Zusammenfassung“ von Abdullah al-Harari (IVWP, 3. Auflage 2014), Kapitel 7, 8 und 11.
-// Sunnah-Teile nach schafiitischen Auskünften:
-// https://islamqa.org/shafii/qibla-shafii/33531/what-is-the-best-way-to-do-ablution-i-would-like-to-know-all-the-details/
-// https://seekersguidance.org/answers/purity-shafii-fiqh/is-sequence-tartib-of-the-sunna-elements-of-ablution-necessary/
+// Teilwaschung (Wudu) je Rechtsschule: Schritte und eigene Zeichnungen für das Popup in „Vor dem Gebet“.
+// Quellen:
+// - Schafiitisch: Pflichten und Ungültigkeit nach „Die Zusammenfassung“ von Abdullah al-Harari (IVWP, 3. Auflage 2014), Kapitel 7, 8 und 11.
+//   Sunnah-Teile: https://islamqa.org/shafii/qibla-shafii/33531/what-is-the-best-way-to-do-ablution-i-would-like-to-know-all-the-details/
+//   und https://seekersguidance.org/answers/purity-shafii-fiqh/is-sequence-tartib-of-the-sunna-elements-of-ablution-necessary/
+// - Alle anderen: al-Dschaziri, „al-Fiqh ala l-madhahib al-arba'a“, Band 1, https://shamela.ws/book/9849/53 (und 54, 56, 57, 60, 61, 63, 73, 74, 77)
+// - Hanafitisch: https://islamqa.org/hanafi/muftionline/129942/fardh-and-sunnah-acts-of-wudhu/
+//   und https://seekersguidance.org/answers/hanafi-fiqh/could-you-please-list-all-the-nullifiers-of-ablution-according-to-the-hanafi-school/
+// - Malikitisch: https://www.islamandihsan.com/index.php/wudu-ablution
+// - Hanbalitisch: https://hanbalidisciples.com/wudu
 {
 const HAUT='#c99a72',HAUTD='#a87c57',STOFF='#ece6d6',RAND='#a59c85',HAAR='#33291f',WASSER='#5cc3f2';
 
@@ -38,29 +43,89 @@ const BILDER={
 };
 
 const PFLICHT='Pflicht',SUNNAH='Sunnah';
-const SCHRITTE=[
-  {art:SUNNAH,bild:'haende',titel:'Bismillah und Hände',alt:'Beide Hände werden unter fließendem Wasser bis zu den Handgelenken gewaschen',text:'Sprich „Bismillahi r-rahmani r-rahim“ und wasche beide Hände dreimal bis zu den Handgelenken.'},
-  {art:SUNNAH,bild:'mund',titel:'Mund ausspülen',alt:'Eine Hand führt Wasser zum Mund',text:'Nimm mit der Hand Wasser in den Mund, bewege es darin und spucke es aus. Dreimal.'},
-  {art:SUNNAH,bild:'nase',titel:'Nase ausspülen',alt:'Eine Hand führt Wasser zur Nase',text:'Ziehe etwas Wasser in die Nase und schnaube es wieder aus. Dreimal. Beim Fasten nur vorsichtig.'},
-  {art:PFLICHT,bild:'gesicht',titel:'Absicht und Gesicht',alt:'Das Gesicht wird mit beiden Händen gewaschen, markiert vom Haaransatz bis zum Kinn und von Ohr zu Ohr',text:'Fasse im Herzen die Absicht zur Teilwaschung, während das Wasser dein Gesicht berührt. Wasche das ganze Gesicht: vom Haaransatz bis zum Kinn und von Ohr zu Ohr, mit Haut und Haar. Bei einem dichten Bart genügt beim Mann die Außenseite.'},
-  {art:PFLICHT,bild:'arme',titel:'Hände und Arme',alt:'Ein Arm wird unter fließendem Wasser gewaschen, markiert von den Fingerspitzen bis über den Ellenbogen',text:'Wasche beide Arme von den Fingerspitzen bis einschließlich der Ellenbogen. Auch die Hände gehören hier dazu, selbst wenn du sie schon am Anfang gewaschen hast.',sunnah:'Zuerst den rechten, dann den linken Arm.'},
-  {art:PFLICHT,bild:'kopf',titel:'Über den Kopf streichen',alt:'Eine nasse Hand streicht von der Stirn nach hinten über den Kopf',text:'Streiche mit nasser Hand über den Kopf. Pflicht ist nur ein Teil davon, und sei es ein einziges Haar innerhalb der Kopfgrenzen.',sunnah:'Mit beiden Händen über den ganzen Kopf, von der Stirn bis zum Nacken und wieder nach vorn.'},
-  {art:SUNNAH,bild:'ohren',titel:'Ohren',alt:'Der Zeigefinger streicht im Ohr, der Daumen dahinter',text:'Streiche mit frischem Wasser über die Ohren: der Zeigefinger innen, der Daumen hinten. Dreimal.'},
-  {art:PFLICHT,bild:'fuesse',titel:'Füße',alt:'Ein Fuß wird unter fließendem Wasser gewaschen, markiert von den Zehen bis über den Knöchel',text:'Wasche beide Füße einschließlich der Knöchel. Achte auf die Fersen und darauf, dass Wasser zwischen die Zehen kommt.',sunnah:'Zuerst den rechten, dann den linken Fuß.'},
-  {art:SUNNAH,titel:'Zum Schluss',text:'Sprich in Richtung Qibla das Glaubensbekenntnis:',
-    ar:'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',um:'Aschhadu alla ilaha illa llahu wahdahu la scharika lah, wa aschhadu anna Muhammadan abduhu wa rasuluh.',de:'Ich bezeuge, dass es keine Gottheit gibt außer Allah, Ihm allein, ohne Teilhaber, und ich bezeuge, dass Muhammad Sein Diener und Gesandter ist.'}];
+const RECHTS_ARM='Zuerst den rechten, dann den linken Arm.',RECHTS_FUSS='Zuerst den rechten, dann den linken Fuß.';
+const GANZER_KOPF='Mit beiden Händen über den ganzen Kopf, von der Stirn bis zum Nacken und wieder nach vorn.';
+const GESICHT='Wasche das ganze Gesicht: vom Haaransatz bis zum Kinn und von Ohr zu Ohr, mit Haut und Haar.';
+const HAENDE_DAZU=' Auch die Hände gehören hier dazu, selbst wenn du sie schon am Anfang gewaschen hast.';
+// Bausteine der Schritte; jede Rechtsschule überschreibt, was bei ihr anders ist
+const S={
+  haende:{art:SUNNAH,bild:'haende',titel:'Bismillah und Hände',alt:'Beide Hände werden unter fließendem Wasser bis zu den Handgelenken gewaschen',text:'Sprich „Bismillahi r-rahmani r-rahim“ und wasche beide Hände dreimal bis zu den Handgelenken.'},
+  mund:{art:SUNNAH,bild:'mund',titel:'Mund ausspülen',alt:'Eine Hand führt Wasser zum Mund',text:'Nimm mit der Hand Wasser in den Mund, bewege es darin und spucke es aus. Dreimal.'},
+  nase:{art:SUNNAH,bild:'nase',titel:'Nase ausspülen',alt:'Eine Hand führt Wasser zur Nase',text:'Ziehe etwas Wasser in die Nase und schnaube es wieder aus. Dreimal. Beim Fasten nur vorsichtig.'},
+  gesicht:{art:PFLICHT,bild:'gesicht',titel:'Gesicht',alt:'Das Gesicht wird mit beiden Händen gewaschen, markiert vom Haaransatz bis zum Kinn und von Ohr zu Ohr',text:GESICHT},
+  arme:{art:PFLICHT,bild:'arme',titel:'Hände und Arme',alt:'Ein Arm wird unter fließendem Wasser gewaschen, markiert von den Fingerspitzen bis über den Ellenbogen',text:'Wasche beide Arme von den Fingerspitzen bis einschließlich der Ellenbogen.'+HAENDE_DAZU,sunnah:RECHTS_ARM},
+  kopf:{art:PFLICHT,bild:'kopf',titel:'Über den Kopf streichen',alt:'Eine nasse Hand streicht von der Stirn nach hinten über den Kopf',text:'',sunnah:GANZER_KOPF},
+  ohren:{art:SUNNAH,bild:'ohren',titel:'Ohren',alt:'Der Zeigefinger streicht im Ohr, der Daumen dahinter',text:''},
+  fuesse:{art:PFLICHT,bild:'fuesse',titel:'Füße',alt:'Ein Fuß wird unter fließendem Wasser gewaschen, markiert von den Zehen bis über den Knöchel',text:'Wasche beide Füße einschließlich der Knöchel. Achte auf die Fersen und darauf, dass Wasser zwischen die Zehen kommt.',sunnah:RECHTS_FUSS},
+  schluss:{art:SUNNAH,titel:'Zum Schluss',text:'Sprich in Richtung Qibla das Glaubensbekenntnis:',
+    ar:'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',um:'Aschhadu alla ilaha illa llahu wahdahu la scharika lah, wa aschhadu anna Muhammadan abduhu wa rasuluh.',de:'Ich bezeuge, dass es keine Gottheit gibt außer Allah, Ihm allein, ohne Teilhaber, und ich bezeuge, dass Muhammad Sein Diener und Gesandter ist.'}};
+const WASSER_REIN='Das Wasser ist rein und fließt über die Haut. Entferne vorher, was es abhält, zum Beispiel Nagellack.';
+const AUSTRITT='Alles, was aus den Ausscheidungsorganen austritt. ',GHUSL='Bei Samen ist stattdessen die Großwaschung nötig.';
+const DSCHAZIRI='„al-Fiqh ala l-madhahib al-arba’a“ von al-Dschaziri';
+
+const SCHULEN={
+  hanafi:{name:'Hanafitische',dreimal:'Einmal waschen ist Pflicht, dreimal ist Sunnah.',
+    schritte:[
+      {...S.haende,titel:'Absicht, Bismillah und Hände',text:'Fasse im Herzen die Absicht zur Teilwaschung. Sprich „Bismillahi r-rahmani r-rahim“ und wasche beide Hände dreimal bis zu den Handgelenken.'},
+      S.mund,S.nase,S.gesicht,S.arme,
+      {...S.kopf,text:'Streiche mit nasser Hand über den Kopf. Pflicht ist mindestens ein Viertel des Kopfes.'},
+      {...S.ohren,text:'Streiche einmal über die Ohren: der Zeigefinger innen, der Daumen hinten. Die Nässe vom Kopf genügt dafür. Sind die Hände trocken, nimm frisches Wasser.'},
+      S.fuesse,S.schluss],
+    wichtig:['Die Absicht, die Reihenfolge und das Waschen ohne lange Pause sind Sunnah. Halte sie ein, auch wenn die Teilwaschung ohne sie gültig ist.',WASSER_REIN],
+    hebtAuf:[AUSTRITT+GHUSL,'Blut oder Eiter, die aus einer Wunde herausfließen.','Erbrechen, das den Mund füllt.','Bewusstlosigkeit, Trunkenheit und Schlaf, außer im Sitzen mit fest aufliegendem Gesäß.','Lautes Lachen während des Gebets.'],
+    nicht:'Das Berühren des Geschlechtsteils oder einer Person des anderen Geschlechts hebt sie hanafitisch nicht auf.',
+    quelle:'Nach '+DSCHAZIRI+' und Auskünften von SeekersGuidance und islamqa.org.'},
+  maliki:{name:'Malikitische',dreimal:'Einmal waschen ist Pflicht, dreimal ist empfohlen.',
+    schritte:[
+      {...S.haende,text:'Sprich „Bismillahi r-rahmani r-rahim“, das ist empfohlen. Wasche beide Hände bis zu den Handgelenken, das ist Sunnah.'},
+      {...S.mund,text:'Nimm mit der Hand Wasser in den Mund, bewege es darin und spucke es aus.'},
+      {...S.nase,text:'Ziehe etwas Wasser in die Nase und schnaube es wieder aus. Beim Fasten nur vorsichtig.'},
+      {...S.gesicht,titel:'Absicht und Gesicht',text:'Fasse im Herzen die Absicht zur Teilwaschung, spätestens kurz bevor du das Gesicht wäschst. '+GESICHT},
+      {...S.arme,sunnah:'',empfohlen:RECHTS_ARM},
+      {...S.kopf,text:'Streiche mit nassen Händen über den ganzen Kopf, von der Stirn bis zum Nacken. Der ganze Kopf ist Pflicht.',sunnah:'Vom Nacken wieder nach vorn streichen.'},
+      {...S.ohren,text:'Streiche mit frischem Wasser über die Ohren: der Zeigefinger innen, der Daumen hinten.'},
+      {...S.fuesse,sunnah:'',empfohlen:RECHTS_FUSS},{...S.schluss,art:'Empfohlen'}],
+    wichtig:['Reibe jeden Körperteil beim Waschen mit der Hand ab. Das ist Pflicht.','Wasche ohne lange Pause, sodass der vorige Körperteil noch nicht trocken ist. Auch das ist Pflicht.','Die Reihenfolge Gesicht, Arme, Kopf, Füße ist Sunnah.',WASSER_REIN],
+    hebtAuf:[AUSTRITT+GHUSL,'Tiefer Schlaf, Bewusstlosigkeit und Trunkenheit.','Einen anderen Menschen mit Lust berühren.','Wenn ein Mann sein Glied mit der Hand direkt berührt.','Zweifel, ob die Teilwaschung noch besteht.','Abfall vom Islam.'],
+    quelle:'Nach '+DSCHAZIRI+' und islamandihsan.com.'},
+  schafii:{name:'Schafiitische',dreimal:'Einmal waschen ist Pflicht, dreimal ist Sunnah.',
+    schritte:[S.haende,S.mund,S.nase,
+      {...S.gesicht,titel:'Absicht und Gesicht',text:'Fasse im Herzen die Absicht zur Teilwaschung, während das Wasser dein Gesicht berührt. '+GESICHT+' Bei einem dichten Bart genügt beim Mann die Außenseite.'},
+      S.arme,
+      {...S.kopf,text:'Streiche mit nasser Hand über den Kopf. Pflicht ist nur ein Teil davon, und sei es ein einziges Haar innerhalb der Kopfgrenzen.'},
+      {...S.ohren,text:'Streiche mit frischem Wasser über die Ohren: der Zeigefinger innen, der Daumen hinten. Dreimal.'},
+      S.fuesse,S.schluss],
+    wichtig:['Halte die Reihenfolge der Pflichtteile ein: Gesicht, Arme, Kopf, Füße. Auch sie ist Pflicht.',WASSER_REIN],
+    hebtAuf:[AUSTRITT+GHUSL,'Geschlechtsteil oder After eines Menschen mit der Handinnenfläche direkt berühren.','Hautkontakt mit einer Person des anderen Geschlechts, die nicht Mahram ist. Mahram sind Personen, die man nie heiraten darf.','Bewusstlosigkeit und Schlaf, außer im Sitzen mit fest aufliegendem Gesäß.'],
+    quelle:'Pflichten nach „Die Zusammenfassung“ von Abdullah al-Harari, Kapitel 7, 8 und 11.',
+    quelleSunnah:' Sunnah-Teile nach schafiitischen Auskünften von SeekersGuidance und islamqa.org.'},
+  hanbali:{name:'Hanbalitische',dreimal:'Einmal waschen ist Pflicht, dreimal ist Sunnah.',
+    schritte:[
+      {art:PFLICHT,titel:'Absicht und Bismillah',text:'Fasse im Herzen die Absicht zur Teilwaschung und sprich „Bismillah“. Ohne Absicht ist die Teilwaschung ungültig. Hast du nur das „Bismillah“ vergessen und merkst es unterwegs, beginne von vorn. Merkst du es erst danach, ist die Teilwaschung gültig.'},
+      {...S.haende,titel:'Hände',text:'Wasche beide Hände dreimal bis zu den Handgelenken. Nach dem Nachtschlaf ist das Pflicht.'},
+      {...S.mund,art:PFLICHT,text:'Nimm mit der Hand Wasser in den Mund, bewege es darin und spucke es aus. Der Mund gehört zum Gesicht.',sunnah:'Dreimal.'},
+      {...S.nase,art:PFLICHT,text:'Ziehe etwas Wasser in die Nase und schnaube es wieder aus. Auch die Nase gehört zum Gesicht. Beim Fasten nur vorsichtig.',sunnah:'Dreimal.'},
+      S.gesicht,S.arme,
+      {...S.kopf,text:'Streiche einmal mit nassen Händen über den ganzen Kopf, von der Stirn bis zum Nacken. Der ganze Kopf ist Pflicht.',sunnah:'Vom Nacken wieder nach vorn streichen.'},
+      {...S.ohren,art:PFLICHT,text:'Streiche einmal über die Ohren: der Zeigefinger innen, der Daumen hinten. Die Ohren gehören zum Kopf.',sunnah:'Dafür frisches Wasser nehmen.'},
+      S.fuesse,S.schluss],
+    wichtig:['Halte die Reihenfolge ein: Gesicht mit Mund und Nase, Arme, Kopf mit Ohren, Füße. Sie ist Pflicht.','Wasche ohne lange Pause. Auch das ist Pflicht.',WASSER_REIN],
+    hebtAuf:[AUSTRITT+GHUSL,'Viel Blut oder Erbrochenes.','Schlaf und Bewusstlosigkeit. Kurzes Einnicken im Sitzen oder Stehen zählt nicht.','Geschlechtsteil oder After mit der Hand direkt berühren.','Eine Person des anderen Geschlechts mit Lust direkt berühren.','Kamelfleisch essen.','Einen Verstorbenen waschen.','Abfall vom Islam.'],
+    quelle:'Nach '+DSCHAZIRI+' und hanbalidisciples.com.'}};
 
 function schritt(s,i,nurPflicht){
-  return `<li class="twk">${s.bild?`<svg viewBox="0 0 164 140" role="img" aria-label="${s.alt}">${BILDER[s.bild]()}</svg>`:''}<div><h3>${i+1}. ${s.titel}</h3><span class="twart${s.art===SUNNAH?' sunnah':''}">${s.art}</span><p>${s.text}</p>${s.sunnah&&!nurPflicht?`<p class="note">Sunnah: ${s.sunnah}</p>`:''}${s.ar?`<p class="ar" lang="ar" dir="rtl">${s.ar}</p><p>${s.um}</p><p class="note">${s.de}</p>`:''}</div></li>`;
+  const zusatz=nurPflicht?'':(s.sunnah?`<p class="note">Sunnah: ${s.sunnah}</p>`:'')+(s.empfohlen?`<p class="note">Empfohlen: ${s.empfohlen}</p>`:'');
+  return `<li class="twk">${s.bild?`<svg viewBox="0 0 164 140" role="img" aria-label="${s.alt}">${BILDER[s.bild]()}</svg>`:''}<div><h3>${i+1}. ${s.titel}</h3><span class="twart${s.art===PFLICHT?'':' sunnah'}">${s.art}</span><p>${s.text}</p>${zusatz}${s.ar?`<p class="ar" lang="ar" dir="rtl">${s.ar}</p><p>${s.um}</p><p class="note">${s.de}</p>`:''}</div></li>`;
 }
+const punkte=l=>`<ul>${l.map(t=>`<li>${t}</li>`).join('')}</ul>`;
 // nurPflicht: beim Lernziel Pflicht entfallen die Sunnah-Teile
-function html(nurPflicht){
-  const liste=SCHRITTE.filter(s=>!nurPflicht||s.art===PFLICHT);
-  return `<p>${nurPflicht?'Gezeigt werden nur die Pflichtteile. ':''}Blau markiert ist, wohin das Wasser kommt. Einmal waschen ist Pflicht, dreimal ist Sunnah.</p>
+function html(schule,nurPflicht){
+  const r=SCHULEN[schule],liste=r.schritte.filter(s=>!nurPflicht||s.art===PFLICHT);
+  return `<p>${nurPflicht?'Gezeigt werden nur die Pflichtteile. ':''}Blau markiert ist, wohin das Wasser kommt. ${r.dreimal}</p>
 <ol class="twl">${liste.map((s,i)=>schritt(s,i,nurPflicht)).join('')}</ol>
-<h3>Darauf kommt es an</h3><ul><li>Halte die Reihenfolge der Pflichtteile ein: Gesicht, Arme, Kopf, Füße. Auch sie ist Pflicht.</li><li>Das Wasser ist rein und fließt über die Haut. Entferne vorher, was es abhält, zum Beispiel Nagellack.</li></ul>
-<h3>Was die Teilwaschung aufhebt</h3><ul><li>Alles, was aus den Ausscheidungsorganen austritt. Bei Samen ist stattdessen die Großwaschung nötig.</li><li>Geschlechtsteil oder After eines Menschen mit der Handinnenfläche direkt berühren.</li><li>Hautkontakt mit einer Person des anderen Geschlechts, die nicht Mahram ist. Mahram sind Personen, die man nie heiraten darf.</li><li>Bewusstlosigkeit und Schlaf, außer im Sitzen mit fest aufliegendem Gesäß.</li></ul>
-<p class="note">Schafiitische Rechtsschule. Pflichten nach „Die Zusammenfassung“ von Abdullah al-Harari, Kapitel 7, 8 und 11.${nurPflicht?'':' Sunnah-Teile nach schafiitischen Auskünften von SeekersGuidance und islamqa.org.'} Bei Fragen hilft dir der Imam deiner Moschee.</p>`;
+<h3>Darauf kommt es an</h3>${punkte(r.wichtig)}
+<h3>Was die Teilwaschung aufhebt</h3>${punkte(r.hebtAuf)}${r.nicht?`<p>${r.nicht}</p>`:''}
+<p class="note">${r.name} Rechtsschule. ${r.quelle}${nurPflicht?'':r.quelleSunnah||''} Bei Fragen hilft dir der Imam deiner Moschee.</p>`;
 }
-window.Teilwaschung={html};
+window.Teilwaschung={html,SCHULEN};
 }
