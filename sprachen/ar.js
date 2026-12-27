@@ -2,6 +2,8 @@
 T.laden({
 // Umschrift und Bedeutung der arabischen Gebetstexte entfallen hier
 texte:{
+'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'أوقف الترجمة التلقائية لهذه الصفحة في المتصفح.',
+'Sprachauswahl: kleine Flagge je Sprache und ein Hinweis zur automatischen Übersetzung im Browser':'اختيار اللغة: علم صغير لكل لغة وملاحظة عن الترجمة التلقائية في المتصفح',
 'Morgengebet':'صلاة الفجر',
 'Fajr':'الفجر',
 'Mittagsgebet':'صلاة الظهر',

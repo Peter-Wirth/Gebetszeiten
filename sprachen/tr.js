@@ -94,6 +94,8 @@ T.laden({
 // Umschrift der arabischen Texte von der deutschen in die übliche Schreibweise
 umschrift:x=>UMSCHRIFT[x]??x,
 texte:{
+'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'Tarayıcında bu sayfa için otomatik çeviriyi kapat.',
+'Sprachauswahl: kleine Flagge je Sprache und ein Hinweis zur automatischen Übersetzung im Browser':'Dil seçimi: her dil için küçük bir bayrak ve tarayıcıdaki otomatik çeviriye dair bir not',
 'Morgengebet':'Sabah namazı',
 'Fajr':'Sabah',
 'Mittagsgebet':'Öğle namazı',

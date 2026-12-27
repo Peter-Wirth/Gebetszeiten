@@ -3,6 +3,8 @@ T.laden({
 // Umschrift der arabischen Texte von der deutschen in die übliche Schreibweise
 umschrift:x=>[[/ddsch/g,'jj'],[/adschahtu/g,'ajjahtu'],[/dsch/g,'j'],[/Dsch/g,'J'],[/sch/g,'sh'],[/Sch/g,'Sh'],[/ch/g,'kh'],[/ai/g,'ay'],[/au/g,'aw']].reduce((s,[a,b])=>s.replace(a,b),x),
 texte:{
+'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'Turn off automatic translation in your browser for this page.',
+'Sprachauswahl: kleine Flagge je Sprache und ein Hinweis zur automatischen Übersetzung im Browser':'Language selection: a small flag for each language and a note about automatic translation in the browser',
 'Morgengebet':'Dawn prayer',
 'Fajr':'Fajr',
 'Mittagsgebet':'Midday prayer',
