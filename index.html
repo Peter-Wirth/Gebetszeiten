@@ -164,9 +164,6 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .spanel .panel{margin-top:14px}
 .spanel a{color:var(--gold)}
 .spanel address{font-style:normal}
-.kaffee{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
-.spanel .kaffee a{display:grid;place-items:center;min-height:52px;border:1px solid var(--gold);border-radius:10px;background:#161a21;font-weight:700;text-decoration:none}
-.kaffee a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #vliste h3{font-size:16px;margin:12px 0 4px;color:var(--gold);font-weight:500}
 #vliste ul{margin:0;padding-left:20px}
 #vliste li{margin:4px 0}
@@ -375,16 +372,6 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
       <p class="note" id="instnote">Lege die App als Symbol auf deinen Home-Bildschirm. Sie öffnet sich dann wie eine eigene App, ohne Adresszeile.</p>
       <button id="inst" type="button">Zum Home-Bildschirm hinzufügen</button>
       <div class="howto" id="howto" hidden></div>
-    </section>
-    <section class="panel" aria-labelledby="bh">
-      <h2 id="bh">Buy me a coffee</h2>
-      <p class="note">Die App ist kostenlos. Wenn sie dir hilft, kannst du mir freiwillig einen Kaffee ausgeben. Du bekommst dafür keine zusätzlichen Funktionen.</p>
-      <div class="kaffee">
-        <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=peter.wirth%40pm.wirth.de&amp;item_name=Buy%20me%20a%20coffee%20(Gebetszeiten-App)&amp;amount=0.99&amp;currency_code=EUR&amp;no_shipping=1&amp;lc=DE" target="_blank" rel="noopener noreferrer">0,99 €</a>
-        <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=peter.wirth%40pm.wirth.de&amp;item_name=Buy%20me%20a%20coffee%20(Gebetszeiten-App)&amp;amount=1.99&amp;currency_code=EUR&amp;no_shipping=1&amp;lc=DE" target="_blank" rel="noopener noreferrer">1,99 €</a>
-        <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=peter.wirth%40pm.wirth.de&amp;item_name=Buy%20me%20a%20coffee%20(Gebetszeiten-App)&amp;amount=4.99&amp;currency_code=EUR&amp;no_shipping=1&amp;lc=DE" target="_blank" rel="noopener noreferrer">4,99 €</a>
-      </div>
-      <p class="note">Der Knopf öffnet PayPal. Empfänger: peter.wirth@pm.wirth.de</p>
     </section>
     </div>
     <div class="spanel" id="sp-app" role="tabpanel" aria-labelledby="st-app" hidden>
@@ -713,7 +700,7 @@ const VERSIONEN=[
     'Gebetszeiten für 70 Städte, Kalender, Qibla, Gebetsruf und „Gebete lernen“',
     'Einstellungen in Tabs aufgeteilt',
     'Vier Lernziele: für Anfänger und zum Auffrischen, jeweils Sunnah oder nur Pflicht',
-    'Buy me a coffee, Impressum und Versionsübersicht']}];
+    'Impressum und Versionsübersicht']}];
 $('vnr').textContent=VERSIONEN[0].nr;
 $('vliste').innerHTML=VERSIONEN.map(v=>`<h3>${v.nr} vom ${v.datum}</h3><ul>${v.neu.map(t=>`<li>${t}</li>`).join('')}</ul>`).join('');
 
