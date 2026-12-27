@@ -393,7 +393,7 @@ function zeigeSchritt(){
   bewege(abs[0].pose);knoepfe();scrolleZu($('ltitel'),true);
 }
 function zeigeTonHinweis(){
-  $('ltonnote').textContent='Für das Amin, den malikitischen Qunut, den schafiitischen und malikitischen Taschahhud, den kurzen Segen auf den Propheten, den langen Friedensgruß und „Subhana llah“ gibt es noch keine Aufnahme. '+(stimme?'Diese Stellen spricht die arabische Stimme deines Geräts.':'Diese Stellen bleiben stumm, weil dein Gerät keine arabische Stimme hat.');
+  $('ltonnote').textContent='Für den malikitischen Qunut, den malikitischen Taschahhud, den kurzen Segen auf den Propheten, den langen Friedensgruß und „Subhana llah“ gibt es noch keine Aufnahme. '+(stimme?'Diese Stellen spricht die arabische Stimme deines Geräts.':'Diese Stellen bleiben stumm, weil dein Gerät keine arabische Stimme hat.');
 }
 function waehle(k){
   halt();gebet=k;const g=GEBETE[k];

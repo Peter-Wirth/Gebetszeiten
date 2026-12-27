@@ -17,6 +17,8 @@ Manuell abrufen: Reiter **Actions** → „IVWP-Gebetszeiten abrufen“ → **Ru
 Quellen der Aufnahmen (alle gekürzt oder in der Lautstärke angepasst):
 
 - Gebetsformeln: Recitation by Muhammad Jumah for OpenDua, CC BY 4.0, https://opendua.hdfund.org/licence/audio/ (OD-028, 029, 033, 038, 039, 041, 048, 049, 052, 053, 055, 116, 165, 193, 241)
+- Amin: eigene Aufnahme von Peter Wirth
+- Schafiitischer Taschahhud: laut Peter Wirth zur Verwendung freigegeben
 - Koranverse: Muhammad Ayyub, Aufnahme des König-Fahd-Komplexes Medina, freigegeben zur kostenlosen allgemeinen Nutzung, auch für Apps und Privatwirtschaft (https://qurancomplex.gov.sa/en/?p=3979). Dateien Vers für Vers über everyayah.com
 - Gebetsruf Aaqib Azeez: Wikimedia Commons, CC BY-SA 4.0
 - Gebetsruf Asim Javed: archive.org, CC0

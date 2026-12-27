@@ -3,7 +3,7 @@
 window.LERNEN_DATEN={
 // Vorhandene Aufnahmen in audio/gebet/. Fehlt eine Formel hier, spricht die arabische Gerätestimme.
 // Koranverse werden nie von der Gerätestimme gesprochen.
-aufnahmen:{formeln:['ighfir','ighfirLang','qunutSchafii','rabbana','ruku','salamKurz','salawat','sami','sudschud','takbir','taschahhudMasud','tawwudh','thana','wadschahtu','zuflucht'],
+aufnahmen:{formeln:['amin','taschahhudAbbas','ighfir','ighfirLang','qunutSchafii','rabbana','ruku','salamKurz','salawat','sami','sudschud','takbir','taschahhudMasud','tawwudh','thana','wadschahtu','zuflucht'],
   suren:[1,93,94,95,97,103,108,109,112,113,114]},
 // Suren: [arabisch, Umschrift, Bedeutung] je Vers
 suren:{
