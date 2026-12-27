@@ -186,6 +186,10 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
 .lscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin-top:env(safe-area-inset-top,0px);padding:0 max(14px,calc(50% - 286px)) 12px}
 .lscroll .vh{padding-top:20px}
 .ltabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}
+/* fünf Gebete: drei oben, zwei breitere darunter */
+#ltabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+#ltabs button{grid-column:span 2}
+#ltabs button:nth-child(n+4){grid-column:span 3}
 .ltabs button{min-height:52px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(11px,3.3vw,15px);line-height:1.25}
 .ltabs b{font-weight:500}
 .ltabs span{color:var(--mute);font-size:12px}
@@ -230,7 +234,7 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
 #lnext.bereit{background:var(--green);border-color:var(--green);color:#06140c;font-weight:700}
 #lstand{min-height:22px;text-align:center;color:var(--green);margin:8px 0 0;font-size:15px}
 /* „Vor dem Gebet“ und „Teilwaschung“ nebeneinander; aufgeklappt braucht der Text die ganze Breite */
-.lzeile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
+.lzeile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .lzeile details{margin:0;padding:4px 14px}
 .lzeile details[open],.lzeile details[open]+#twbtn{grid-column:1/-1}
 #twbtn{min-height:54px;padding:4px 14px;border-radius:12px;background:#11141a;font-size:16px;text-align:left}
@@ -318,12 +322,19 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
   <section class="view" id="v-lernen" aria-labelledby="lh" hidden>
     <div class="lscroll" id="lscroll">
     <h2 class="vh" id="lh">GEBETE LERNEN</h2>
-    <div class="ltabs" id="ltabs" role="tablist" aria-label="Gebete">
-      <button type="button" id="lback"><b>‹ Zurück</b><span>Home</span></button>
-    </div>
+    <div class="ltabs" id="ltabs" role="tablist" aria-label="Gebete"></div>
     <div id="lpanel" role="tabpanel">
       <p class="lkopf" id="lkopf"></p>
       <p class="lsub" id="lsub"></p>
+      <div class="lzeile"><details id="lvorher"><summary>Vor dem Gebet</summary><ul>
+        <li>Die Gebetszeit ist eingetreten.</li>
+        <li>Du hast die Teilwaschung (Wudu), wenn nötig auch die Großwaschung (Ghusl).</li>
+        <li>Körper, Kleidung, Gebetsplatz und alles, was du bei dir trägst, sind frei von Unreinheit.</li>
+        <li id="lbedeckt"></li>
+        <li>Du stehst in Richtung Qibla.</li></ul>
+        <p id="lhoerbar">Sprich auch die leisen Pflichtteile so, dass du dich selbst hören könntest.</p>
+        <p class="note" id="lvquelle"></p></details>
+      <button type="button" id="twbtn" aria-haspopup="dialog">Teilwaschung</button></div>
       <div class="buehne">
         <div class="lrak"><ol id="lrak" aria-hidden="true"></ol><span id="lraktxt"></span><span id="lnr"></span></div>
         <div class="lbar"><i id="lbalken"></i></div>
@@ -343,15 +354,6 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
       <div class="ldet" id="ldet"></div>
       <p id="lstand" role="status"></p>
       <div class="qbtns"><button type="button" id="lhoer">Leise Stellen anhören</button></div>
-      <div class="lzeile"><details id="lvorher"><summary>Vor dem Gebet</summary><ul>
-        <li>Die Gebetszeit ist eingetreten.</li>
-        <li>Du hast die Teilwaschung (Wudu), wenn nötig auch die Großwaschung (Ghusl).</li>
-        <li>Körper, Kleidung, Gebetsplatz und alles, was du bei dir trägst, sind frei von Unreinheit.</li>
-        <li id="lbedeckt"></li>
-        <li>Du stehst in Richtung Qibla.</li></ul>
-        <p id="lhoerbar">Sprich auch die leisen Pflichtteile so, dass du dich selbst hören könntest.</p>
-        <p class="note" id="lvquelle"></p></details>
-      <button type="button" id="twbtn" aria-haspopup="dialog">Teilwaschung</button></div>
       <details><summary>Ablauf im Überblick</summary><div id="labl"></div></details>
       <p class="note" id="ltonnote"></p>
       <p class="note" id="lpflicht" hidden></p>
@@ -759,6 +761,7 @@ zeigeTab('ruf');
 
 // ---- Versionen (neueste zuerst; bei jeder Änderung einen Eintrag ergänzen) ----
 const VERSIONEN=[
+  {nr:'1.10',datum:'27.12.2026',neu:['„Vor dem Gebet“ und „Teilwaschung“ stehen jetzt oben, vor den Gebetseinheiten','„Zurück“ bei „Gebete lernen“ entfernt, das Menü unten führt zu den anderen Seiten']},
   {nr:'1.9',datum:'27.12.2026',neu:['Teilwaschung ist jetzt ein eigener Punkt neben „Vor dem Gebet“']},
   {nr:'1.8',datum:'27.12.2026',neu:['„Vor dem Gebet“ und Teilwaschung mit Bildern jetzt für alle vier Rechtsschulen']},
   {nr:'1.7',datum:'27.12.2026',neu:['Teilwaschung mit Bildern erklärt: beim schafiitischen Gebet unter „Vor dem Gebet“']},

@@ -345,7 +345,7 @@ async function abspielen(n,nurHoeren=false){
   }
 }
 function start(nurHoeren=false){
-  stopGebetsruf();
+  stopGebetsruf();$('lvorher').open=false; // sonst liegt der Imam unter dem aufgeklappten Text
   lauf++;stopTon();spielt=true;knoepfe();
   if(zi>=abschnitte(schritte[si]).length)zi=0;
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>{if(spielt)wach=w;else w.release()}).catch(()=>{})}catch(e){}
@@ -359,7 +359,10 @@ function halt(ende=false){
 }
 function gehe(i,los=spielt){
   const war=los;if(i<0||i>=schritte.length)return;
-  halt();si=i;zi=0;zeigeSchritt();if(war)start();
+  halt();$('lvorher').open=false;si=i;zi=0;zeigeSchritt();
+  // Auf kleinen Handys läge der neue Schritt sonst unter dem sichtbaren Bereich
+  if($('ltitel').getBoundingClientRect().bottom>$('lscroll').getBoundingClientRect().bottom-60)scrolleZu($('ltitel'),true,true);
+  if(war)start();
 }
 
 // ---- Anzeige ----
@@ -382,10 +385,10 @@ function markiere(i){
     if(an&&spielt)scrolleZu(e)});
 }
 // Sichtbarer Textbereich: unter dem Bild des Imams bis zum Ende von .lscroll
-function scrolleZu(e,oben=false){
+function scrolleZu(e,oben=false,immer=false){
   const l=$('lscroll'),r=l.getBoundingClientRect(),b=e.getBoundingClientRect();
   const o=r.top+document.querySelector('.buehne').offsetHeight+8,u=r.bottom-8;
-  if(oben){if(b.top<o)l.scrollTop+=b.top-o;return}
+  if(oben){if(immer||b.top<o)l.scrollTop+=b.top-o;return}
   if(b.top<o||b.bottom>u)l.scrollBy({top:b.top<o||b.height>u-o?b.top-o:b.bottom-u,behavior:ruhig.matches?'auto':'smooth'});
 }
 function zeigeSchritt(){
@@ -425,7 +428,7 @@ function waehle(k){
 
 // ---- Bedienung ----
 $('ltabs').insertAdjacentHTML('afterbegin',Object.entries(GEBETE).map(([k,g])=>`<button type="button" role="tab" id="lt-${k}" data-g="${k}" aria-controls="lpanel" aria-selected="false"><b>${g.de}</b><span>${g.lat}</span></button>`).join(''));
-$('ltabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g)waehle(b.dataset.g);else location.hash='#home'});
+$('ltabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)waehle(b.dataset.g)});
 $('lplay').onclick=()=>{if(spielt)halt();else{if($('lplay').dataset.ende){si=0;zi=0;zeigeSchritt()}start()}};
 $('lprev').onclick=()=>gehe(si-1);
 $('lnext').onclick=()=>gehe(si+1,spielt||$('lnext').classList.contains('bereit'));
