@@ -728,6 +728,7 @@ zeigeTab('ruf');
 
 // ---- Versionen (neueste zuerst; bei jeder Änderung einen Eintrag ergänzen) ----
 const VERSIONEN=[
+  {nr:'1.5',datum:'27.12.2026',neu:['Aufrufe zählen: nur mit deiner Zustimmung, jederzeit abwählbar unter Sonstiges']},
   {nr:'1.4',datum:'27.12.2026',neu:['Aufnahmen für das Amin und den schafiitischen Taschahhud']},
   {nr:'1.3',datum:'27.12.2026',neu:['Buy me a coffee läuft jetzt über PayPal.Me']},
   {nr:'1.2',datum:'27.12.2026',neu:['E-Mail-Adresse für PayPal und Impressum berichtigt']},
@@ -869,7 +870,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadCity()
 
 // ---- Aufrufe zählen (nur mit Zustimmung) ----
 // Adresse des Zähldienstes aus zaehler/, ohne Schrägstrich am Ende. Leer = Zählung und Frage sind aus.
-const ZURL='';
+const ZURL='https://gebetszeiten-zaehler.peterwirth1955.workers.dev';
 const ZKEY='gebetszeiten-zaehlung-v1',ZPAUSE=30*60*1000;
 // null = noch nicht gefragt, {an:false} = abgelehnt, {an:true,id} = zugestimmt, {weg:id} = Löschen steht noch aus
 let zst=store.get(ZKEY,null),zZuletzt=0,zVersteckt=0;
