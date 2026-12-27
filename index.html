@@ -154,6 +154,12 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .voices label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;background:var(--card);cursor:pointer}
 .voices label:has(input:checked){border-color:var(--gold);color:var(--gold)}
 .voices input{width:20px;height:20px;min-height:0;accent-color:var(--gold)}
+.zfrage{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:20;max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px #000a}
+.zfrage[hidden]{display:none}
+.zfrage h2{margin:0 0 6px;font-size:17px}
+.zfrage p{margin:0 0 12px;font-size:14px}
+.zbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#zid{overflow-wrap:anywhere}
 .howto{margin-top:12px;border:1px solid var(--edge);border-radius:12px;background:var(--card);padding:12px 16px}
 .howto ol{margin:6px 0 0;padding-left:22px}
 .howto li{margin:6px 0}
@@ -376,6 +382,13 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
       <button id="inst" type="button">Zum Home-Bildschirm hinzufügen</button>
       <div class="howto" id="howto" hidden></div>
     </section>
+    <section class="panel" id="zpanel" aria-labelledby="zh" hidden>
+      <h2 id="zh">Aufrufe zählen</h2>
+      <p class="note">Damit ich sehe, wie oft die App genutzt wird, kann sie ihre Aufrufe zählen. Dafür bekommt dieses Gerät eine zufällige Kennung (UUID). Bei jedem Öffnen sendet die App nur diese Kennung. Gespeichert werden die Kennung, die Anzahl der Aufrufe und der Tag des ersten und letzten Aufrufs, nicht dein Name, deine Stadt, deine Gebete oder deine IP-Adresse.</p>
+      <p class="note">Die Zählung läuft über einen Server von Cloudflare, der bei der Übertragung technisch bedingt deine IP-Adresse sieht. Die Liste sieht nur Peter Wirth (siehe Impressum), sie liegt auch in seinem OneDrive. Die Teilnahme ist freiwillig. Wählst du die Zählung ab, werden die Kennung auf dem Gerät und dein Eintrag auf dem Server gelöscht, in der Liste fehlt er ab dem nächsten Abruf.</p>
+      <button id="zan" type="button" role="switch" aria-checked="false" class="sw"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#06140c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span id="ztxt">Aufrufe werden nicht gezählt</span></button>
+      <p class="note" id="zid"></p>
+    </section>
     <section class="panel" aria-labelledby="bh">
       <h2 id="bh">Buy me a coffee</h2>
       <p class="note">Die App ist kostenlos. Wenn sie dir hilft, kannst du mir freiwillig einen Kaffee ausgeben. Du bekommst dafür keine zusätzlichen Funktionen.</p>
@@ -391,7 +404,7 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
     <section class="panel" aria-labelledby="ih">
       <h2 id="ih">Über die App</h2>
       <p class="note">Die Zeiten kommen von ivwp.de und werden jede Nacht automatisch abgerufen. Für Städte ohne IVWP-Seite (in der Auswahl rot) kommen sie von DITIB (Diyanet). Für Tage, die bei IVWP noch nicht abgerufen sind, berechnet die App die Zeiten selbst (auf IVWP abgestimmt, kann um 1 bis 2 Minuten abweichen). Hidschri-Datum nach Umm al-Qura.</p>
-      <p class="note">Einstellungen und Gebetskalender liegen nur lokal auf deinem Handy, im Browser-Speicher der App. Sie werden nicht auf einen Server übertragen und nicht mit anderen Geräten abgeglichen. Löschst du die App oder die Website-Daten, sind sie weg. Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt von Safari.</p>
+      <p class="note">Einstellungen und Gebetskalender liegen nur lokal auf deinem Handy, im Browser-Speicher der App. Sie werden nicht auf einen Server übertragen und nicht mit anderen Geräten abgeglichen.<span id="zinfo" hidden> Nur wenn du unter Sonstiges die Zählung der Aufrufe erlaubst, sendet die App eine zufällige Kennung.</span> Löschst du die App oder die Website-Daten, sind sie weg. Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt von Safari.</p>
       <p class="note">Gebetsformeln: Recitation by Muhammad Jumah for <a href="https://opendua.org/" target="_blank" rel="noopener noreferrer">OpenDua</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, zum Teil gekürzt und in der Lautstärke angepasst. Amin: eigene Aufnahme. Schafiitischer Taschahhud: mit Erlaubnis verwendet. Koran: Muhammad Ayyub, Aufnahme des <a href="https://qurancomplex.gov.sa/" target="_blank" rel="noopener noreferrer">König-Fahd-Komplexes</a> in Medina, zur allgemeinen Nutzung freigegeben.</p>
       <p class="note">Gebetsrufe (gekürzt, Lautstärke angepasst): Aaqib Azeez, <a href="https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Asim Javed, <a href="https://archive.org/details/icr-friday-prayer-1st-adhan-17th-may-2024-9th-dhul-qadah-1445-by-asim-javed" target="_blank" rel="noopener noreferrer">archive.org</a>, CC0. Moazzam Mirza, <a href="https://archive.org/details/IshaAzanByMoazzambegMirza07092013" target="_blank" rel="noopener noreferrer">archive.org</a>, gemeinfrei.</p>
       <p class="note" id="upd"></p>
@@ -428,6 +441,11 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
   <a href="#einstellungen" data-v="einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Einstellungen</a>
 </nav>
 <div class="playing" id="playing" role="status"><span id="ptext">Gebetsruf</span><button id="stop" type="button">Stopp</button></div>
+<div class="zfrage" id="zfrage" role="region" aria-labelledby="zfh" hidden>
+  <h2 id="zfh">Darf die App ihre Aufrufe zählen?</h2>
+  <p>Dafür bekommt dieses Gerät eine zufällige Kennung, ohne Namen. Das ist freiwillig, und du kannst es jederzeit unter Einstellungen → Sonstiges ändern. Dort steht auch, was gespeichert wird.</p>
+  <div class="zbtns"><button type="button" id="znein">Nein</button><button type="button" id="zja">Ja</button></div>
+</div>
 <audio id="aud" preload="auto"></audio>
 <audio id="lton" preload="auto"></audio>
 <script>
@@ -848,6 +866,44 @@ $('citylist').addEventListener('click',e=>{
 })();
 setInterval(loadCity,60*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadCity()});
+
+// ---- Aufrufe zählen (nur mit Zustimmung) ----
+// Adresse des Zähldienstes aus zaehler/, ohne Schrägstrich am Ende. Leer = Zählung und Frage sind aus.
+const ZURL='';
+const ZKEY='gebetszeiten-zaehlung-v1',ZPAUSE=30*60*1000;
+// null = noch nicht gefragt, {an:false} = abgelehnt, {an:true,id} = zugestimmt, {weg:id} = Löschen steht noch aus
+let zst=store.get(ZKEY,null),zZuletzt=0,zVersteckt=0;
+function uuid(){
+  if(crypto.randomUUID)return crypto.randomUUID();
+  const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;
+  const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+}
+const zSende=(pfad,id)=>fetch(ZURL+pfad,{method:'POST',body:id,keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok,()=>false);
+async function zLoeschen(){const id=zst&&zst.weg;if(id&&await zSende('/loeschen',id)&&zst.weg===id){zst={an:false};store.set(ZKEY,zst)}}
+function zaehle(){
+  if(zst&&zst.weg)zLoeschen();
+  if(!zst||!zst.an||document.hidden)return;
+  zZuletzt=Date.now();zSende('/aufruf',zst.id);
+}
+function zUI(){
+  const an=!!(zst&&zst.an),b=$('zan');
+  b.setAttribute('aria-checked',an);b.classList.toggle('on',an);
+  $('ztxt').textContent=an?'Aufrufe werden gezählt (antippen zum Abwählen)':'Aufrufe werden nicht gezählt';
+  $('zid').textContent=an?'Kennung dieses Geräts: '+zst.id:'';
+  $('zfrage').hidden=zst!==null;
+}
+function zSetze(an){
+  if(an)zst={an:true,id:zst&&zst.weg||uuid()};else zst=zst&&zst.id?{an:false,weg:zst.id}:{an:false};
+  store.set(ZKEY,zst);zUI();zaehle();
+}
+if(ZURL){
+  $('zpanel').hidden=false;$('zinfo').hidden=false;zUI();zaehle();
+  $('zja').onclick=()=>zSetze(true);$('znein').onclick=()=>zSetze(false);
+  $('zan').onclick=()=>zSetze(!(zst&&zst.an));
+  // Auf dem Handy bleibt die App oft offen: Zurückkommen nach 30 Minuten zählt als neuer Aufruf
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)zVersteckt=Date.now();else if(!zZuletzt||Date.now()-zVersteckt>ZPAUSE)zaehle()});
+}
 
 // ---- Zum Home-Bildschirm ----
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

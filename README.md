@@ -27,3 +27,11 @@ Quellen der Aufnahmen (alle gekürzt oder in der Lautstärke angepasst):
 ## Version
 
 Die Versionen stehen in `index.html` in der Liste `VERSIONEN` (neueste zuerst) und erscheinen unter Einstellungen → Über die App. Bei jeder Änderung an der App dort einen Eintrag ergänzen (1.1, 1.2, …).
+
+## Aufrufe zählen
+
+Die App kann mit Zustimmung ihre Aufrufe je Gerät zählen (zufällige UUID, abwählbar unter Einstellungen → Sonstiges). Der Zähldienst liegt in `zaehler/` (Cloudflare Worker mit D1-Datenbank).
+
+1. Zähldienst einrichten: [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/Peter-Wirth/gebetszeiten/tree/main/zaehler). Als `SCHLUESSEL` ein langes, zufälliges Passwort eintragen und nirgends im Repo speichern.
+2. Adresse des Dienstes in `index.html` bei `ZURL` eintragen und einen Eintrag in `VERSIONEN` ergänzen. Solange `ZURL` leer ist, zählt und fragt die App nicht.
+3. `zaehler/zahlen-nach-onedrive.ps1` legt die Liste täglich als `gebetszeiten-aufrufe.csv` in einen OneDrive-Ordner (Anleitung am Anfang der Datei).
