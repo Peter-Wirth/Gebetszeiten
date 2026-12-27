@@ -37,6 +37,12 @@ const ZIELE={anfaenger:'Für Anfänger Sunnah',auffrischen:'Zum Auffrischen Sunn
 const LEISE_SCHAFII=' Leise heißt: so, dass du dich selbst hören könntest.';
 const VERBINDEN_SCHAFII=' Verbinde beim Sprechen: „an la“ wird zu „alla“, „Muhammadan rasulu“ zu „Muhammadar-rasulu“.';
 const SUDSCHUD_SCHAFII='Mindestens ein Teil der Stirn liegt unbedeckt und mit Gewicht auf dem Boden, dazu Knie, Handflächen und die Innenseiten der Zehen. Das Gesäß ist höher als der Kopf.';
+// Was im Gebet bedeckt sein muss, je Rechtsschule
+const BEDECKT={
+  hanafi:'Bedeckt sind bei der Frau der ganze Körper außer Gesicht, Händen und Füßen, beim Mann der Bereich unter dem Bauchnabel bis einschließlich der Knie.',
+  maliki:'Bedeckt sind bei der Frau der ganze Körper außer Gesicht und Händen, beim Mann der Bereich zwischen Bauchnabel und Knie.',
+  schafii:'Bedeckt sind bei der Frau der ganze Körper außer Gesicht und Händen, beim Mann der Bereich zwischen Bauchnabel und Knie.',
+  hanbali:'Bedeckt sind bei der Frau der ganze Körper außer dem Gesicht, beim Mann der Bereich zwischen Bauchnabel und Knie.'};
 const istAnfaenger=(z=opt.ziel)=>z.startsWith('anfaenger'),istPflicht=(z=opt.ziel)=>z.endsWith('Pflicht');
 
 const SKEY='gebetszeiten-lernen-v1';
@@ -406,7 +412,9 @@ function waehle(k){
   $('lpanel').setAttribute('aria-labelledby','lt-'+k);
   $('lkopf').textContent=`${g.de} (${g.lat}), ${g.rak} Gebetseinheiten`;
   $('lsub').textContent=`${SCHULEN[opt.schule].de} · ${ZIELE[opt.ziel]}`;
-  $('lvorher').hidden=opt.schule!=='schafii';
+  $('lbedeckt').textContent=BEDECKT[opt.schule];
+  $('lhoerbar').hidden=opt.schule!=='schafii';
+  $('lvquelle').textContent=opt.schule==='schafii'?'Nach „Die Zusammenfassung“ von Abdullah al-Harari, Kapitel 5 bis 17.':'Bedeckung nach „al-Fiqh ala l-madhahib al-arba’a“ von al-Dschaziri'+(opt.schule==='hanafi'?' und SeekersGuidance.':'.');
   $('lpflicht').hidden=!istPflicht();
   $('lpflicht').textContent='Dieses Lernziel zeigt nur die Pflichtbestandteile. '+PFLICHT_HINWEIS[opt.schule]+' Es ist ein Einstieg: Nimm die Sunnah-Teile nach und nach dazu. In der Gemeinschaft folgst du dem Imam.';
   schritte=ablauf(k);si=0;zi=0;
@@ -425,7 +433,7 @@ $('lhoer').onclick=()=>{zi=0;start(true)};
 $('labl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gehe(+b.dataset.i)});
 // Teilwaschung als Popup
 function zeigeTeilwaschung(auf){
-  if(auf){halt();$('twin').innerHTML=window.Teilwaschung.html(istPflicht())}
+  if(auf){halt();$('twin').innerHTML=window.Teilwaschung.html(opt.schule,istPflicht())}
   $('twsheet').hidden=!auf;
   if(auf){$('twin').scrollTop=0;$('twclose').focus()}else $('twbtn').focus();
 }
