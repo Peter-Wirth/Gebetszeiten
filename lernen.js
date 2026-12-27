@@ -120,17 +120,17 @@ function ablauf(key,schule=opt.schule,ziel=opt.ziel){
 // (Ibn Ruschd). Darum gehören sie hier dazu und sind gekennzeichnet.
 const FARD='Pflicht (Fard)',WADSCHIB='Pflicht (Wadschib)',BETONT='Betonte Sunnah, hier nötig';
 function ablaufPflicht(key,schule){
-  const g=GEBETE[key],s=SCHULEN[schule],out=[],steh='steh-seite';
+  const g=GEBETE[key],s=SCHULEN[schule],out=[],seite='steh-seite',steh='steh-'+s.haende;
   const hanafi=schule==='hanafi',maliki=schule==='maliki',schafii=schule==='schafii',hanbali=schule==='hanbali';
   const t=(f,pose,laut=false)=>({f,pose,laut,mal:1}),still=pose=>({pose,ruhe:3});
-  const add=(rak,titel,art,text,teile)=>out.push({rak,titel,art,text,det:[],teile});
+  const add=(rak,titel,art,text,teile,det=[])=>out.push({rak,titel,art,text,det,teile});
   // Takbir beim Wechsel der Haltung: hanbalitisch Pflicht, malikitisch betonte Sunnah, sonst Sunnah
   const wechsel=hanbali||maliki,tk=pose=>wechsel?[t('takbir',pose,true)]:[];
   const mit=wechsel?'Mit dem Takbir':'Ohne Worte';
   const ruhe='Bleibe einen Moment ruhig in dieser Haltung.';
   const lob=hanbali?' Das Lob einmal zu sprechen ist Pflicht.':' Die Lobpreisung hier ist Sunnah.';
-  add(1,'Absicht (Niyya)',hanafi||hanbali?'Pflicht (Bedingung)':FARD,`Stelle dich aufrecht in Richtung Qibla. Fasse im Herzen die Absicht, das ${g.de} mit ${g.rak} Gebetseinheiten ${schafii?'als Pflichtgebet ':''}zu beten.`,[{pose:steh,ruhe:4}]);
-  add(1,'Eröffnung (Takbir)',FARD,'Sprich im Stehen den Takbir. Damit beginnt das Gebet. Das Heben und Verschränken der Hände ist Sunnah.',[t('takbir',steh,true),{pose:steh,ruhe:1}]);
+  add(1,'Absicht (Niyya)',hanafi||hanbali?'Pflicht (Bedingung)':FARD,`Stelle dich aufrecht in Richtung Qibla. Fasse im Herzen die Absicht, das ${g.de} mit ${g.rak} Gebetseinheiten ${schafii?'als Pflichtgebet ':''}zu beten.`,[{pose:seite,ruhe:4}]);
+  add(1,'Eröffnung (Takbir)',FARD,'Sprich im Stehen den Takbir. Damit beginnt das Gebet. '+(maliki?'Das Heben der Hände ist Sunnah. ':'Das Heben und Verschränken der Hände ist Sunnah. ')+s.haendeText,[t('takbir',seite,true),{pose:steh,ruhe:1}],[steh]);
   for(let r=1;r<=g.rak;r++){
     const laut=g.laut&&r<=2,letzte=r===g.rak;
     let auf='',b=[];
@@ -150,7 +150,7 @@ function ablaufPflicht(key,schule){
     }
     add(r,'Verbeugung (Ruku)',FARD,`${mit} verbeugen, bis die Hände die Knie erreichen. ${ruhe}${lob}`,[...tk('ruku'),hanbali?t('ruku','ruku'):still('ruku')]);
     add(r,'Aufrichten',hanafi?WADSCHIB:FARD,'Richte dich ganz auf und stehe einen Moment ruhig.'+(hanbali?' Beide Sätze sind Pflicht.':maliki?' Der Satz beim Aufrichten ist betonte Sunnah.':' Die Worte beim Aufrichten sind Sunnah.'),
-      [...(wechsel?[t('sami',steh,true)]:[]),hanbali?t('rabbana',steh):still(steh)]);
+      [...(wechsel?[t('sami',seite,true)]:[]),hanbali?t('rabbana',seite):still(seite)]);
     add(r,'Erste Niederwerfung (Sudschud)',FARD,`${mit} niederwerfen. ${schafii?SUDSCHUD_SCHAFII:'Stirn, Nase, Hände, Knie und Zehen berühren den Boden.'} ${ruhe}${lob}`,[...tk('sudschud'),hanbali?t('sudschud','sudschud'):still('sudschud')]);
     add(r,'Sitzen zwischen den Niederwerfungen',hanafi?WADSCHIB:FARD,`${mit} aufsetzen. Sitze aufrecht und einen Moment ruhig.`+(hanbali?' Die Bitte um Vergebung einmal zu sprechen ist Pflicht.':''),[...tk('sitz'),hanbali?t('ighfir','sitz'):still('sitz')]);
     add(r,'Zweite Niederwerfung (Sudschud)',FARD,'Wie die erste Niederwerfung.',[...tk('sudschud'),hanbali?t('sudschud','sudschud'):still('sudschud')]);
@@ -159,8 +159,10 @@ function ablaufPflicht(key,schule){
     if(letzte){
       add(r,'Letztes Sitzen (Taschahhud)',maliki?BETONT:hanafi?'Sitzen: Fard, Text: Wadschib':FARD,`${mit} aufsetzen und den Taschahhud leise sprechen.`+(maliki?' Das Sitzen für den Friedensgruß ist Pflicht.':schafii?VERBINDEN_SCHAFII+LEISE_SCHAFII:''),[...tk('sitz'),t(s.taschahhud,'sitz')]);
       if(schafii||hanbali)add(r,'Segen auf den Propheten',FARD,'Die kurze Form genügt. Der lange Segen ist Sunnah.',[t('salawatKurz','sitz')]);
-      if(schafii||maliki)add(r,'Friedensgruß (Salam)',FARD,'Ein Gruß im Sitzen genügt. Damit endet das Gebet.',[t('salamKurz','sitz',true)]);
-      else{const f=hanbali?'salam':'salamKurz';add(r,'Friedensgruß (Salam)',hanafi?WADSCHIB:FARD,'Zweimal grüßen, zuerst nach rechts, dann nach links. Das Wenden des Kopfes ist Sunnah. Damit endet das Gebet.',[t(f,'sitz-r',true),t(f,'sitz-l',true)])}
+      const grusse=['salam-r','salam-l'];
+      if(maliki)add(r,'Friedensgruß (Salam)',FARD,'Malikitisch ein einziger Gruß nach vorn, dabei den Kopf leicht nach rechts wenden. Damit endet das Gebet.',[t('salamKurz','sitz-r',true)],['salam-r']);
+      else if(schafii)add(r,'Friedensgruß (Salam)','1. Gruß: Fard, 2. Gruß: Sunnah','Zweimal grüßen, zuerst nach rechts, dann nach links. Pflicht ist nur der erste Gruß. Der zweite und das Wenden des Kopfes sind Sunnah.',[t('salamKurz','sitz-r',true),t('salamKurz','sitz-l',true)],grusse);
+      else{const f=hanbali?'salam':'salamKurz';add(r,'Friedensgruß (Salam)',hanafi?WADSCHIB:FARD,'Zweimal grüßen, zuerst nach rechts, dann nach links. Das Wenden des Kopfes ist Sunnah. Damit endet das Gebet.',[t(f,'sitz-r',true),t(f,'sitz-l',true)],grusse)}
     }
   }
   return out;
@@ -168,7 +170,7 @@ function ablaufPflicht(key,schule){
 const PFLICHT_HINWEIS={
   hanafi:'Hanafitisch zählen Fard und Wadschib zur Pflicht.',
   maliki:'Malikitisch sind auch betonte Sunnahs enthalten, denn wer mehrere davon absichtlich weglässt, macht das Gebet ungültig.',
-  schafii:'Schafiitisch sind nur die Grundpfeiler enthalten. Das erste Sitzen und der Qunut sind Sunnah und entfallen hier.',
+  schafii:'Schafiitisch sind nur die Grundpfeiler enthalten, dazu der zweite Friedensgruß als Sunnah. Das erste Sitzen und der Qunut sind Sunnah und entfallen hier.',
   hanbali:'Hanbalitisch sind Grundpfeiler und Pflichtteile enthalten, darum auch die Takbire und die Lobpreisungen je einmal.'};
 
 // ---- Figur: Seitenansicht, Blick nach rechts zur Qibla ----
@@ -177,14 +179,14 @@ const STEH={T:[176,263],A:[153,258],K:[153,203],H:[150,146],S:[150,76],C:[154,40
 const SITZ={T:[112,262],A:[124,256],K:[198,250],H:[136,232],S:[140,158],C:[145,122],E:[158,196],W:[188,232],r:14};
 const POSEN={
   'steh-seite':{...STEH,E:[146,114],W:[156,150]},
-  'steh-nabel':{...STEH,E:[143,114],W:[173,138]},
-  'steh-brust':{...STEH,E:[145,113],W:[175,106]},
+  'steh-nabel':{...STEH,E:[143,114],W:[173,140],unter:1},
+  'steh-brust':{...STEH,E:[143,115],W:[176,115],unter:1},
   'steh-bitte':{...STEH,E:[158,112],W:[188,88],r:4},
   'heb-ohren':{...STEH,E:[172,96],W:[178,46]},
   'heb-schultern':{...STEH,E:[168,104],W:[182,66]},
   'ruku':{T:[176,263],A:[153,258],K:[150,203],H:[140,146],S:[210,134],C:[245,128],E:[190,166],W:[160,198],r:72},
   'knie':{T:[112,262],A:[122,256],K:[178,252],H:[166,196],S:[172,126],C:[180,90],E:[180,164],W:[196,196],r:20},
-  'sudschud':{T:[92,264],A:[96,250],K:[152,252],H:[142,192],S:[202,216],C:[240,245],E:[194,244],W:[222,260],r:98},
+  'sudschud':{T:[92,264],A:[96,250],K:[152,252],H:[142,192],S:[202,216],C:[240,245],E:[187,236],W:[222,260],r:98},
   'sitz':SITZ,'sitz-finger':{...SITZ,finger:1},'sitz-r':{...SITZ,r:6,kopf:'r'},'sitz-l':{...SITZ,r:6,kopf:'l'}};
 const PT=['T','A','K','H','S','C','E','W'];
 const unten=p=>p==='sudschud'||p.startsWith('sitz');
@@ -218,9 +220,11 @@ function zeichne(p){
   const m=[(p.S[0]+p.C[0])/2,(p.S[1]+p.C[1])/2];
   let hand=`<circle cx="${p.W[0].toFixed(1)}" cy="${p.W[1].toFixed(1)}" r="7.5" fill="${HAUT}" stroke="${HAUTD}"/>`;
   if(p.finger)hand+=`<path d="M${(p.W[0]+4).toFixed(1)} ${(p.W[1]-1).toFixed(1)}l14-4" stroke="${HAUT}" stroke-width="5" stroke-linecap="round"/>`;
+  // Verschränkte Hände: die linke liegt unter der rechten
+  const links=p.unter?`<circle cx="${p.W[0]+3}" cy="${p.W[1]+7}" r="7" fill="${HAUT}" stroke="${HAUTD}"/>`:'';
   $('imam').innerHTML=`<path d="${kapsel(p.A,8,p.T,5)}" fill="${HAUT}" stroke="${HAUTD}"/>
 <path d="${kapsel(p.S,8,m,8)}" fill="${HAUT}"/><path d="${koerper}" fill="${RAND}" stroke="${RAND}" stroke-width="3" stroke-linejoin="round"/><path d="${koerper}" fill="${ROBE}"/>
-${kopfSeite(p)}<path d="${arm}" fill="${RAND}" stroke="${RAND}" stroke-width="3" stroke-linejoin="round"/><path d="${arm}" fill="#f7f3e8"/>${hand}`;
+${kopfSeite(p)}${links}<path d="${arm}" fill="${RAND}" stroke="${RAND}" stroke-width="3" stroke-linejoin="round"/><path d="${arm}" fill="#f7f3e8"/>${hand}`;
 }
 let jetzt=POSEN['steh-seite'],poseName='steh-seite',anim=0;
 const ruhig=matchMedia('(prefers-reduced-motion: reduce)');
@@ -250,16 +254,18 @@ function poseText(n){
 }
 
 // ---- Detailbilder ----
-function vorn(l,r,w=0){ // Ellbogen und Hände: [[x,y],[x,y]] je Bildseite
+function vorn(l,r,w=0,linie=''){ // Ellbogen und Hände: [[x,y],[x,y]] je Bildseite
   const arm=([e,h],s)=>`<path d="M${s} 62L${e}L${h}" fill="none" stroke="${RAND}" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/><path d="M${s} 62L${e}L${h}" fill="none" stroke="#f7f3e8" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${h[0]}" cy="${h[1]}" r="6.5" fill="${HAUT}" stroke="${HAUTD}"/>`;
-  return `<path d="M34 125L38 64Q40 52 60 51 80 52 82 64L86 125z" fill="${ROBE}" stroke="${RAND}"/><g transform="translate(60 30)">${kopfVorn(w)}</g>${arm(r,80)}${arm(l,40)}`;
+  return `<path d="M34 125L38 64Q40 52 60 51 80 52 82 64L86 125z" fill="${ROBE}" stroke="${RAND}"/>${linie}<g transform="translate(60 30)">${kopfVorn(w)}</g>${arm(r,80)}${arm(l,40)}`;
 }
 const fuss=(x,y,w)=>`<ellipse cx="${x}" cy="${y}" rx="17" ry="6.5" transform="rotate(${w} ${x} ${y})" fill="${HAUT}" stroke="${HAUTD}"/>`;
+// Gestrichelte Linie auf Höhe des Bauchnabels, damit die Lage der Hände erkennbar ist
+const nabel=`<path d="M12 103H108" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="4 4"/>`;
 const DETAIL={
   'heb-ohren':['Hände an den Ohren',()=>vorn([[22,72],[34,34]],[[98,72],[86,34]])],
   'heb-schultern':['Hände auf Schulterhöhe',()=>vorn([[20,82],[28,54]],[[100,82],[92,54]])],
-  'steh-nabel':['Hände unter dem Nabel',()=>vorn([[30,90],[64,107]],[[90,90],[54,109]])],
-  'steh-brust':['Hände unter der Brust',()=>vorn([[28,88],[65,83]],[[92,88],[54,86]])],
+  'steh-nabel':['Arme verschränkt, Hände unter dem Nabel (Linie)',()=>vorn([[29,92],[66,113]],[[91,92],[50,116]],0,nabel)],
+  'steh-brust':['Arme verschränkt, Hände über dem Nabel (Linie) und unter der Brust',()=>vorn([[28,87],[66,87]],[[92,87],[50,91]],0,nabel)],
   'steh-seite':['Arme an den Seiten',()=>vorn([[31,88],[30,113]],[[89,88],[90,113]])],
   'steh-bitte':['Hände zum Bittgebet',()=>vorn([[28,88],[51,70]],[[92,88],[69,70]])],
   'salam-r':['Kopf nach rechts',()=>vorn([[30,88],[42,114]],[[90,88],[78,114]],1)+'<path d="M34 16H12m0 0 7-6m-7 6 7 6" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>'],
