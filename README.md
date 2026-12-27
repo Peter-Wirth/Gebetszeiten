@@ -14,11 +14,13 @@ Manuell abrufen: Reiter **Actions** → „IVWP-Gebetszeiten abrufen“ → **Ru
 - `lernen-daten.js`: arabische Texte, Umschrift, Übersetzung und die Liste der vorhandenen Aufnahmen (`aufnahmen`).
 - `audio/gebet/<formel>.mp3` und `audio/gebet/quran/<sure><vers>.mp3`. Eine neue Aufnahme (z. B. `amin.mp3`) hier ablegen und den Namen in `aufnahmen.formeln` eintragen.
 
-Quellen der Aufnahmen (nur nicht kommerzieller Gebrauch, die Rechte liegen bei den Rezitatoren und Herausgebern):
+Quellen der Aufnahmen (alle gekürzt oder in der Lautstärke angepasst):
 
-- Koranverse und Ta'awwudh: Mahmoud Khalil Al-Hussary, everyayah.com
-- Takbir und Formeln aus „Hisn al-Muslim“: assabile.com
-- Friedensgruß: Scheich Sudais, Mekka, archive.org/details/Night11makkahWitrAndDuaAlQunootAudio
+- Gebetsformeln: Recitation by Muhammad Jumah for OpenDua, CC BY 4.0, https://opendua.hdfund.org/licence/audio/ (OD-028, 029, 033, 038, 039, 041, 048, 049, 052, 053, 055, 116, 165, 193, 241)
+- Koranverse: Muhammad Ayyub, Aufnahme des König-Fahd-Komplexes Medina, freigegeben zur kostenlosen allgemeinen Nutzung, auch für Apps und Privatwirtschaft (https://qurancomplex.gov.sa/en/?p=3979). Dateien Vers für Vers über everyayah.com
+- Gebetsruf Aaqib Azeez: Wikimedia Commons, CC BY-SA 4.0
+- Gebetsruf Asim Javed: archive.org, CC0
+- Gebetsruf Moazzam Mirza: archive.org, Public Domain Mark
 
 ## Version
 

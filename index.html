@@ -164,6 +164,9 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .spanel .panel{margin-top:14px}
 .spanel a{color:var(--gold)}
 .spanel address{font-style:normal}
+.kaffee{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.spanel .kaffee a{display:grid;place-items:center;min-height:52px;border:1px solid var(--gold);border-radius:10px;background:#161a21;font-weight:700;text-decoration:none}
+.kaffee a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #vliste h3{font-size:16px;margin:12px 0 4px;color:var(--gold);font-weight:500}
 #vliste ul{margin:0;padding-left:20px}
 #vliste li{margin:4px 0}
@@ -373,13 +376,24 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
       <button id="inst" type="button">Zum Home-Bildschirm hinzufügen</button>
       <div class="howto" id="howto" hidden></div>
     </section>
+    <section class="panel" aria-labelledby="bh">
+      <h2 id="bh">Buy me a coffee</h2>
+      <p class="note">Die App ist kostenlos. Wenn sie dir hilft, kannst du mir freiwillig einen Kaffee ausgeben. Du bekommst dafür keine zusätzlichen Funktionen.</p>
+      <div class="kaffee">
+        <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=peter.wirth%40pm.wirth.de&amp;item_name=Buy%20me%20a%20coffee%20(Gebetszeiten-App)&amp;amount=0.99&amp;currency_code=EUR&amp;no_shipping=1&amp;lc=DE" target="_blank" rel="noopener noreferrer">0,99 €</a>
+        <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=peter.wirth%40pm.wirth.de&amp;item_name=Buy%20me%20a%20coffee%20(Gebetszeiten-App)&amp;amount=1.99&amp;currency_code=EUR&amp;no_shipping=1&amp;lc=DE" target="_blank" rel="noopener noreferrer">1,99 €</a>
+        <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=peter.wirth%40pm.wirth.de&amp;item_name=Buy%20me%20a%20coffee%20(Gebetszeiten-App)&amp;amount=4.99&amp;currency_code=EUR&amp;no_shipping=1&amp;lc=DE" target="_blank" rel="noopener noreferrer">4,99 €</a>
+      </div>
+      <p class="note">Der Knopf öffnet PayPal. Empfänger: peter.wirth@pm.wirth.de</p>
+    </section>
     </div>
     <div class="spanel" id="sp-app" role="tabpanel" aria-labelledby="st-app" hidden>
     <section class="panel" aria-labelledby="ih">
       <h2 id="ih">Über die App</h2>
       <p class="note">Die Zeiten kommen von ivwp.de und werden jede Nacht automatisch abgerufen. Für Städte ohne IVWP-Seite (in der Auswahl rot) kommen sie von DITIB (Diyanet). Für Tage, die bei IVWP noch nicht abgerufen sind, berechnet die App die Zeiten selbst (auf IVWP abgestimmt, kann um 1 bis 2 Minuten abweichen). Hidschri-Datum nach Umm al-Qura.</p>
       <p class="note">Einstellungen und Gebetskalender liegen nur lokal auf deinem Handy, im Browser-Speicher der App. Sie werden nicht auf einen Server übertragen und nicht mit anderen Geräten abgeglichen. Löschst du die App oder die Website-Daten, sind sie weg. Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt von Safari.</p>
-      <p class="note">Aufnahmen in „Gebete lernen“: Koran rezitiert von Mahmoud Khalil Al-Hussary (everyayah.com), Gebetsformeln aus „Hisn al-Muslim“ und Takbir von assabile.com, Friedensgruß aus einem Mitschnitt aus Mekka mit Scheich Sudais (archive.org). Nur für den nicht kommerziellen Gebrauch.</p>
+      <p class="note">Gebetsformeln: Recitation by Muhammad Jumah for <a href="https://opendua.org/" target="_blank" rel="noopener noreferrer">OpenDua</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, zum Teil gekürzt und in der Lautstärke angepasst. Koran: Muhammad Ayyub, Aufnahme des <a href="https://qurancomplex.gov.sa/" target="_blank" rel="noopener noreferrer">König-Fahd-Komplexes</a> in Medina, zur allgemeinen Nutzung freigegeben.</p>
+      <p class="note">Gebetsrufe (gekürzt, Lautstärke angepasst): Aaqib Azeez, <a href="https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Asim Javed, <a href="https://archive.org/details/icr-friday-prayer-1st-adhan-17th-may-2024-9th-dhul-qadah-1445-by-asim-javed" target="_blank" rel="noopener noreferrer">archive.org</a>, CC0. Moazzam Mirza, <a href="https://archive.org/details/IshaAzanByMoazzambegMirza07092013" target="_blank" rel="noopener noreferrer">archive.org</a>, gemeinfrei.</p>
       <p class="note" id="upd"></p>
     </section>
     <section class="panel" aria-labelledby="vh">
@@ -696,6 +710,9 @@ zeigeTab('ruf');
 
 // ---- Versionen (neueste zuerst; bei jeder Änderung einen Eintrag ergänzen) ----
 const VERSIONEN=[
+  {nr:'1.1',datum:'27.12.2026',neu:[
+    'Neue Aufnahmen mit freier Lizenz: Gebetsrufe, Koranverse und Gebetsformeln',
+    'Buy me a coffee']},
   {nr:'1.0',datum:'27.12.2026',neu:[
     'Gebetszeiten für 70 Städte, Kalender, Qibla, Gebetsruf und „Gebete lernen“',
     'Einstellungen in Tabs aufgeteilt',
@@ -728,16 +745,15 @@ async function saveFile(f){const buf=await f.arrayBuffer();const db=await idb();
   return new Promise((res,rej)=>{const tx=db.transaction('f','readwrite');tx.objectStore('f').put({buf,type:f.type||'audio/mpeg',name:f.name},'adhan');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}
 async function loadFile(){const db=await idb();return new Promise(res=>{const r=db.transaction('f').objectStore('f').get('adhan');r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
 const VOICES=[
-  {id:'ali-ibn-ahmad-mala',name:'Ali Ibn Ahmad Mala'},
-  {id:'muhammad-ramadan-saad',name:'Muhammad Ramadan Saad'},
-  {id:'nurdin-hamza-al-maghriby',name:'NurDin Hamza Al Maghriby'},
-  {id:'omar-al-kazabri',name:'Omar Al-Kazabri'}];
+  {id:'aaqib-azeez',name:'Aaqib Azeez'},
+  {id:'asim-javed',name:'Asim Javed'},
+  {id:'moazzam-mirza',name:'Moazzam Mirza'}];
 const VKEY='gebetszeiten-adhan-wahl-v1';
 let voice=store.get(VKEY,null),ownRec=null;
 $('voices').insertAdjacentHTML('beforeend',VOICES.map(v=>`<label><input type="radio" name="voice" value="${v.id}">${v.name}</label>`).join('')+'<label><input type="radio" name="voice" value="own"><span id="ownname">Eigene Datei</span></label>');
 function applyVoice(){
   let v=voice;
-  if((v==='own'&&!ownRec)||!v)v=VOICES[0].id;
+  if(v==='own'?!ownRec:!VOICES.some(x=>x.id===v))v=VOICES[0].id; // auch für Stimmen, die es nicht mehr gibt
   document.querySelectorAll('#voices input').forEach(i=>i.checked=i.value===v);
   $('ownname').textContent=ownRec?'Eigene Datei: '+ownRec.name:'Eigene Datei (noch keine gewählt)';
   if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=''}
