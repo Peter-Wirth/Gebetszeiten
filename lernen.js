@@ -345,7 +345,7 @@ async function abspielen(n,nurHoeren=false){
   }
 }
 function start(nurHoeren=false){
-  stopGebetsruf();
+  stopGebetsruf();$('lvorher').open=false; // sonst liegt der Imam unter dem aufgeklappten Text
   lauf++;stopTon();spielt=true;knoepfe();
   if(zi>=abschnitte(schritte[si]).length)zi=0;
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>{if(spielt)wach=w;else w.release()}).catch(()=>{})}catch(e){}
@@ -359,7 +359,7 @@ function halt(ende=false){
 }
 function gehe(i,los=spielt){
   const war=los;if(i<0||i>=schritte.length)return;
-  halt();si=i;zi=0;zeigeSchritt();if(war)start();
+  halt();$('lvorher').open=false;si=i;zi=0;zeigeSchritt();if(war)start();
 }
 
 // ---- Anzeige ----
