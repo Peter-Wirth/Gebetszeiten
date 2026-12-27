@@ -428,7 +428,7 @@ function waehle(k){
 
 // ---- Bedienung ----
 $('ltabs').insertAdjacentHTML('afterbegin',Object.entries(GEBETE).map(([k,g])=>`<button type="button" role="tab" id="lt-${k}" data-g="${k}" aria-controls="lpanel" aria-selected="false"><b>${g.de}</b><span>${g.lat}</span></button>`).join(''));
-$('ltabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g)waehle(b.dataset.g);else location.hash='#home'});
+$('ltabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)waehle(b.dataset.g)});
 $('lplay').onclick=()=>{if(spielt)halt();else{if($('lplay').dataset.ende){si=0;zi=0;zeigeSchritt()}start()}};
 $('lprev').onclick=()=>gehe(si-1);
 $('lnext').onclick=()=>gehe(si+1,spielt||$('lnext').classList.contains('bereit'));

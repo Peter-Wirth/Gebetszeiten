@@ -186,6 +186,10 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
 .lscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin-top:env(safe-area-inset-top,0px);padding:0 max(14px,calc(50% - 286px)) 12px}
 .lscroll .vh{padding-top:20px}
 .ltabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}
+/* fünf Gebete: drei oben, zwei breitere darunter */
+#ltabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+#ltabs button{grid-column:span 2}
+#ltabs button:nth-child(n+4){grid-column:span 3}
 .ltabs button{min-height:52px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(11px,3.3vw,15px);line-height:1.25}
 .ltabs b{font-weight:500}
 .ltabs span{color:var(--mute);font-size:12px}
@@ -318,9 +322,7 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
   <section class="view" id="v-lernen" aria-labelledby="lh" hidden>
     <div class="lscroll" id="lscroll">
     <h2 class="vh" id="lh">GEBETE LERNEN</h2>
-    <div class="ltabs" id="ltabs" role="tablist" aria-label="Gebete">
-      <button type="button" id="lback"><b>‹ Zurück</b><span>Home</span></button>
-    </div>
+    <div class="ltabs" id="ltabs" role="tablist" aria-label="Gebete"></div>
     <div id="lpanel" role="tabpanel">
       <p class="lkopf" id="lkopf"></p>
       <p class="lsub" id="lsub"></p>
@@ -759,7 +761,7 @@ zeigeTab('ruf');
 
 // ---- Versionen (neueste zuerst; bei jeder Änderung einen Eintrag ergänzen) ----
 const VERSIONEN=[
-  {nr:'1.10',datum:'27.12.2026',neu:['„Vor dem Gebet“ und „Teilwaschung“ stehen jetzt oben, vor den Gebetseinheiten']},
+  {nr:'1.10',datum:'27.12.2026',neu:['„Vor dem Gebet“ und „Teilwaschung“ stehen jetzt oben, vor den Gebetseinheiten','„Zurück“ bei „Gebete lernen“ entfernt, das Menü unten führt zu den anderen Seiten']},
   {nr:'1.9',datum:'27.12.2026',neu:['Teilwaschung ist jetzt ein eigener Punkt neben „Vor dem Gebet“']},
   {nr:'1.8',datum:'27.12.2026',neu:['„Vor dem Gebet“ und Teilwaschung mit Bildern jetzt für alle vier Rechtsschulen']},
   {nr:'1.7',datum:'27.12.2026',neu:['Teilwaschung mit Bildern erklärt: beim schafiitischen Gebet unter „Vor dem Gebet“']},
