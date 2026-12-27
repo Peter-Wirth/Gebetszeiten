@@ -1,0 +1,14 @@
+{
+  "name": "gebetszeiten-zaehler",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "vars": { "APP_ORIGIN": "https://peter-wirth.github.io" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gebetszeiten-zaehler",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
