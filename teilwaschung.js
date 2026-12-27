@@ -1,4 +1,4 @@
-// Teilwaschung (Wudu) je Rechtsschule: Schritte und eigene Zeichnungen für das Popup in „Vor dem Gebet“.
+// Teilwaschung (Wudu) je Rechtsschule: Schritte und eigene Zeichnungen für das Popup „Teilwaschung“ in „Gebete lernen“.
 // Quellen:
 // - Schafiitisch: Pflichten und Ungültigkeit nach „Die Zusammenfassung“ von Abdullah al-Harari (IVWP, 3. Auflage 2014), Kapitel 7, 8 und 11.
 //   Sunnah-Teile: https://islamqa.org/shafii/qibla-shafii/33531/what-is-the-best-way-to-do-ablution-i-would-like-to-know-all-the-details/
