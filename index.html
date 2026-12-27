@@ -257,6 +257,9 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
 .voices small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
 .voices label:has(small){padding:10px 12px}
 .voices input,.chk input{flex:none}
+.achtung{display:flex;align-items:center;gap:12px;margin:12px 0;padding:10px 12px;border:1px solid var(--gold);border-radius:10px;background:#241a0a;font-size:15px}
+.achtung svg{flex:none;width:28px;height:28px;color:var(--gold)}
+.flagge{flex:none;width:27px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #ffffff40}
 /* Arabisch: verbundene Schrift verträgt keinen Buchstabenabstand, Uhrzeiten laufen von links nach rechts */
 [dir=rtl] :is(h1,.vh){letter-spacing:0}
 .seg,.pb .tm{direction:ltr}
@@ -408,6 +411,13 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
     </section>
     </div>
     <div class="spanel" id="sp-sonst" role="tabpanel" aria-labelledby="st-sonst" hidden>
+    <section class="panel" aria-labelledby="hh">
+      <h2 id="hh">Auf den Home-Bildschirm</h2>
+      <p class="note" id="instnote">Lege die App als Symbol auf deinen Home-Bildschirm. Sie öffnet sich dann wie eine eigene App, ohne Adresszeile.</p>
+      <p class="achtung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5L22 20.5H2z"/><path d="M12 10v5M12 17.8v.1"/></svg><span>Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt vom Browser.</span></p>
+      <button id="inst" type="button">Zum Home-Bildschirm hinzufügen</button>
+      <div class="howto" id="howto" hidden></div>
+    </section>
     <section class="panel" aria-labelledby="bh">
       <h2 id="bh">Buy me a coffee</h2>
       <p class="note">Die App ist kostenlos. Wenn sie dir hilft, kannst du mir freiwillig einen Kaffee ausgeben. Du bekommst dafür keine zusätzlichen Funktionen.</p>
@@ -424,13 +434,8 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
     </section>
     <section class="panel" aria-labelledby="sprph">
       <h2 id="sprph">Sprache (Language)</h2>
+      <p class="note">Schalte die automatische Übersetzung im Browser für diese Seite aus.</p>
       <fieldset class="voices" id="sprachen" aria-labelledby="sprph"></fieldset>
-    </section>
-    <section class="panel" aria-labelledby="hh">
-      <h2 id="hh">Auf den Home-Bildschirm</h2>
-      <p class="note" id="instnote">Lege die App als Symbol auf deinen Home-Bildschirm. Sie öffnet sich dann wie eine eigene App, ohne Adresszeile.</p>
-      <button id="inst" type="button">Zum Home-Bildschirm hinzufügen</button>
-      <div class="howto" id="howto" hidden></div>
     </section>
     <section class="panel" id="zpanel" aria-labelledby="zh" hidden>
       <h2 id="zh">Aufrufe zählen</h2>
@@ -778,6 +783,7 @@ zeigeTab(nachWechsel?'sonst':'ruf'); // nach dem Sprachwechsel dort weiter, wo e
 
 // ---- Versionen (neueste zuerst; bei jeder Änderung einen Eintrag ergänzen) ----
 const VERSIONEN=[
+  {nr:'1.14',datum:'28.12.2026',neu:['Sprachauswahl: kleine Flagge je Sprache und ein Hinweis zur automatischen Übersetzung im Browser','„Auf den Home-Bildschirm“: steht jetzt ganz oben unter Sonstiges, mit hervorgehobenem Hinweis zum eigenen Speicher auf dem iPhone']},
   {nr:'1.13',datum:'27.12.2026',neu:['Die App spricht jetzt fünf Sprachen: Deutsch, Englisch, Französisch, Türkisch und Arabisch. Umschalten unter Einstellungen → Sonstiges']},
   {nr:'1.12',datum:'27.12.2026',neu:['Schafiitisch Pflicht: Friedensgruß jetzt zweimal, nach rechts und nach links (der zweite ist Sunnah)','Armhaltungen berichtigt: verschränkte Arme auch bei „Pflicht“, schafiitisch über dem Bauchnabel, mit Nabellinie im Bild']},
   {nr:'1.11',datum:'27.12.2026',neu:['Sonstiges: „Buy me a coffee“ steht jetzt oben, darunter die E-Mail-Adresse für gefundene Fehler']},
@@ -966,7 +972,15 @@ if(ZURL){
 }
 
 // ---- Sprache ----
-$('sprachen').innerHTML=Object.entries(T.liste).map(([c,n])=>`<label lang="${c}"><input type="radio" name="sprache" value="${c}"${c===T.code?' checked':''}>${n}</label>`).join('');
+// Flaggen als Zeichnung, weil Windows Flaggen-Emojis nur als Buchstaben zeigt.
+// Arabisch: Flagge der Emirate, denn die saudische trägt das Glaubensbekenntnis und gehört nicht auf einen Knopf.
+const FLAGGEN={
+  de:'<path d="M0 0h27v18H0z"/><path fill="#d00" d="M0 6h27v12H0z"/><path fill="#ffce00" d="M0 12h27v6H0z"/>',
+  en:'<path fill="#012169" d="M0 0h27v18H0z"/><path stroke="#fff" stroke-width="3.6" d="M0 0l27 18M27 0L0 18"/><path stroke="#c8102e" stroke-width="1.4" d="M0 0l27 18M27 0L0 18"/><path stroke="#fff" stroke-width="6" d="M13.5 0v18M0 9h27"/><path stroke="#c8102e" stroke-width="3.6" d="M13.5 0v18M0 9h27"/>',
+  fr:'<path fill="#fff" d="M0 0h27v18H0z"/><path fill="#002654" d="M0 0h9v18H0z"/><path fill="#ce1126" d="M18 0h9v18h-9z"/>',
+  tr:'<path fill="#e30a17" d="M0 0h27v18H0z"/><circle cx="9.5" cy="9" r="4.5" fill="#fff"/><circle cx="10.6" cy="9" r="3.6" fill="#e30a17"/><polygon fill="#fff" points="13.15,9.00 14.70,8.49 14.70,6.86 15.67,8.18 17.22,7.68 16.26,9.00 17.22,10.32 15.67,9.82 14.70,11.14 14.70,9.51"/>',
+  ar:'<path fill="#fff" d="M0 0h27v18H0z"/><path fill="#00732f" d="M0 0h27v6H0z"/><path d="M0 12h27v6H0z"/><path fill="#f00" d="M0 0h7v18H0z"/>'};
+$('sprachen').innerHTML=Object.entries(T.liste).map(([c,n])=>`<label lang="${c}"><input type="radio" name="sprache" value="${c}"${c===T.code?' checked':''}><svg class="flagge" viewBox="0 0 27 18" aria-hidden="true">${FLAGGEN[c]}</svg>${n}</label>`).join('');
 $('sprachen').addEventListener('change',e=>T.setze(e.target.value));
 
 // ---- Zum Home-Bildschirm ----

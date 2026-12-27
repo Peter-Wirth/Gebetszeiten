@@ -2,6 +2,10 @@
 T.laden({
 // Umschrift und Bedeutung der arabischen Gebetstexte entfallen hier
 texte:{
+'Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt vom Browser.':'على iPhone للتطبيق الموجود على الشاشة الرئيسية ذاكرة خاصة منفصلة عن المتصفح.',
+'„Auf den Home-Bildschirm“: steht jetzt ganz oben unter Sonstiges, mit hervorgehobenem Hinweis zum eigenen Speicher auf dem iPhone':'«على الشاشة الرئيسية»: أصبح في أعلى قسم متفرقات، مع ملاحظة بارزة عن الذاكرة المنفصلة على iPhone',
+'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'أوقف الترجمة التلقائية لهذه الصفحة في المتصفح.',
+'Sprachauswahl: kleine Flagge je Sprache und ein Hinweis zur automatischen Übersetzung im Browser':'اختيار اللغة: علم صغير لكل لغة وملاحظة عن الترجمة التلقائية في المتصفح',
 'Morgengebet':'صلاة الفجر',
 'Fajr':'الفجر',
 'Mittagsgebet':'صلاة الظهر',
