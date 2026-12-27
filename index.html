@@ -403,6 +403,20 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
     </section>
     </div>
     <div class="spanel" id="sp-sonst" role="tabpanel" aria-labelledby="st-sonst" hidden>
+    <section class="panel" aria-labelledby="bh">
+      <h2 id="bh">Buy me a coffee</h2>
+      <p class="note">Die App ist kostenlos. Wenn sie dir hilft, kannst du mir freiwillig einen Kaffee ausgeben. Du bekommst dafür keine zusätzlichen Funktionen.</p>
+      <div class="kaffee">
+        <a href="https://www.paypal.com/paypalme/PeterWirth183/0.99EUR" target="_blank" rel="noopener noreferrer">0,99 €</a>
+        <a href="https://www.paypal.com/paypalme/PeterWirth183/1.99EUR" target="_blank" rel="noopener noreferrer">1,99 €</a>
+        <a href="https://www.paypal.com/paypalme/PeterWirth183/4.99EUR" target="_blank" rel="noopener noreferrer">4,99 €</a>
+      </div>
+      <p class="note">Der Knopf öffnet PayPal. Empfänger: Peter Wirth (paypal.me/PeterWirth183)</p>
+    </section>
+    <section class="panel" aria-labelledby="fh">
+      <h2 id="fh">Fehler gefunden?</h2>
+      <p class="note">Wenn dir in der App ein Fehler auffällt, schreib bitte eine E-Mail an <a href="mailto:islam@pm-wirth.de?subject=Fehler%20in%20der%20Gebetszeiten-App">islam@pm-wirth.de</a>.</p>
+    </section>
     <section class="panel" aria-labelledby="hh">
       <h2 id="hh">Auf den Home-Bildschirm</h2>
       <p class="note" id="instnote">Lege die App als Symbol auf deinen Home-Bildschirm. Sie öffnet sich dann wie eine eigene App, ohne Adresszeile.</p>
@@ -415,16 +429,6 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
       <p class="note">Die Zählung läuft über einen Server von Cloudflare, der bei der Übertragung technisch bedingt deine IP-Adresse sieht. Die Liste sieht nur Peter Wirth (siehe Impressum), sie liegt auch in seinem OneDrive. Die Teilnahme ist freiwillig. Wählst du die Zählung ab, werden die Kennung auf dem Gerät und dein Eintrag auf dem Server gelöscht, in der Liste fehlt er ab dem nächsten Abruf.</p>
       <button id="zan" type="button" role="switch" aria-checked="false" class="sw"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#06140c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span id="ztxt">Aufrufe werden nicht gezählt</span></button>
       <p class="note" id="zid"></p>
-    </section>
-    <section class="panel" aria-labelledby="bh">
-      <h2 id="bh">Buy me a coffee</h2>
-      <p class="note">Die App ist kostenlos. Wenn sie dir hilft, kannst du mir freiwillig einen Kaffee ausgeben. Du bekommst dafür keine zusätzlichen Funktionen.</p>
-      <div class="kaffee">
-        <a href="https://www.paypal.com/paypalme/PeterWirth183/0.99EUR" target="_blank" rel="noopener noreferrer">0,99 €</a>
-        <a href="https://www.paypal.com/paypalme/PeterWirth183/1.99EUR" target="_blank" rel="noopener noreferrer">1,99 €</a>
-        <a href="https://www.paypal.com/paypalme/PeterWirth183/4.99EUR" target="_blank" rel="noopener noreferrer">4,99 €</a>
-      </div>
-      <p class="note">Der Knopf öffnet PayPal. Empfänger: Peter Wirth (paypal.me/PeterWirth183)</p>
     </section>
     </div>
     <div class="spanel" id="sp-app" role="tabpanel" aria-labelledby="st-app" hidden>
@@ -761,6 +765,7 @@ zeigeTab('ruf');
 
 // ---- Versionen (neueste zuerst; bei jeder Änderung einen Eintrag ergänzen) ----
 const VERSIONEN=[
+  {nr:'1.11',datum:'27.12.2026',neu:['Sonstiges: „Buy me a coffee“ steht jetzt oben, darunter die E-Mail-Adresse für gefundene Fehler']},
   {nr:'1.10',datum:'27.12.2026',neu:['„Vor dem Gebet“ und „Teilwaschung“ stehen jetzt oben, vor den Gebetseinheiten','„Zurück“ bei „Gebete lernen“ entfernt, das Menü unten führt zu den anderen Seiten']},
   {nr:'1.9',datum:'27.12.2026',neu:['Teilwaschung ist jetzt ein eigener Punkt neben „Vor dem Gebet“']},
   {nr:'1.8',datum:'27.12.2026',neu:['„Vor dem Gebet“ und Teilwaschung mit Bildern jetzt für alle vier Rechtsschulen']},
