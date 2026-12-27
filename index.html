@@ -160,6 +160,13 @@ input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8
 .howto svg{width:18px;height:18px;vertical-align:-3px}
 .panel .file,.panel>button{margin:4px 4px 4px 0}
 .offs input{width:100%}
+.spanel[hidden]{display:none}
+.spanel .panel{margin-top:14px}
+.spanel a{color:var(--gold)}
+.spanel address{font-style:normal}
+#vliste h3{font-size:16px;margin:12px 0 4px;color:var(--gold);font-weight:500}
+#vliste ul{margin:0;padding-left:20px}
+#vliste li{margin:4px 0}
 /* Gebete lernen: die Seite selbst scrollt hier nicht, nur der Bereich .lscroll.
    Sonst verschiebt das iPhone beim automatischen Mitscrollen die unteren Leisten. */
 button,a{touch-action:manipulation}
@@ -188,6 +195,9 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
 .lbar i{display:block;height:100%;background:var(--gold)}
 #ltitel{font-size:21px;font-weight:700;margin:16px 0 4px;color:var(--gold)}
 #lhilfe{margin:0 0 10px}
+#lart{display:inline-block;margin:0 0 8px;padding:2px 10px;border:1px solid var(--green);border-radius:999px;color:var(--green);font-size:13px}
+#lart[hidden]{display:none}
+#lart.sunnah{border-color:var(--gold);color:var(--gold)}
 .ldet{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
 .ldet:empty{display:none}
 .kurz+.ldet{display:none}
@@ -302,6 +312,7 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
         </svg>
       </div>
       <h3 id="ltitel"></h3>
+      <span id="lart" hidden></span>
       <p id="lhilfe"></p>
       <div id="ltext"></div>
       <div class="ldet" id="ldet"></div>
@@ -309,6 +320,7 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
       <div class="qbtns"><button type="button" id="lhoer">Leise Stellen anhören</button></div>
       <details><summary>Ablauf im Überblick</summary><div id="labl"></div></details>
       <p class="note" id="ltonnote"></p>
+      <p class="note" id="lpflicht" hidden></p>
       <p class="note">Gezeigt werden die Pflichteinheiten in der Haltung für Männer, jeweils nach der verbreiteten Ansicht der gewählten Rechtsschule. Für Frauen gelten in einigen Haltungen Abweichungen. Bei Fragen hilft dir der Imam deiner Moschee.</p>
     </div>
     </div>
@@ -317,6 +329,15 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
 
   <section class="view" id="v-einstellungen" aria-labelledby="sh" hidden>
     <h2 class="vh" id="sh">EINSTELLUNGEN</h2>
+    <div class="ltabs" id="stabs" role="tablist" aria-label="Bereiche der Einstellungen">
+      <button type="button" role="tab" id="st-ruf" data-s="ruf" aria-controls="sp-ruf" aria-selected="false"><b>Gebetsruf</b></button>
+      <button type="button" role="tab" id="st-lernen" data-s="lernen" aria-controls="sp-lernen" aria-selected="false"><b>Gebete lernen</b></button>
+      <button type="button" role="tab" id="st-abgleich" data-s="abgleich" aria-controls="sp-abgleich" aria-selected="false"><b>Feinabgleich der Berechnung</b></button>
+      <button type="button" role="tab" id="st-sonst" data-s="sonst" aria-controls="sp-sonst" aria-selected="false"><b>Sonstiges</b></button>
+      <button type="button" role="tab" id="st-app" data-s="app" aria-controls="sp-app" aria-selected="false"><b>Über die App</b></button>
+      <button type="button" role="tab" id="st-impressum" data-s="impressum" aria-controls="sp-impressum" aria-selected="false"><b>Impressum</b></button>
+    </div>
+    <div class="spanel" id="sp-ruf" role="tabpanel" aria-labelledby="st-ruf" hidden>
     <section class="panel" aria-labelledby="adh">
       <h2 id="adh">Gebetsruf</h2>
       <p class="note">Wähle einen Gebetsruf aus den Beispielen oder nimm eine eigene Audiodatei (MP3 oder M4A, bleibt nur auf diesem Gerät). Der Ruf spielt zur Gebetszeit, solange die App offen und im Vordergrund ist. Bei gesperrtem Handy oder geschlossener App kann eine Web-App keinen Ton abspielen.</p>
@@ -327,6 +348,8 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
       <div class="status" id="astat"></div>
       <div class="chk" id="achk"></div>
     </section>
+    </div>
+    <div class="spanel" id="sp-lernen" role="tabpanel" aria-labelledby="st-lernen" hidden>
     <section class="panel" aria-labelledby="leh">
       <h2 id="leh">Gebete lernen</h2>
       <fieldset class="voices" id="lschule"><legend>Rechtsschule</legend></fieldset>
@@ -334,18 +357,24 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
       <div class="chk"><label><input type="checkbox" id="lalles">Auch leise Stellen zum Üben laut vortragen</label></div>
       <p class="note">Ohne diese Option hörst du nur, was der Vorbeter im Gebet laut spricht. Mittags- und Nachmittagsgebet sind deshalb fast stumm.</p>
     </section>
-    <section class="panel" aria-labelledby="hh">
-      <h2 id="hh">Auf den Home-Bildschirm</h2>
-      <p class="note" id="instnote">Lege die App als Symbol auf deinen Home-Bildschirm. Sie öffnet sich dann wie eine eigene App, ohne Adresszeile.</p>
-      <button id="inst" type="button">Zum Home-Bildschirm hinzufügen</button>
-      <div class="howto" id="howto" hidden></div>
-    </section>
+    </div>
+    <div class="spanel" id="sp-abgleich" role="tabpanel" aria-labelledby="st-abgleich" hidden>
     <section class="panel" aria-labelledby="oh">
       <h2 id="oh">Feinabgleich der Berechnung</h2>
       <p class="note">Gilt nur für berechnete Zeiten. Weicht eine Zeit von der Moschee ab, trage hier die Minuten ein (z. B. 2 oder -1). Wird auf diesem Gerät gespeichert.</p>
       <div class="offs" id="offs"></div>
       <button id="reset" type="button">Auf Standard zurücksetzen</button>
     </section>
+    </div>
+    <div class="spanel" id="sp-sonst" role="tabpanel" aria-labelledby="st-sonst" hidden>
+    <section class="panel" aria-labelledby="hh">
+      <h2 id="hh">Auf den Home-Bildschirm</h2>
+      <p class="note" id="instnote">Lege die App als Symbol auf deinen Home-Bildschirm. Sie öffnet sich dann wie eine eigene App, ohne Adresszeile.</p>
+      <button id="inst" type="button">Zum Home-Bildschirm hinzufügen</button>
+      <div class="howto" id="howto" hidden></div>
+    </section>
+    </div>
+    <div class="spanel" id="sp-app" role="tabpanel" aria-labelledby="st-app" hidden>
     <section class="panel" aria-labelledby="ih">
       <h2 id="ih">Über die App</h2>
       <p class="note">Die Zeiten kommen von ivwp.de und werden jede Nacht automatisch abgerufen. Für Städte ohne IVWP-Seite (in der Auswahl rot) kommen sie von DITIB (Diyanet). Für Tage, die bei IVWP noch nicht abgerufen sind, berechnet die App die Zeiten selbst (auf IVWP abgestimmt, kann um 1 bis 2 Minuten abweichen). Hidschri-Datum nach Umm al-Qura.</p>
@@ -353,6 +382,20 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
       <p class="note">Aufnahmen in „Gebete lernen“: Koran rezitiert von Mahmoud Khalil Al-Hussary (everyayah.com), Gebetsformeln aus „Hisn al-Muslim“ und Takbir von assabile.com, Friedensgruß aus einem Mitschnitt aus Mekka mit Scheich Sudais (archive.org). Nur für den nicht kommerziellen Gebrauch.</p>
       <p class="note" id="upd"></p>
     </section>
+    <section class="panel" aria-labelledby="vh">
+      <h2 id="vh">Version <span id="vnr"></span></h2>
+      <div id="vliste"></div>
+    </section>
+    </div>
+    <div class="spanel" id="sp-impressum" role="tabpanel" aria-labelledby="st-impressum" hidden>
+    <section class="panel" aria-labelledby="imh">
+      <h2 id="imh">Impressum</h2>
+      <p class="note">Angaben gemäß § 5 DDG</p>
+      <address>Peter Wirth<br>Im Schönenfelde 36<br>21109 Hamburg</address>
+      <p>E-Mail: <a href="mailto:peter.wirth@pm.wirth.de">peter.wirth@pm.wirth.de</a></p>
+      <p class="note">Verantwortlich für den Inhalt: Peter Wirth</p>
+    </section>
+    </div>
   </section>
   </main>
 </div>
@@ -640,6 +683,26 @@ $('qloc').onclick=()=>{
     $('qloc').textContent='Standort aktualisieren';renderQibla();
   },()=>{$('qloc').textContent='Meinen Standort verwenden';$('qinfo').textContent='Standort wurde nicht freigegeben, es gilt Hamburg.'},{enableHighAccuracy:false,timeout:15000});
 };
+
+// ---- Einstellungen: Tabs ----
+const STABS=[...document.querySelectorAll('#stabs button')];
+function zeigeTab(k){for(const b of STABS){const an=b.dataset.s===k;b.setAttribute('aria-selected',an);b.tabIndex=an?0:-1;$('sp-'+b.dataset.s).hidden=!an}}
+$('stabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zeigeTab(b.dataset.s)});
+$('stabs').addEventListener('keydown',e=>{
+  const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;
+  e.preventDefault();const b=STABS[(STABS.indexOf(document.activeElement)+d+STABS.length)%STABS.length];zeigeTab(b.dataset.s);b.focus();
+});
+zeigeTab('ruf');
+
+// ---- Versionen (neueste zuerst; bei jeder Änderung einen Eintrag ergänzen) ----
+const VERSIONEN=[
+  {nr:'1.0',datum:'27.12.2026',neu:[
+    'Gebetszeiten für 70 Städte, Kalender, Qibla, Gebetsruf und „Gebete lernen“',
+    'Einstellungen in Tabs aufgeteilt',
+    'Vier Lernziele: für Anfänger und zum Auffrischen, jeweils Sunnah oder nur Pflicht',
+    'Impressum und Versionsübersicht']}];
+$('vnr').textContent=VERSIONEN[0].nr;
+$('vliste').innerHTML=VERSIONEN.map(v=>`<h3>${v.nr} vom ${v.datum}</h3><ul>${v.neu.map(t=>`<li>${t}</li>`).join('')}</ul>`).join('');
 
 // ---- Einstellungen: Feinabgleich ----
 const names={fajr:'Fajr',sunrise:'Sonnenaufgang',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'};

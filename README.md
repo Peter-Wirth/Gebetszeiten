@@ -19,3 +19,7 @@ Quellen der Aufnahmen (nur nicht kommerzieller Gebrauch, die Rechte liegen bei d
 - Koranverse und Ta'awwudh: Mahmoud Khalil Al-Hussary, everyayah.com
 - Takbir und Formeln aus „Hisn al-Muslim“: assabile.com
 - Friedensgruß: Scheich Sudais, Mekka, archive.org/details/Night11makkahWitrAndDuaAlQunootAudio
+
+## Version
+
+Die Versionen stehen in `index.html` in der Liste `VERSIONEN` (neueste zuerst) und erscheinen unter Einstellungen → Über die App. Bei jeder Änderung an der App dort einen Eintrag ergänzen (1.1, 1.2, …).

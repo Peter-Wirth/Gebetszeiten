@@ -29,6 +29,7 @@ formeln:{
   ruku:{ar:'سُبْحَانَ رَبِّيَ الْعَظِيمِ',um:'Subhana rabbiya l-azim',de:'Preis sei meinem Herrn, dem Gewaltigen'},
   sami:{ar:'سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ',um:'Sami’a llahu liman hamidah',de:'Allah hört den, der Ihn lobt'},
   rabbana:{ar:'رَبَّنَا وَلَكَ الْحَمْدُ',um:'Rabbana wa laka l-hamd',de:'Unser Herr, Dir gebührt das Lob'},
+  subhanallah:{ar:'سُبْحَانَ اللَّهِ',um:'Subhana llah',de:'Preis sei Allah'},
   sudschud:{ar:'سُبْحَانَ رَبِّيَ الْأَعْلَى',um:'Subhana rabbiya l-a’la',de:'Preis sei meinem Herrn, dem Höchsten'},
   ighfir:{ar:'رَبِّ اغْفِرْ لِي',um:'Rabbi ghfir li',de:'Mein Herr, vergib mir'},
   ighfirLang:{ar:'اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَاجْبُرْنِي، وَعَافِنِي، وَارْزُقْنِي، وَارْفَعْنِي',um:'Allahumma ghfir li, wa rhamni, wa hdini, wa dschburni, wa afini, wa rzuqni, wa rfa’ni',de:'O Allah, vergib mir, erbarme Dich meiner, leite mich recht, richte mich auf, gib mir Wohlergehen, versorge mich und erhöhe mich'},
