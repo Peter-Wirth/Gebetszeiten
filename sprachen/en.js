@@ -4,7 +4,7 @@ T.laden({
 umschrift:x=>[[/ddsch/g,'jj'],[/adschahtu/g,'ajjahtu'],[/dsch/g,'j'],[/Dsch/g,'J'],[/sch/g,'sh'],[/Sch/g,'Sh'],[/ch/g,'kh'],[/ai/g,'ay'],[/au/g,'aw']].reduce((s,[a,b])=>s.replace(a,b),x),
 texte:{
 'Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt vom Browser.':'On iPhone, the home screen app has its own storage, separate from the browser.',
-'„Auf den Home-Bildschirm“: hervorgehobener Hinweis zum eigenen Speicher auf dem iPhone':'“Add to the home screen”: highlighted note about the separate storage on iPhone',
+'„Auf den Home-Bildschirm“: steht jetzt ganz oben unter Sonstiges, mit hervorgehobenem Hinweis zum eigenen Speicher auf dem iPhone':'“Add to the home screen”: now at the very top under More, with a highlighted note about the separate storage on iPhone',
 'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'Turn off automatic translation in your browser for this page.',
 'Sprachauswahl: kleine Flagge je Sprache und ein Hinweis zur automatischen Übersetzung im Browser':'Language selection: a small flag for each language and a note about automatic translation in the browser',
 'Morgengebet':'Dawn prayer',
