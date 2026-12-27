@@ -22,6 +22,7 @@ for(const s of Object.values(w.LERNEN_DATEN.suren))dazu(s.name);
 const ohneBedeutung=new Set(texte);
 for(const s of Object.values(w.LERNEN_DATEN.suren)){dazu(s.de);s.v.forEach(v=>dazu(v[2]))}
 for(const f of Object.values(w.LERNEN_DATEN.formeln))dazu(f.de);
+const umschriften=[...Object.values(w.LERNEN_DATEN.suren).flatMap(s=>s.v.map(v=>v[1])),...Object.values(w.LERNEN_DATEN.formeln).map(f=>f.um),lies('teilwaschung.js').match(/\bum:'([^']*)'/)[1]];
 // Eigennamen und Adressen bleiben überall gleich
 const GLEICH=/^(Hamburg|HAMBURG|Peter Wirth|Im Schönenfelde 36|21109 Hamburg|Deutsch|OpenDua|Wikimedia Commons|archive\.org|ivwp\.de|CC BY(-SA)? 4\.0|\S+@pm-wirth\.de|Sprache \(Language\))$/;
 const alle=[...texte].filter(t=>!GLEICH.test(t));
@@ -29,12 +30,13 @@ if(process.argv.includes('--liste')){console.log(JSON.stringify(alle,null,1));pr
 let fehler=offen.length;
 offen.forEach(t=>console.log('ohne T(…): '+t));
 const platz=t=>(t.match(/\{\w+\}/g)||[]).sort().join();
-for(const c of ['en','fr','ar']){
+for(const c of ['en','fr','tr','ar']){
   let d;vm.runInNewContext(lies('sprachen/'+c+'.js'),{T:{laden:x=>d=x}});
   // Die Bedeutung der Gebetstexte wird auf Arabisch nicht angezeigt
   const fehlt=alle.filter(t=>(c!=='ar'||ohneBedeutung.has(t))&&!Object.hasOwn(d.texte,t)),alt=Object.keys(d.texte).filter(t=>!texte.has(t));
-  // Im Arabischen dürfen Platzhalter entfallen, unbekannte sind immer ein Fehler
-  const falsch=alle.filter(t=>d.texte[t]!=null&&(c==='ar'?(d.texte[t].match(/\{\w+\}/g)||[]).some(p=>!t.includes(p)):platz(t)!==platz(d.texte[t])));
+  // Im Arabischen und Türkischen dürfen Platzhalter entfallen, unbekannte sind immer ein Fehler
+  const falsch=alle.filter(t=>d.texte[t]!=null&&(c==='ar'||c==='tr'?(d.texte[t].match(/\{\w+\}/g)||[]).some(p=>!t.includes(p)):platz(t)!==platz(d.texte[t])));
+  if(c==='tr')fehlt.push(...umschriften.filter(u=>d.umschrift(u)===u));
   fehler+=fehlt.length+alt.length+falsch.length;
   console.log(`${c}: ${Object.keys(d.texte).length} Texte, ${fehlt.length} fehlen, ${alt.length} überflüssig, ${falsch.length} mit falschen Platzhaltern`);
   for(const [n,l] of [['fehlt',fehlt],['überflüssig',alt],['Platzhalter',falsch]])l.forEach(t=>console.log(`  ${n}: ${t}`));

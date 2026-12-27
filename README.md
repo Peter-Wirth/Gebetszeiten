@@ -30,7 +30,7 @@ Quellen der Aufnahmen (alle gekürzt oder in der Lautstärke angepasst):
 Deutsch ist die Vorlage, der deutsche Text ist zugleich der Schlüssel. Umschalten: Einstellungen → Sonstiges. Ohne eigene Wahl gilt die Sprache des Geräts, sonst Deutsch.
 
 - `sprache.js`: Auswahl und die Funktion `T('Deutscher Text')`. Jeder sichtbare Text im Code steht in `T('…')`, feste Texte in `index.html` werden beim Start übersetzt.
-- `sprachen/en.js`, `fr.js`, `ar.js`: die Übersetzungen. Auf Arabisch entfallen Umschrift und Bedeutung der Gebetstexte.
+- `sprachen/en.js`, `fr.js`, `tr.js`, `ar.js`: die Übersetzungen. Türkisch hat eine eigene Umschrift je Vers und Formel. Auf Arabisch entfallen Umschrift und Bedeutung der Gebetstexte.
 - `node scripts/pruefe-sprachen.mjs` zeigt nach jeder Änderung, welche Übersetzungen fehlen. Fehlende Texte erscheinen in der App auf Deutsch.
 
 ## Version

@@ -4,8 +4,8 @@
 // Fehlende Übersetzungen findet: node scripts/pruefe-sprachen.mjs
 {
 const KEY='gebetszeiten-sprache-v1';
-const LISTE={de:'Deutsch',en:'English',fr:'Français',ar:'العربية'};
-const LOCALE={de:'de-DE',en:'en-GB',fr:'fr-FR',ar:'ar-EG-u-nu-latn'}; // lateinische Ziffern, passend zur LED-Uhr
+const LISTE={de:'Deutsch',en:'English',fr:'Français',tr:'Türkçe',ar:'العربية'};
+const LOCALE={de:'de-DE',en:'en-GB',fr:'fr-FR',tr:'tr-TR',ar:'ar-EG-u-nu-latn'}; // lateinische Ziffern, passend zur LED-Uhr
 let code=null;
 try{code=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 // Ohne eigene Wahl gilt die erste unterstützte Gerätesprache, sonst Deutsch
@@ -18,7 +18,7 @@ const T=window.T=(de,werte)=>{
 T.code='de';T.wahl=code;T.locale=LOCALE.de;T.liste=LISTE;
 T.um=x=>umschrift(x);
 // Gebetsname mitten im Satz: „Dawn prayer“ wird zu „dawn prayer“
-T.klein=x=>T.code==='de'?x:x.charAt(0).toLowerCase()+x.slice(1);
+T.klein=x=>T.code==='de'?x:x.charAt(0).toLocaleLowerCase(T.code)+x.slice(1);
 T.setze=c=>{try{localStorage.setItem(KEY,JSON.stringify(c));sessionStorage.setItem('gebetszeiten-sprachwechsel','1')}catch(e){}location.reload()};
 // Wird von sprachen/<code>.js aufgerufen. Lädt die Datei nicht (offline), bleibt alles deutsch.
 T.laden=d=>{texte=d.texte;umschrift=d.umschrift||umschrift;T.code=code;T.locale=LOCALE[code];

@@ -369,7 +369,7 @@ texte:{
 'Darauf kommt es an':'What matters',
 'Was die Teilwaschung aufhebt':'What breaks the ablution',
 'Bei Fragen hilft dir der Imam deiner Moschee.':'If you have questions, the imam of your mosque can help you.',
-'Die App spricht jetzt vier Sprachen: Deutsch, Englisch, Französisch und Arabisch. Umschalten unter Einstellungen → Sonstiges':'The app now speaks four languages: German, English, French and Arabic. Switch under Settings → More',
+'Die App spricht jetzt fünf Sprachen: Deutsch, Englisch, Französisch, Türkisch und Arabisch. Umschalten unter Einstellungen → Sonstiges':'The app now speaks five languages: German, English, French, Turkish and Arabic. Switch under Settings → More',
 'Schafiitisch Pflicht: Friedensgruß jetzt zweimal, nach rechts und nach links (der zweite ist Sunnah)':'Shafi’i, obligatory only: the greeting of peace is now given twice, to the right and to the left (the second one is Sunnah)',
 'Armhaltungen berichtigt: verschränkte Arme auch bei „Pflicht“, schafiitisch über dem Bauchnabel, mit Nabellinie im Bild':'Arm positions corrected: folded arms also under “obligatory only”, for Shafi’i above the navel, with a navel line in the picture',
 'Sonstiges: „Buy me a coffee“ steht jetzt oben, darunter die E-Mail-Adresse für gefundene Fehler':'More: “Buy me a coffee” is now at the top, with the e-mail address for reporting errors below it',

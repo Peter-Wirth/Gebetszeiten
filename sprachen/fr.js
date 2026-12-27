@@ -369,7 +369,7 @@ texte:{
 'Darauf kommt es an':'Points importants',
 'Was die Teilwaschung aufhebt':'Ce qui annule les ablutions',
 'Bei Fragen hilft dir der Imam deiner Moschee.':'En cas de question, l’imam de ta mosquée peut t’aider.',
-'Die App spricht jetzt vier Sprachen: Deutsch, Englisch, Französisch und Arabisch. Umschalten unter Einstellungen → Sonstiges':'L’application parle maintenant quatre langues : allemand, anglais, français et arabe. À changer sous Réglages → Divers',
+'Die App spricht jetzt fünf Sprachen: Deutsch, Englisch, Französisch, Türkisch und Arabisch. Umschalten unter Einstellungen → Sonstiges':'L’application parle maintenant cinq langues : allemand, anglais, français, turc et arabe. À changer sous Réglages → Divers',
 'Schafiitisch Pflicht: Friedensgruß jetzt zweimal, nach rechts und nach links (der zweite ist Sunnah)':'Chafiite, obligatoire seulement : la salutation de paix se fait maintenant deux fois, à droite et à gauche (la deuxième est une Sunna)',
 'Armhaltungen berichtigt: verschränkte Arme auch bei „Pflicht“, schafiitisch über dem Bauchnabel, mit Nabellinie im Bild':'Position des bras corrigée : bras croisés aussi pour « obligatoire seulement », au-dessus du nombril chez les chafiites, avec une ligne du nombril sur l’image',
 'Sonstiges: „Buy me a coffee“ steht jetzt oben, darunter die E-Mail-Adresse für gefundene Fehler':'Divers : « Offre-moi un café » est maintenant en haut, suivi de l’adresse e-mail pour signaler une erreur',
