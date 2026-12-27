@@ -32,7 +32,8 @@ const SCHULEN={
     tawwudh:'erste',basmala:'leise',amin:'laut',qunut:null,taschahhud:'taschahhudMasud',zwischen:'ighfir',salam:2,knieZuerst:true,
     haendeText:'Die rechte Hand liegt auf der linken, unterhalb des Nabels.',
     finger:'Mit dem rechten Zeigefinger zeigen, sooft „Allah“ gesagt wird.',zwischenText:'Ruhig und aufrecht sitzen.'}};
-const ZIELE={anfaenger:'Für Anfänger',auffrischen:'Zum Auffrischen'};
+const ZIELE={anfaenger:'Für Anfänger Sunnah',auffrischen:'Zum Auffrischen Sunnah',anfaengerPflicht:'Für Anfänger Pflicht',auffrischenPflicht:'Zum Auffrischen Pflicht'};
+const istAnfaenger=(z=opt.ziel)=>z.startsWith('anfaenger'),istPflicht=(z=opt.ziel)=>z.endsWith('Pflicht');
 
 const SKEY='gebetszeiten-lernen-v1';
 let opt=Object.assign({schule:'hanafi',ziel:'anfaenger',alles:false},store.get(SKEY,{}));
@@ -42,6 +43,7 @@ if(!ZIELE[opt.ziel])opt.ziel='anfaenger';
 // ---- Ablauf ----
 // Schritt: {rak,titel,text,det:[Detailbilder],teile:[{f|sure,laut,mal,pose}]}
 function ablauf(key,schule=opt.schule,ziel=opt.ziel){
+  if(istPflicht(ziel))return ablaufPflicht(key,schule);
   const s=SCHULEN[schule];
   const g=GEBETE[key],out=[],steh='steh-'+s.haende,heb='heb-'+s.hoehe;
   const suren=ziel==='anfaenger'?SUREN_ANFANG:g.suren;
@@ -100,6 +102,63 @@ function ablauf(key,schule=opt.schule,ziel=opt.ziel){
   }
   return out;
 }
+
+// Nur die Pflichtbestandteile. Quellen: hanafitisch al-Dschaziri (al-Fiqh ala l-madhahib al-arba'a),
+// malikitisch al-Achdari, schafiitisch Reliance of the Traveller, hanbalitisch Dalil at-Talib.
+// Malikitisch: Wer mehrere betonte Sunnahs absichtlich weglässt, macht das Gebet ungültig
+// (Ibn Ruschd). Darum gehören sie hier dazu und sind gekennzeichnet.
+const FARD='Pflicht (Fard)',WADSCHIB='Pflicht (Wadschib)',BETONT='Betonte Sunnah, hier nötig';
+function ablaufPflicht(key,schule){
+  const g=GEBETE[key],s=SCHULEN[schule],out=[],steh='steh-seite';
+  const hanafi=schule==='hanafi',maliki=schule==='maliki',schafii=schule==='schafii',hanbali=schule==='hanbali';
+  const t=(f,pose,laut=false)=>({f,pose,laut,mal:1}),still=pose=>({pose,ruhe:3});
+  const add=(rak,titel,art,text,teile)=>out.push({rak,titel,art,text,det:[],teile});
+  // Takbir beim Wechsel der Haltung: hanbalitisch Pflicht, malikitisch betonte Sunnah, sonst Sunnah
+  const wechsel=hanbali||maliki,tk=pose=>wechsel?[t('takbir',pose,true)]:[];
+  const mit=wechsel?'Mit dem Takbir':'Ohne Worte';
+  const ruhe='Bleibe einen Moment ruhig in dieser Haltung.';
+  const lob=hanbali?' Das Lob einmal zu sprechen ist Pflicht.':' Die Lobpreisung hier ist Sunnah.';
+  add(1,'Absicht (Niyya)',hanafi||hanbali?'Pflicht (Bedingung)':FARD,`Stelle dich aufrecht in Richtung Qibla. Fasse im Herzen die Absicht, das ${g.de} mit ${g.rak} Gebetseinheiten zu beten.`,[{pose:steh,ruhe:4}]);
+  add(1,'Eröffnung (Takbir)',FARD,'Sprich im Stehen den Takbir. Damit beginnt das Gebet. Das Heben und Verschränken der Hände ist Sunnah.',[t('takbir',steh,true),{pose:steh,ruhe:1}]);
+  for(let r=1;r<=g.rak;r++){
+    const laut=g.laut&&r<=2,letzte=r===g.rak;
+    let auf='',b=[];
+    if(r>1){
+      auf=mit+' aufstehen. ';b=tk(steh);
+      if(r===3&&maliki)auf='Aufstehen und den Takbir erst sprechen, wenn du ganz aufrecht stehst. ';
+    }
+    if(hanafi&&r>2)add(r,'Stehen',FARD,auf+'Ab der dritten Einheit ist die Fatiha hanafitisch Sunnah. Es genügt, dreimal leise „Subhana llah“ zu sprechen. Kannst du die Fatiha schon, sprich lieber sie.',[...b,{...t('subhanallah',steh),mal:3}]);
+    else{
+      if(schafii)b.push(t('basmala',steh,laut));
+      b.push({sure:1,pose:steh,laut});
+      add(r,'Stehen: Al-Fatiha',hanafi?WADSCHIB:FARD,auf+(schafii?'Die Basmala gehört zur Fatiha und ist Pflicht. ':'')+`Die Fatiha wird hier ${laut?'laut':'leise'} rezitiert.`,b);
+    }
+    if(r<=2&&(hanafi||maliki)){
+      const n=SUREN_ANFANG[r-1];
+      add(r,'Stehen: Sure '+D.suren[n].name,hanafi?WADSCHIB:BETONT,`Sure ${n}, „${D.suren[n].de}“. Du kannst auch eine andere kurze Sure nehmen.`,[{sure:n,pose:steh,laut}]);
+    }
+    add(r,'Verbeugung (Ruku)',FARD,`${mit} verbeugen, bis die Hände die Knie erreichen. ${ruhe}${lob}`,[...tk('ruku'),hanbali?t('ruku','ruku'):still('ruku')]);
+    add(r,'Aufrichten',hanafi?WADSCHIB:FARD,'Richte dich ganz auf und stehe einen Moment ruhig.'+(hanbali?' Beide Sätze sind Pflicht.':maliki?' Der Satz beim Aufrichten ist betonte Sunnah.':' Die Worte beim Aufrichten sind Sunnah.'),
+      [...(wechsel?[t('sami',steh,true)]:[]),hanbali?t('rabbana',steh):still(steh)]);
+    add(r,'Erste Niederwerfung (Sudschud)',FARD,`${mit} niederwerfen. Stirn, Nase, Hände, Knie und Zehen berühren den Boden. ${ruhe}${lob}`,[...tk('sudschud'),hanbali?t('sudschud','sudschud'):still('sudschud')]);
+    add(r,'Sitzen zwischen den Niederwerfungen',hanafi?WADSCHIB:FARD,`${mit} aufsetzen. Sitze aufrecht und einen Moment ruhig.`+(hanbali?' Die Bitte um Vergebung einmal zu sprechen ist Pflicht.':''),[...tk('sitz'),hanbali?t('ighfir','sitz'):still('sitz')]);
+    add(r,'Zweite Niederwerfung (Sudschud)',FARD,'Wie die erste Niederwerfung.',[...tk('sudschud'),hanbali?t('sudschud','sudschud'):still('sudschud')]);
+    // Schafiitisch ist das erste Sitzen Sunnah und entfällt
+    if(r===2&&!letzte&&!schafii)add(r,'Erstes Sitzen (Taschahhud)',maliki?BETONT:WADSCHIB,`${mit} aufsetzen und den Taschahhud leise sprechen. Danach gleich aufstehen.`,[...tk('sitz'),t(s.taschahhud,'sitz')]);
+    if(letzte){
+      add(r,'Letztes Sitzen (Taschahhud)',maliki?BETONT:hanafi?'Sitzen: Fard, Text: Wadschib':FARD,`${mit} aufsetzen und den Taschahhud leise sprechen.`+(maliki?' Das Sitzen für den Friedensgruß ist Pflicht.':''),[...tk('sitz'),t(s.taschahhud,'sitz')]);
+      if(schafii||hanbali)add(r,'Segen auf den Propheten',FARD,'Die kurze Form genügt. Der lange Segen ist Sunnah.',[t('salawatKurz','sitz')]);
+      if(schafii||maliki)add(r,'Friedensgruß (Salam)',FARD,'Ein Gruß im Sitzen genügt. Damit endet das Gebet.',[t('salamKurz','sitz',true)]);
+      else{const f=hanbali?'salam':'salamKurz';add(r,'Friedensgruß (Salam)',hanafi?WADSCHIB:FARD,'Zweimal grüßen, zuerst nach rechts, dann nach links. Das Wenden des Kopfes ist Sunnah. Damit endet das Gebet.',[t(f,'sitz-r',true),t(f,'sitz-l',true)])}
+    }
+  }
+  return out;
+}
+const PFLICHT_HINWEIS={
+  hanafi:'Hanafitisch zählen Fard und Wadschib zur Pflicht.',
+  maliki:'Malikitisch sind auch betonte Sunnahs enthalten, denn wer mehrere davon absichtlich weglässt, macht das Gebet ungültig.',
+  schafii:'Schafiitisch sind nur die Grundpfeiler enthalten. Das erste Sitzen und der Qunut sind Sunnah und entfallen hier.',
+  hanbali:'Hanbalitisch sind Grundpfeiler und Pflichtteile enthalten, darum auch die Takbire und die Lobpreisungen je einmal.'};
 
 // ---- Figur: Seitenansicht, Blick nach rechts zur Qibla ----
 // Gelenke: T Zehen, A Knöchel, K Knie, H Hüfte, S Schulter, C Kopf, E Ellbogen, W Hand, r Kopfneigung
@@ -216,7 +275,7 @@ let lauf=0; // jede neue Wiedergabe oder Pause macht ältere Läufe ungültig
 const pruefe=n=>{if(n!==lauf)throw new Halt()};
 let warteEnde=null;
 const warte=ms=>new Promise(r=>{const t=setTimeout(()=>{warteEnde=null;r()},ms);warteEnde=()=>{clearTimeout(t);warteEnde=null;r()}});
-const lesezeit=x=>Math.max(1600,x.ar.split(/\s+/).length*(opt.ziel==='anfaenger'?700:480));
+const lesezeit=x=>Math.max(1600,x.ar.split(/\s+/).length*(istAnfaenger()?700:480));
 function spiele(q,x){
   return new Promise(res=>{
     let fertig=false,wd=0;
@@ -224,11 +283,11 @@ function spiele(q,x){
     warteEnde=()=>ende(true);
     if(q.datei){
       ton.onended=()=>ende(true);ton.onerror=()=>ende(false);
-      ton.src=q.datei;ton.playbackRate=opt.ziel==='anfaenger'?.9:1;
+      ton.src=q.datei;ton.playbackRate=istAnfaenger()?.9:1;
       Promise.resolve(ton.play()).catch(()=>ende(false));
       wd=setTimeout(()=>ende(false),90000);
     }else{
-      const u=new SpeechSynthesisUtterance(q.sprich);u.lang=stimme.lang;u.voice=stimme;u.rate=opt.ziel==='anfaenger'?.7:.85;
+      const u=new SpeechSynthesisUtterance(q.sprich);u.lang=stimme.lang;u.voice=stimme;u.rate=istAnfaenger()?.7:.85;
       u.onend=()=>ende(true);u.onerror=()=>ende(false);
       window._lu=u; // Referenz halten, sonst bleibt onend in Safari aus
       synth.speak(u);
@@ -270,7 +329,7 @@ async function abspielen(n,nurHoeren=false){
       if(x.id==='takbir'||x.id==='sami'){await warte(500);pruefe(n)}
     }
     if(nurHoeren||si===schritte.length-1){zi=0;halt(si===schritte.length-1&&!nurHoeren);return}
-    if(opt.ziel==='anfaenger'){zi=abs.length;halt();return} // Anfänger gehen selbst weiter
+    if(istAnfaenger()){zi=abs.length;halt();return} // Anfänger gehen selbst weiter
     si++;zi=0;zeigeSchritt();await warte(500);pruefe(n);
   }
 }
@@ -319,12 +378,13 @@ function scrolleZu(e,oben=false){
   if(b.top<o||b.bottom>u)l.scrollBy({top:b.top<o||b.height>u-o?b.top-o:b.bottom-u,behavior:ruhig.matches?'auto':'smooth'});
 }
 function zeigeSchritt(){
-  const s=schritte[si],g=GEBETE[gebet],anf=opt.ziel==='anfaenger',abs=abschnitte(s);
+  const s=schritte[si],g=GEBETE[gebet],anf=istAnfaenger(),abs=abschnitte(s);
   $('lrak').innerHTML=Array.from({length:g.rak},(_,i)=>`<li class="${i+1===s.rak?'an':i+1<s.rak?'fertig':''}"${i+1===s.rak?' aria-current="step"':''}>${i+1}</li>`).join('');
   $('lraktxt').textContent=`Gebetseinheit ${s.rak} von ${g.rak}`;
   $('lnr').textContent=`Schritt ${si+1} von ${schritte.length}`;
   $('lbalken').style.width=((si+1)/schritte.length*100)+'%';
   $('ltitel').textContent=s.titel;
+  $('lart').textContent=s.art||'';$('lart').hidden=!s.art;$('lart').classList.toggle('sunnah',s.art===BETONT);
   $('lhilfe').textContent=s.text;$('lhilfe').hidden=!anf;
   $('ldet').innerHTML=s.det.map(d=>{const [n,f]=DETAIL[d];return `<figure><svg viewBox="0 0 120 125" role="img" aria-label="${n}">${f()}</svg><figcaption>${n}</figcaption></figure>`}).join('');
   $('ltext').innerHTML=abs.map((x,i)=>x.ruhe?'':`<div class="ab" data-i="${i}"><div class="abk"><span class="${x.laut?'laut':'leise'}">${x.laut?'laut':'leise'}</span>${x.mal>1?`<span>${x.mal}-mal</span>`:''}</div><p class="ar" lang="ar" dir="rtl">${x.ar}</p><p class="um">${x.um}</p><p class="de">${x.de}</p></div>`).join('')||'<p class="note">Hier wird nichts gesprochen.</p>';
@@ -333,7 +393,7 @@ function zeigeSchritt(){
   bewege(abs[0].pose);knoepfe();scrolleZu($('ltitel'),true);
 }
 function zeigeTonHinweis(){
-  $('ltonnote').textContent='Für das Amin, den malikitischen Qunut, den schafiitischen und malikitischen Taschahhud und den kurzen Segen im ersten schafiitischen Sitzen gibt es noch keine Aufnahme. '+(stimme?'Diese Stellen spricht die arabische Stimme deines Geräts.':'Diese Stellen bleiben stumm, weil dein Gerät keine arabische Stimme hat.');
+  $('ltonnote').textContent='Für das Amin, den malikitischen Qunut, den schafiitischen und malikitischen Taschahhud, den kurzen Segen auf den Propheten und „Subhana llah“ gibt es noch keine Aufnahme. '+(stimme?'Diese Stellen spricht die arabische Stimme deines Geräts.':'Diese Stellen bleiben stumm, weil dein Gerät keine arabische Stimme hat.');
 }
 function waehle(k){
   halt();gebet=k;const g=GEBETE[k];
@@ -341,6 +401,8 @@ function waehle(k){
   $('lpanel').setAttribute('aria-labelledby','lt-'+k);
   $('lkopf').textContent=`${g.de} (${g.lat}), ${g.rak} Gebetseinheiten`;
   $('lsub').textContent=`${SCHULEN[opt.schule].de} · ${ZIELE[opt.ziel]}`;
+  $('lpflicht').hidden=!istPflicht();
+  $('lpflicht').textContent='Dieses Lernziel zeigt nur die Pflichtbestandteile. '+PFLICHT_HINWEIS[opt.schule]+' Es ist ein Einstieg: Nimm die Sunnah-Teile nach und nach dazu. In der Gemeinschaft folgst du dem Imam.';
   schritte=ablauf(k);si=0;zi=0;
   let r=0;
   $('labl').innerHTML=schritte.map((s,i)=>(s.rak!==r?`${r?'</div>':''}<h3>Gebetseinheit ${r=s.rak}</h3><div>`:'')+`<button type="button" data-i="${i}">${s.titel}</button>`).join('')+'</div>';
@@ -362,7 +424,7 @@ $('aud').addEventListener('play',()=>{if(!$('aud').muted&&spielt)halt()});
 
 // ---- Einstellungen ----
 $('lschule').insertAdjacentHTML('beforeend',Object.entries(SCHULEN).map(([k,s])=>`<label><input type="radio" name="lschule" value="${k}"${k===opt.schule?' checked':''}>${s.de}</label>`).join(''));
-$('lziel').insertAdjacentHTML('beforeend',[['anfaenger','Schritt für Schritt mit Erklärungen, Umschrift, Übersetzung und kurzen Suren. Nach jedem Schritt wartet der Imam auf dich.'],['auffrischen','Der Imam betet ohne Unterbrechung durch, mit mehr Suren und ohne Erklärungen.']].map(([k,t])=>`<label><input type="radio" name="lziel" value="${k}"${k===opt.ziel?' checked':''}><span>${ZIELE[k]}<small>${t}</small></span></label>`).join(''));
+$('lziel').insertAdjacentHTML('beforeend',[['anfaenger','Schritt für Schritt mit Erklärungen, Umschrift, Übersetzung und kurzen Suren. Nach jedem Schritt wartet der Imam auf dich.'],['auffrischen','Der Imam betet ohne Unterbrechung durch, mit mehr Suren und ohne Erklärungen.'],['anfaengerPflicht','Nur die Pflichtbestandteile, Schritt für Schritt mit Erklärungen. Gut für den Einstieg.'],['auffrischenPflicht','Nur die Pflichtbestandteile, ohne Unterbrechung und ohne Erklärungen.']].map(([k,t])=>`<label><input type="radio" name="lziel" value="${k}"${k===opt.ziel?' checked':''}><span>${ZIELE[k]}<small>${t}</small></span></label>`).join(''));
 $('lalles').checked=opt.alles;
 const neu=()=>{store.set(SKEY,opt);waehle(gebet)};
 $('lschule').addEventListener('change',e=>{opt.schule=e.target.value;neu()});
