@@ -359,7 +359,10 @@ function halt(ende=false){
 }
 function gehe(i,los=spielt){
   const war=los;if(i<0||i>=schritte.length)return;
-  halt();$('lvorher').open=false;si=i;zi=0;zeigeSchritt();if(war)start();
+  halt();$('lvorher').open=false;si=i;zi=0;zeigeSchritt();
+  // Auf kleinen Handys läge der neue Schritt sonst unter dem sichtbaren Bereich
+  if($('ltitel').getBoundingClientRect().bottom>$('lscroll').getBoundingClientRect().bottom-60)scrolleZu($('ltitel'),true,true);
+  if(war)start();
 }
 
 // ---- Anzeige ----
@@ -382,10 +385,10 @@ function markiere(i){
     if(an&&spielt)scrolleZu(e)});
 }
 // Sichtbarer Textbereich: unter dem Bild des Imams bis zum Ende von .lscroll
-function scrolleZu(e,oben=false){
+function scrolleZu(e,oben=false,immer=false){
   const l=$('lscroll'),r=l.getBoundingClientRect(),b=e.getBoundingClientRect();
   const o=r.top+document.querySelector('.buehne').offsetHeight+8,u=r.bottom-8;
-  if(oben){if(b.top<o)l.scrollTop+=b.top-o;return}
+  if(oben){if(immer||b.top<o)l.scrollTop+=b.top-o;return}
   if(b.top<o||b.bottom>u)l.scrollBy({top:b.top<o||b.height>u-o?b.top-o:b.bottom-u,behavior:ruhig.matches?'auto':'smooth'});
 }
 function zeigeSchritt(){
