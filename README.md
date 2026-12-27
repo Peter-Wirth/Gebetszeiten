@@ -25,6 +25,14 @@ Quellen der Aufnahmen (alle gekürzt oder in der Lautstärke angepasst):
 - Gebetsruf Asim Javed: archive.org, CC0
 - Gebetsruf Moazzam Mirza: archive.org, Public Domain Mark
 
+## Sprachen
+
+Deutsch ist die Vorlage, der deutsche Text ist zugleich der Schlüssel. Umschalten: Einstellungen → Sonstiges. Ohne eigene Wahl gilt die Sprache des Geräts, sonst Deutsch.
+
+- `sprache.js`: Auswahl und die Funktion `T('Deutscher Text')`. Jeder sichtbare Text im Code steht in `T('…')`, feste Texte in `index.html` werden beim Start übersetzt.
+- `sprachen/en.js`, `fr.js`, `tr.js`, `ar.js`: die Übersetzungen. Türkisch hat eine eigene Umschrift je Vers und Formel. Auf Arabisch entfallen Umschrift und Bedeutung der Gebetstexte.
+- `node scripts/pruefe-sprachen.mjs` zeigt nach jeder Änderung, welche Übersetzungen fehlen. Fehlende Texte erscheinen in der App auf Deutsch.
+
 ## Version
 
 Die Versionen stehen in `index.html` in der Liste `VERSIONEN` (neueste zuerst) und erscheinen unter Einstellungen → Über die App. Bei jeder Änderung an der App dort einen Eintrag ergänzen (1.1, 1.2, …).
