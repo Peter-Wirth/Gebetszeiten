@@ -229,6 +229,18 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
 #lplay svg{width:20px;height:20px}
 #lnext.bereit{background:var(--green);border-color:var(--green);color:#06140c;font-weight:700}
 #lstand{min-height:22px;text-align:center;color:var(--green);margin:8px 0 0;font-size:15px}
+#twbtn{margin:6px 0 4px;border-color:var(--gold);color:var(--gold)}
+.twin{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 2px 8px}
+.twin h3{font-size:17px;margin:18px 0 4px;color:var(--gold);font-weight:500}
+.twin p{margin:6px 0}
+.twin ul{margin:0;padding-left:20px}
+.twl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.twk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 14px;align-items:center;border:1px solid var(--edge);border-radius:12px;background:var(--card);padding:12px}
+.twk svg{display:block;width:100%;max-width:240px;margin:0 auto;border-radius:10px;background:#10241d}
+.twk h3{margin:0 0 4px}
+.twart{display:inline-block;padding:1px 10px;border:1px solid var(--green);border-radius:999px;color:var(--green);font-size:13px}
+.twart.sunnah{border-color:var(--gold);color:var(--gold)}
+.twk .ar{font-family:Amiri,serif;font-size:24px;line-height:1.9;text-align:right}
 #labl h3{font-size:15px;color:var(--gold);margin:12px 0 6px;font-weight:500}
 #labl div{display:grid;gap:4px}
 #labl button{text-align:left;min-height:44px}
@@ -329,7 +341,7 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
       <div class="qbtns"><button type="button" id="lhoer">Leise Stellen anhören</button></div>
       <details id="lvorher" hidden><summary>Vor dem Gebet</summary><ul>
         <li>Die Gebetszeit ist eingetreten.</li>
-        <li>Du hast die Teilwaschung (Wudu), wenn nötig auch die Großwaschung (Ghusl).</li>
+        <li>Du hast die Teilwaschung (Wudu), wenn nötig auch die Großwaschung (Ghusl).<br><button type="button" id="twbtn" aria-haspopup="dialog">Teilwaschung mit Bildern</button></li>
         <li>Körper, Kleidung, Gebetsplatz und alles, was du bei dir trägst, sind frei von Unreinheit.</li>
         <li>Bedeckt sind bei der Frau der ganze Körper außer Gesicht und Händen, beim Mann der Bereich zwischen Bauchnabel und Knie.</li>
         <li>Du stehst in Richtung Qibla.</li></ul>
@@ -439,6 +451,12 @@ html.lv #v-lernen{height:100%;display:flex;flex-direction:column}
     <div class="sheethd"><h2 id="cth">Stadt wählen</h2><button type="button" id="cityclose" aria-label="Schließen">✕</button></div>
     <p class="note"><span class="redtag">Rot</span> = keine Zeiten von IVWP, angezeigt werden die Zeiten von DITIB.</p>
     <div class="clist" id="citylist"></div>
+  </div>
+</div>
+<div class="sheet" id="twsheet" role="dialog" aria-modal="true" aria-labelledby="twh" hidden>
+  <div class="sheetin">
+    <div class="sheethd"><h2 id="twh">Teilwaschung (Wudu)</h2><button type="button" id="twclose" aria-label="Schließen">✕</button></div>
+    <div class="twin" id="twin" tabindex="0" role="region" aria-labelledby="twh"></div>
   </div>
 </div>
 <nav class="tabbar" aria-label="Menü">
@@ -736,6 +754,7 @@ zeigeTab('ruf');
 
 // ---- Versionen (neueste zuerst; bei jeder Änderung einen Eintrag ergänzen) ----
 const VERSIONEN=[
+  {nr:'1.7',datum:'27.12.2026',neu:['Teilwaschung mit Bildern erklärt: beim schafiitischen Gebet unter „Vor dem Gebet“']},
   {nr:'1.6',datum:'27.12.2026',neu:['Schafiitische Gebete genauer erklärt: Absicht, leises Sprechen, Niederwerfung, Taschahhud und was vor dem Gebet nötig ist','Umschrift von Al-Fatiha, At-Tin und Al-Kafirun berichtigt']},
   {nr:'1.5',datum:'27.12.2026',neu:['Aufrufe zählen: nur mit deiner Zustimmung, jederzeit abwählbar unter Sonstiges']},
   {nr:'1.4',datum:'27.12.2026',neu:['Aufnahmen für das Amin und den schafiitischen Taschahhud']},
@@ -937,6 +956,7 @@ route();
 }
 </script>
 <script src="lernen-daten.js"></script>
+<script src="teilwaschung.js"></script>
 <script src="lernen.js"></script>
 </body>
 </html>

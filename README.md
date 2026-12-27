@@ -11,6 +11,7 @@ Manuell abrufen: Reiter **Actions** → „IVWP-Gebetszeiten abrufen“ → **Ru
 ## Gebete lernen
 
 - `lernen.js`: Ablauf der fünf Pflichtgebete je Rechtsschule und Lernziel, Figur und Wiedergabe.
+- `teilwaschung.js`: Schritte und eigene Zeichnungen für das Popup „Teilwaschung mit Bildern“ (nur schafiitisch, erreichbar über „Vor dem Gebet“).
 - `lernen-daten.js`: arabische Texte, Umschrift, Übersetzung und die Liste der vorhandenen Aufnahmen (`aufnahmen`).
 - `audio/gebet/<formel>.mp3` und `audio/gebet/quran/<sure><vers>.mp3`. Eine neue Aufnahme (z. B. `amin.mp3`) hier ablegen und den Namen in `aufnahmen.formeln` eintragen.
 

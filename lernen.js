@@ -423,6 +423,17 @@ $('lprev').onclick=()=>gehe(si-1);
 $('lnext').onclick=()=>gehe(si+1,spielt||$('lnext').classList.contains('bereit'));
 $('lhoer').onclick=()=>{zi=0;start(true)};
 $('labl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gehe(+b.dataset.i)});
+// Teilwaschung als Popup
+function zeigeTeilwaschung(auf){
+  if(auf){halt();$('twin').innerHTML=window.Teilwaschung.html(istPflicht())}
+  $('twsheet').hidden=!auf;
+  if(auf){$('twin').scrollTop=0;$('twclose').focus()}else $('twbtn').focus();
+}
+$('twbtn').onclick=()=>zeigeTeilwaschung(true);
+$('twclose').onclick=()=>zeigeTeilwaschung(false);
+$('twsheet').addEventListener('click',e=>{if(e.target===$('twsheet'))zeigeTeilwaschung(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('twsheet').hidden)zeigeTeilwaschung(false)});
+addEventListener('hashchange',()=>{$('twsheet').hidden=true});
 addEventListener('hashchange',()=>{if(location.hash!=='#lernen'&&spielt)halt()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&spielt)halt()});
 // Der Gebetsruf hat Vorrang
