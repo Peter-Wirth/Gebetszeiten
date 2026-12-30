@@ -68,7 +68,7 @@ function ablauf(key,schule=opt.schule,ziel=opt.ziel){
   const schafii=schule==='schafii',leise=schafii?LEISE_SCHAFII:'';
   const hoehe=s.hoehe==='ohren'?T('bis zu den Ohrläppchen'):T('bis auf Schulterhöhe');
   add(1,T('Absicht (Niyya)'),absicht(g,schafii),[],[{pose:'steh-seite',ruhe:4}]);
-  add(1,T('Eröffnung (Takbir)'),T('Hebe beide Hände {hoehe}, die Handflächen zeigen zur Qibla, und sprich den Takbir.',{hoehe})+' '+s.haendeText,[heb,steh],[t('takbir',heb,true),{pose:steh,ruhe:1}]);
+  add(1,T('Eröffnung (Takbir)'),T('Hebe beide Hände {hoehe}, die Handflächen zeigen zur Qibla, und sprich den Takbir.',{hoehe})+' '+s.haendeText,[heb],[t('takbir',heb,true),{pose:steh,ruhe:1}]);
   const er=[];
   if(s.eroeffnung)er.push(t(s.eroeffnung,steh));
   if(s.tawwudh==='erste')er.push(t('tawwudh',steh));
@@ -111,7 +111,7 @@ function ablauf(key,schule=opt.schule,ziel=opt.ziel){
     if(letzte){
       // Hanbalitisch: Tawarruk nur in Gebeten mit zwei Taschahhud
       const sitz=schule==='hanafi'||(schule==='hanbali'&&g.rak===2)?'iftirasch':'tawarruk';
-      add(r,T('Letztes Sitzen (Taschahhud)'),s.finger+(schafii?VERBINDEN_SCHAFII+leise:''),[sitz,'finger'],[t('takbir','sitz',true),t(s.taschahhud,'sitz-finger')]);
+      add(r,T('Letztes Sitzen (Taschahhud)'),s.finger+(schafii?VERBINDEN_SCHAFII+leise:''),[sitz],[t('takbir','sitz',true),t(s.taschahhud,'sitz-finger')]);
       add(r,T('Segen auf den Propheten'),T('Leise im Sitzen sprechen.'),[sitz],[t('salawat','sitz-finger'),...(ziel==='auffrischen'?[t('zuflucht','sitz-finger')]:[])]);
       if(s.salam===1)add(r,T('Friedensgruß (Salam)'),T('Ein einziger Gruß nach vorn, dabei den Kopf leicht nach rechts wenden. Damit endet das Gebet.'),['salam-r'],[t('salamKurz','sitz-r',true)]);
       else add(r,T('Friedensgruß (Salam)'),T('Den Kopf nach rechts wenden und grüßen, dann nach links. Damit endet das Gebet.'),['salam-r','salam-l'],[t('salam','sitz-r',true),t('salam','sitz-l',true)]);
