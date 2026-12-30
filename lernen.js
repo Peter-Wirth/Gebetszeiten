@@ -317,7 +317,9 @@ function spiele(q,x){
     warteEnde=()=>ende(true);
     if(q.datei){
       ton.onended=()=>ende(true);ton.onerror=()=>ende(false);
-      ton.src=geladen.get(q.datei)||q.datei;ton.playbackRate=istAnfaenger()?.9:1;
+      const adr=geladen.get(q.datei)||new URL(q.datei,location.href).href;
+      if(ton.src===adr&&!ton.error)ton.currentTime=0;else ton.src=adr; // Wiederholungen nicht neu laden
+      ton.playbackRate=istAnfaenger()?.9:1;
       Promise.resolve(ton.play()).catch(()=>ende(false));
       wd=setTimeout(()=>ende(false),90000);
     }else{
@@ -346,29 +348,26 @@ function abschnitte(s){
   });
 }
 async function abspielen(n,nurHoeren=false){
-  let erster=true; // direkt nach dem Tippen ohne Pause beginnen
+  const dicht=opt.alles||nurHoeren; // alles wird laut vorgetragen: Rezitationen dicht aneinander
   for(;;){
     const s=schritte[si],abs=abschnitte(s);
     for(;zi<abs.length;zi++){
-      const x=abs[zi],q=!x.ruhe&&(x.laut||opt.alles||nurHoeren)?quelle(x):null;
-      // Stumme Stellen vor einer lauten Rezitation nicht abwarten, sonst beginnt sie erst nach Sekunden
-      if(!x.ruhe&&!x.laut&&!q&&abs.slice(zi+1).some(y=>y.laut))continue;
-      markiere(zi);bewege(x.pose);
-      if(x.ruhe){await warte(x.ruhe*1000);pruefe(n);continue}
-      if(!erster)await warte(ruhig.matches||x.id==='takbir'||x.id==='sami'?200:300);
-      erster=false;pruefe(n);
+      const x=abs[zi];markiere(zi);bewege(x.pose);
+      if(x.ruhe){await warte(dicht?1000:x.ruhe*1000);pruefe(n);continue}
+      if(!dicht){await warte(ruhig.matches?200:x.id==='takbir'||x.id==='sami'?250:700);pruefe(n)}
+      const q=x.laut||dicht?quelle(x):null;
       for(let i=0;i<x.mal;i++){
         let ok=false;
         if(q){ok=await spiele(q,x);pruefe(n)}
         if(!ok){await warte(lesezeit(x));pruefe(n)}
-        await warte(x.laut?350:250);pruefe(n);
+        await warte(dicht?100:x.laut?350:250);pruefe(n);
       }
       // Bewegungen auslaufen lassen
-      if(x.id==='takbir'||x.id==='sami'){await warte(500);pruefe(n)}
+      if(!dicht&&(x.id==='takbir'||x.id==='sami')){await warte(500);pruefe(n)}
     }
     if(nurHoeren||si===schritte.length-1){zi=0;halt(si===schritte.length-1&&!nurHoeren);return}
     if(istAnfaenger()){zi=abs.length;halt();return} // Anfänger gehen selbst weiter
-    si++;zi=0;zeigeSchritt();await warte(500);pruefe(n);
+    si++;zi=0;zeigeSchritt();await warte(dicht?100:500);pruefe(n);
   }
 }
 function start(nurHoeren=false){
