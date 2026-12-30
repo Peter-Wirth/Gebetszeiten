@@ -5,6 +5,7 @@ texte:{
 'Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt vom Browser.':'على iPhone للتطبيق الموجود على الشاشة الرئيسية ذاكرة خاصة منفصلة عن المتصفح.',
 '„Auf den Home-Bildschirm“: steht jetzt ganz oben unter Sonstiges, mit hervorgehobenem Hinweis zum eigenen Speicher auf dem iPhone':'«على الشاشة الرئيسية»: أصبح في أعلى قسم متفرقات، مع ملاحظة بارزة عن الذاكرة المنفصلة على iPhone',
 'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'أوقف الترجمة التلقائية لهذه الصفحة في المتصفح.',
+'Gebete lernen: Die Hilfegrafiken zu Armen, Fingern und Füßen stehen jetzt direkt im Bild neben dem Imam':'تعلّم الصلاة: الرسوم المساعدة لوضع الذراعين والأصابع والقدمين أصبحت الآن داخل الصورة بجانب الإمام',
 'Gebete lernen: Werden auch leise Stellen laut vorgetragen, folgen die Rezitationen jetzt ohne lange Pausen aufeinander':'تعلّم الصلاة: عند قراءة المواضع السرّية جهرًا أيضًا تتوالى التلاوات الآن دون توقف طويل',
 'Sprachauswahl: kleine Flagge je Sprache und ein Hinweis zur automatischen Übersetzung im Browser':'اختيار اللغة: علم صغير لكل لغة وملاحظة عن الترجمة التلقائية في المتصفح',
 'Morgengebet':'صلاة الفجر',

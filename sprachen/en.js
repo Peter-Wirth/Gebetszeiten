@@ -6,6 +6,7 @@ texte:{
 'Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt vom Browser.':'On iPhone, the home screen app has its own storage, separate from the browser.',
 '„Auf den Home-Bildschirm“: steht jetzt ganz oben unter Sonstiges, mit hervorgehobenem Hinweis zum eigenen Speicher auf dem iPhone':'“Add to the home screen”: now at the very top under More, with a highlighted note about the separate storage on iPhone',
 'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'Turn off automatic translation in your browser for this page.',
+'Gebete lernen: Die Hilfegrafiken zu Armen, Fingern und Füßen stehen jetzt direkt im Bild neben dem Imam':'Learn to pray: the help pictures for arms, fingers and feet are now right in the picture next to the imam',
 'Gebete lernen: Werden auch leise Stellen laut vorgetragen, folgen die Rezitationen jetzt ohne lange Pausen aufeinander':'Learn to pray: when quiet parts are recited aloud too, the recitations now follow each other without long pauses',
 'Sprachauswahl: kleine Flagge je Sprache und ein Hinweis zur automatischen Übersetzung im Browser':'Language selection: a small flag for each language and a note about automatic translation in the browser',
 'Morgengebet':'Dawn prayer',
