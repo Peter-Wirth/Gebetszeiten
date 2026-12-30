@@ -426,6 +426,7 @@ function zeigeSchritt(){
   $('ltitel').textContent=s.titel;
   $('lart').textContent=s.art||'';$('lart').hidden=!s.art;$('lart').classList.toggle('sunnah',s.art===BETONT);
   $('lhilfe').textContent=s.text;$('lhilfe').hidden=!anf;
+  $('ldet').hidden=!anf;
   $('ldet').innerHTML=s.det.map(d=>{const [n,f]=DETAIL[d];return `<figure><svg viewBox="0 0 120 125" role="img" aria-label="${n}">${f()}</svg><figcaption>${n}</figcaption></figure>`}).join('');
   $('ltext').innerHTML=abs.map((x,i)=>x.ruhe?'':`<div class="ab" data-i="${i}"><div class="abk"><span class="${x.laut?'laut':'leise'}">${x.laut?T('laut'):T('leise')}</span>${x.mal>1?`<span>${T('{n}-mal',{n:x.mal})}</span>`:''}</div><p class="ar" lang="ar" dir="rtl">${x.ar}</p>${T.code==='ar'?'':`<p class="um">${x.um}</p><p class="de">${x.de}</p>`}</div>`).join('')||`<p class="note">${T('Hier wird nichts gesprochen.')}</p>`;
   $('ltext').classList.toggle('kurz',!anf);

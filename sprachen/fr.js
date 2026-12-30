@@ -6,6 +6,7 @@ texte:{
 'Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt vom Browser.':'Sur iPhone, l’application de l’écran d’accueil a sa propre mémoire, séparée du navigateur.',
 '„Auf den Home-Bildschirm“: steht jetzt ganz oben unter Sonstiges, mit hervorgehobenem Hinweis zum eigenen Speicher auf dem iPhone':'« Sur l’écran d’accueil » : maintenant tout en haut sous Divers, avec une remarque mise en évidence sur la mémoire séparée sur iPhone',
 'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'Désactive la traduction automatique de cette page dans ton navigateur.',
+'Gebete lernen: Die Hilfegrafiken zu Armen, Fingern und Füßen stehen jetzt direkt im Bild neben dem Imam':'Apprendre à prier : les dessins d’aide pour les bras, les doigts et les pieds sont maintenant directement dans l’image, à côté de l’imam',
 'Gebete lernen: Werden auch leise Stellen laut vorgetragen, folgen die Rezitationen jetzt ohne lange Pausen aufeinander':'Apprendre à prier : quand les passages à voix basse sont aussi récités à voix haute, les récitations s’enchaînent maintenant sans longues pauses',
 'Sprachauswahl: kleine Flagge je Sprache und ein Hinweis zur automatischen Übersetzung im Browser':'Choix de la langue : un petit drapeau par langue et une remarque sur la traduction automatique du navigateur',
 'Morgengebet':'Prière de l’aube',
