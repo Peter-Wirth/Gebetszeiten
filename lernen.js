@@ -293,6 +293,17 @@ function quelle(x){
   if(x.id&&D.aufnahmen.formeln.includes(x.id))return {datei:'audio/gebet/'+x.id+'.mp3'};
   return stimme?{sprich:x.ar}:null;
 }
+// Aufnahmen vorab laden, damit sie ohne Netzpause beginnen. Fehlt eine noch, spielt die normale Adresse.
+const geladen=new Map();
+function ladeVor(s){
+  if(!s)return;
+  for(const x of abschnitte(s)){
+    const d=!x.ruhe&&quelle(x)?.datei;
+    if(!d||geladen.has(d))continue;
+    geladen.set(d,null);
+    fetch(d).then(a=>{if(!a.ok)throw new Error(a.status);return a.blob()}).then(b=>geladen.set(d,URL.createObjectURL(b))).catch(()=>geladen.delete(d));
+  }
+}
 class Halt extends Error{}
 let lauf=0; // jede neue Wiedergabe oder Pause macht ältere Läufe ungültig
 const pruefe=n=>{if(n!==lauf)throw new Halt()};
@@ -306,7 +317,9 @@ function spiele(q,x){
     warteEnde=()=>ende(true);
     if(q.datei){
       ton.onended=()=>ende(true);ton.onerror=()=>ende(false);
-      ton.src=q.datei;ton.playbackRate=istAnfaenger()?.9:1;
+      const adr=geladen.get(q.datei)||new URL(q.datei,location.href).href;
+      if(ton.src===adr&&!ton.error)ton.currentTime=0;else ton.src=adr; // Wiederholungen nicht neu laden
+      ton.playbackRate=istAnfaenger()?.9:1;
       Promise.resolve(ton.play()).catch(()=>ende(false));
       wd=setTimeout(()=>ende(false),90000);
     }else{
@@ -335,25 +348,26 @@ function abschnitte(s){
   });
 }
 async function abspielen(n,nurHoeren=false){
+  const dicht=opt.alles||nurHoeren; // alles wird laut vorgetragen: Rezitationen dicht aneinander
   for(;;){
     const s=schritte[si],abs=abschnitte(s);
     for(;zi<abs.length;zi++){
       const x=abs[zi];markiere(zi);bewege(x.pose);
-      if(x.ruhe){await warte(x.ruhe*1000);pruefe(n);continue}
-      await warte(ruhig.matches?200:x.id==='takbir'||x.id==='sami'?250:700);pruefe(n);
-      const q=(x.laut||opt.alles||nurHoeren)?quelle(x):null;
+      if(x.ruhe){await warte(dicht?1000:x.ruhe*1000);pruefe(n);continue}
+      if(!dicht){await warte(ruhig.matches?200:x.id==='takbir'||x.id==='sami'?250:700);pruefe(n)}
+      const q=x.laut||dicht?quelle(x):null;
       for(let i=0;i<x.mal;i++){
         let ok=false;
         if(q){ok=await spiele(q,x);pruefe(n)}
         if(!ok){await warte(lesezeit(x));pruefe(n)}
-        await warte(x.laut?350:250);pruefe(n);
+        await warte(dicht?100:x.laut?350:250);pruefe(n);
       }
       // Bewegungen auslaufen lassen
-      if(x.id==='takbir'||x.id==='sami'){await warte(500);pruefe(n)}
+      if(!dicht&&(x.id==='takbir'||x.id==='sami')){await warte(500);pruefe(n)}
     }
     if(nurHoeren||si===schritte.length-1){zi=0;halt(si===schritte.length-1&&!nurHoeren);return}
     if(istAnfaenger()){zi=abs.length;halt();return} // Anfänger gehen selbst weiter
-    si++;zi=0;zeigeSchritt();await warte(500);pruefe(n);
+    si++;zi=0;zeigeSchritt();await warte(dicht?100:500);pruefe(n);
   }
 }
 function start(nurHoeren=false){
@@ -416,6 +430,7 @@ function zeigeSchritt(){
   $('ltext').innerHTML=abs.map((x,i)=>x.ruhe?'':`<div class="ab" data-i="${i}"><div class="abk"><span class="${x.laut?'laut':'leise'}">${x.laut?T('laut'):T('leise')}</span>${x.mal>1?`<span>${T('{n}-mal',{n:x.mal})}</span>`:''}</div><p class="ar" lang="ar" dir="rtl">${x.ar}</p>${T.code==='ar'?'':`<p class="um">${x.um}</p><p class="de">${x.de}</p>`}</div>`).join('')||`<p class="note">${T('Hier wird nichts gesprochen.')}</p>`;
   $('ltext').classList.toggle('kurz',!anf);
   document.querySelectorAll('#labl button').forEach((b,i)=>{if(i===si)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  if(location.hash==='#lernen'){ladeVor(s);ladeVor(schritte[si+1])}
   bewege(abs[0].pose);knoepfe();scrolleZu($('ltitel'),true);
 }
 function zeigeTonHinweis(){
@@ -457,7 +472,7 @@ $('twclose').onclick=()=>zeigeTeilwaschung(false);
 $('twsheet').addEventListener('click',e=>{if(e.target===$('twsheet'))zeigeTeilwaschung(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('twsheet').hidden)zeigeTeilwaschung(false)});
 addEventListener('hashchange',()=>{$('twsheet').hidden=true});
-addEventListener('hashchange',()=>{if(location.hash!=='#lernen'&&spielt)halt()});
+addEventListener('hashchange',()=>{if(location.hash==='#lernen'){ladeVor(schritte[si]);ladeVor(schritte[si+1])}else if(spielt)halt()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&spielt)halt()});
 // Der Gebetsruf hat Vorrang
 $('aud').addEventListener('play',()=>{if(!$('aud').muted&&spielt)halt()});

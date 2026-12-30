@@ -97,6 +97,7 @@ texte:{
 'Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt vom Browser.':'iPhone’da ana ekrandaki uygulamanın tarayıcıdan ayrı, kendi belleği vardır.',
 '„Auf den Home-Bildschirm“: steht jetzt ganz oben unter Sonstiges, mit hervorgehobenem Hinweis zum eigenen Speicher auf dem iPhone':'“Ana ekrana ekle”: artık Diğer bölümünde en üstte, iPhone’daki ayrı bellek hakkında öne çıkarılmış notla',
 'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'Tarayıcında bu sayfa için otomatik çeviriyi kapat.',
+'Gebete lernen: Werden auch leise Stellen laut vorgetragen, folgen die Rezitationen jetzt ohne lange Pausen aufeinander':'Namazı öğren: Sessiz bölümler de sesli okunduğunda kıraatler artık uzun ara olmadan birbirini izliyor',
 'Sprachauswahl: kleine Flagge je Sprache und ein Hinweis zur automatischen Übersetzung im Browser':'Dil seçimi: her dil için küçük bir bayrak ve tarayıcıdaki otomatik çeviriye dair bir not',
 'Morgengebet':'Sabah namazı',
 'Fajr':'Sabah',
