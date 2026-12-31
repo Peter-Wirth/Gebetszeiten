@@ -89,7 +89,7 @@ function ablauf(key,schule=opt.schule,ziel=opt.ziel){
       if(r===3&&schule==='maliki')auf=T('Aufstehen und den Takbir erst sprechen, wenn du ganz aufrecht stehst. ');
       if(r!==3&&schule==='schafii')auf=T('Vor dem Aufstehen kurz sitzen, dann mit dem Takbir aufstehen. ');
     }
-    add(r,T('Stehen: Al-Fatiha'),auf+(!s.basmala?T('Im Pflichtgebet wird die Basmala weggelassen. '):laut&&s.basmala==='laut'?T('Die Basmala wird laut gesprochen. '):T('Die Basmala wird leise gesprochen. '))+fatiha(laut)+(laut?'':leise)+(r>2?T(' Ab der dritten Einheit folgt keine weitere Sure.'):''),[steh],b);
+    add(r,T('Stehen: Al-Fatiha'),auf+(!s.basmala?T('Im Pflichtgebet wird die Basmala weggelassen. '):laut&&s.basmala==='laut'?T('Die Basmala wird laut gesprochen. '):T('Die Basmala wird leise gesprochen. '))+fatiha(laut)+(laut?'':leise)+(r>2?T(' Ab der dritten Einheit folgt keine weitere Sure.'):''),[r===3&&s.hebtDritte?heb:steh],b);
     if(r<=2){
       const n=suren[r-1],b2=[];
       if(s.basmala)b2.push(t('basmala',steh,laut&&s.basmala==='laut'));
@@ -111,7 +111,7 @@ function ablauf(key,schule=opt.schule,ziel=opt.ziel){
     if(letzte){
       // Hanbalitisch: Tawarruk nur in Gebeten mit zwei Taschahhud
       const sitz=schule==='hanafi'||(schule==='hanbali'&&g.rak===2)?'iftirasch':'tawarruk';
-      add(r,T('Letztes Sitzen (Taschahhud)'),s.finger+(schafii?VERBINDEN_SCHAFII+leise:''),[sitz],[t('takbir','sitz',true),t(s.taschahhud,'sitz-finger')]);
+      add(r,T('Letztes Sitzen (Taschahhud)'),s.finger+(schafii?VERBINDEN_SCHAFII+leise:''),[sitz,'finger'],[t('takbir','sitz',true),t(s.taschahhud,'sitz-finger')]);
       add(r,T('Segen auf den Propheten'),T('Leise im Sitzen sprechen.'),[sitz],[t('salawat','sitz-finger'),...(ziel==='auffrischen'?[t('zuflucht','sitz-finger')]:[])]);
       if(s.salam===1)add(r,T('Friedensgruß (Salam)'),T('Ein einziger Gruß nach vorn, dabei den Kopf leicht nach rechts wenden. Damit endet das Gebet.'),['salam-r'],[t('salamKurz','sitz-r',true)]);
       else add(r,T('Friedensgruß (Salam)'),T('Den Kopf nach rechts wenden und grüßen, dann nach links. Damit endet das Gebet.'),['salam-r','salam-l'],[t('salam','sitz-r',true),t('salam','sitz-l',true)]);
