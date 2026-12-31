@@ -89,7 +89,7 @@ function ablauf(key,schule=opt.schule,ziel=opt.ziel){
       if(r===3&&schule==='maliki')auf=T('Aufstehen und den Takbir erst sprechen, wenn du ganz aufrecht stehst. ');
       if(r!==3&&schule==='schafii')auf=T('Vor dem Aufstehen kurz sitzen, dann mit dem Takbir aufstehen. ');
     }
-    add(r,T('Stehen: Al-Fatiha'),auf+(!s.basmala?T('Im Pflichtgebet wird die Basmala weggelassen. '):laut&&s.basmala==='laut'?T('Die Basmala wird laut gesprochen. '):T('Die Basmala wird leise gesprochen. '))+fatiha(laut)+(laut?'':leise)+(r>2?T(' Ab der dritten Einheit folgt keine weitere Sure.'):''),[steh],b);
+    add(r,T('Stehen: Al-Fatiha'),auf+(!s.basmala?T('Im Pflichtgebet wird die Basmala weggelassen. '):laut&&s.basmala==='laut'?T('Die Basmala wird laut gesprochen. '):T('Die Basmala wird leise gesprochen. '))+fatiha(laut)+(laut?'':leise)+(r>2?T(' Ab der dritten Einheit folgt keine weitere Sure.'):''),[r===3&&s.hebtDritte?heb:steh],b);
     if(r<=2){
       const n=suren[r-1],b2=[];
       if(s.basmala)b2.push(t('basmala',steh,laut&&s.basmala==='laut'));

@@ -8,6 +8,7 @@ texte:{
 'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'Désactive la traduction automatique de cette page dans ton navigateur.',
 'Neue Versionen kommen jetzt sofort an. War die App länger offen, erscheint oben ein Knopf zum Aktualisieren':'Les nouvelles versions arrivent maintenant tout de suite. Si l’application est restée ouverte longtemps, un bouton de mise à jour apparaît en haut',
 'Neue Version verfügbar. Zum Aktualisieren tippen.':'Nouvelle version disponible. Touche ici pour mettre à jour.',
+'Gebete lernen: Schafiitisch zeigt die Hilfegrafik beim Aufstehen zur dritten Einheit jetzt die erhobenen Hände':'Apprendre à prier : pour l’école chafiite, le dessin d’aide au lever vers la troisième unité montre maintenant les mains levées',
 'Gebete lernen: Beim Eröffnungs-Takbir und beim letzten Sitzen steht jetzt nur noch je eine Hilfegrafik':'Apprendre à prier : le takbir d’ouverture et la dernière position assise n’affichent plus qu’un seul dessin d’aide chacun',
 'Gebete lernen: Die Hilfegrafiken zu Armen, Fingern und Füßen stehen jetzt direkt im Bild neben dem Imam':'Apprendre à prier : les dessins d’aide pour les bras, les doigts et les pieds sont maintenant directement dans l’image, à côté de l’imam',
 'Gebete lernen: Werden auch leise Stellen laut vorgetragen, folgen die Rezitationen jetzt ohne lange Pausen aufeinander':'Apprendre à prier : quand les passages à voix basse sont aussi récités à voix haute, les récitations s’enchaînent maintenant sans longues pauses',

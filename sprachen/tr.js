@@ -99,6 +99,7 @@ texte:{
 'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'Tarayıcında bu sayfa için otomatik çeviriyi kapat.',
 'Neue Versionen kommen jetzt sofort an. War die App länger offen, erscheint oben ein Knopf zum Aktualisieren':'Yeni sürümler artık hemen geliyor. Uygulama uzun süre açık kaldıysa üstte bir güncelleme düğmesi çıkar',
 'Neue Version verfügbar. Zum Aktualisieren tippen.':'Yeni sürüm var. Güncellemek için dokun.',
+'Gebete lernen: Schafiitisch zeigt die Hilfegrafik beim Aufstehen zur dritten Einheit jetzt die erhobenen Hände':'Namazı öğren: Şafii mezhebinde üçüncü rekâta kalkıştaki yardımcı çizim artık kaldırılmış elleri gösteriyor',
 'Gebete lernen: Beim Eröffnungs-Takbir und beim letzten Sitzen steht jetzt nur noch je eine Hilfegrafik':'Namazı öğren: İftitah tekbirinde ve son oturuşta artık yalnızca birer yardımcı çizim var',
 'Gebete lernen: Die Hilfegrafiken zu Armen, Fingern und Füßen stehen jetzt direkt im Bild neben dem Imam':'Namazı öğren: Kol, parmak ve ayak duruşunu gösteren yardımcı çizimler artık doğrudan resimde, imamın yanında',
 'Gebete lernen: Werden auch leise Stellen laut vorgetragen, folgen die Rezitationen jetzt ohne lange Pausen aufeinander':'Namazı öğren: Sessiz bölümler de sesli okunduğunda kıraatler artık uzun ara olmadan birbirini izliyor',

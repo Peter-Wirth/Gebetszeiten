@@ -8,6 +8,7 @@ texte:{
 'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'Turn off automatic translation in your browser for this page.',
 'Neue Versionen kommen jetzt sofort an. War die App länger offen, erscheint oben ein Knopf zum Aktualisieren':'New versions now arrive right away. If the app has been open for a while, a button to update appears at the top',
 'Neue Version verfügbar. Zum Aktualisieren tippen.':'New version available. Tap to update.',
+'Gebete lernen: Schafiitisch zeigt die Hilfegrafik beim Aufstehen zur dritten Einheit jetzt die erhobenen Hände':'Learn to pray: for the Shafi’i school, the help picture for standing up to the third unit now shows the raised hands',
 'Gebete lernen: Beim Eröffnungs-Takbir und beim letzten Sitzen steht jetzt nur noch je eine Hilfegrafik':'Learn to pray: the opening takbir and the final sitting now show just one help picture each',
 'Gebete lernen: Die Hilfegrafiken zu Armen, Fingern und Füßen stehen jetzt direkt im Bild neben dem Imam':'Learn to pray: the help pictures for arms, fingers and feet are now right in the picture next to the imam',
 'Gebete lernen: Werden auch leise Stellen laut vorgetragen, folgen die Rezitationen jetzt ohne lange Pausen aufeinander':'Learn to pray: when quiet parts are recited aloud too, the recitations now follow each other without long pauses',
