@@ -97,6 +97,7 @@ texte:{
 'Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt vom Browser.':'iPhone’da ana ekrandaki uygulamanın tarayıcıdan ayrı, kendi belleği vardır.',
 '„Auf den Home-Bildschirm“: steht jetzt ganz oben unter Sonstiges, mit hervorgehobenem Hinweis zum eigenen Speicher auf dem iPhone':'“Ana ekrana ekle”: artık Diğer bölümünde en üstte, iPhone’daki ayrı bellek hakkında öne çıkarılmış notla',
 'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'Tarayıcında bu sayfa için otomatik çeviriyi kapat.',
+'Gebete lernen: Beim letzten Sitzen ist die Fingergrafik wieder da':'Namazı öğren: Son oturuşta parmak çizimi geri geldi',
 'Neue Versionen kommen jetzt sofort an. War die App länger offen, erscheint oben ein Knopf zum Aktualisieren':'Yeni sürümler artık hemen geliyor. Uygulama uzun süre açık kaldıysa üstte bir güncelleme düğmesi çıkar',
 'Neue Version verfügbar. Zum Aktualisieren tippen.':'Yeni sürüm var. Güncellemek için dokun.',
 'Gebete lernen: Schafiitisch zeigt die Hilfegrafik beim Aufstehen zur dritten Einheit jetzt die erhobenen Hände':'Namazı öğren: Şafii mezhebinde üçüncü rekâta kalkıştaki yardımcı çizim artık kaldırılmış elleri gösteriyor',

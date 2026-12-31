@@ -6,6 +6,7 @@ texte:{
 'Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt vom Browser.':'Sur iPhone, l’application de l’écran d’accueil a sa propre mémoire, séparée du navigateur.',
 '„Auf den Home-Bildschirm“: steht jetzt ganz oben unter Sonstiges, mit hervorgehobenem Hinweis zum eigenen Speicher auf dem iPhone':'« Sur l’écran d’accueil » : maintenant tout en haut sous Divers, avec une remarque mise en évidence sur la mémoire séparée sur iPhone',
 'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'Désactive la traduction automatique de cette page dans ton navigateur.',
+'Gebete lernen: Beim letzten Sitzen ist die Fingergrafik wieder da':'Apprendre à prier : le dessin du doigt est de retour à la dernière position assise',
 'Neue Versionen kommen jetzt sofort an. War die App länger offen, erscheint oben ein Knopf zum Aktualisieren':'Les nouvelles versions arrivent maintenant tout de suite. Si l’application est restée ouverte longtemps, un bouton de mise à jour apparaît en haut',
 'Neue Version verfügbar. Zum Aktualisieren tippen.':'Nouvelle version disponible. Touche ici pour mettre à jour.',
 'Gebete lernen: Schafiitisch zeigt die Hilfegrafik beim Aufstehen zur dritten Einheit jetzt die erhobenen Hände':'Apprendre à prier : pour l’école chafiite, le dessin d’aide au lever vers la troisième unité montre maintenant les mains levées',

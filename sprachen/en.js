@@ -6,6 +6,7 @@ texte:{
 'Auf dem iPhone hat die App vom Home-Bildschirm einen eigenen Speicher, getrennt vom Browser.':'On iPhone, the home screen app has its own storage, separate from the browser.',
 '„Auf den Home-Bildschirm“: steht jetzt ganz oben unter Sonstiges, mit hervorgehobenem Hinweis zum eigenen Speicher auf dem iPhone':'“Add to the home screen”: now at the very top under More, with a highlighted note about the separate storage on iPhone',
 'Schalte die automatische Übersetzung im Browser für diese Seite aus.':'Turn off automatic translation in your browser for this page.',
+'Gebete lernen: Beim letzten Sitzen ist die Fingergrafik wieder da':'Learn to pray: the finger picture is back at the final sitting',
 'Neue Versionen kommen jetzt sofort an. War die App länger offen, erscheint oben ein Knopf zum Aktualisieren':'New versions now arrive right away. If the app has been open for a while, a button to update appears at the top',
 'Neue Version verfügbar. Zum Aktualisieren tippen.':'New version available. Tap to update.',
 'Gebete lernen: Schafiitisch zeigt die Hilfegrafik beim Aufstehen zur dritten Einheit jetzt die erhobenen Hände':'Learn to pray: for the Shafi’i school, the help picture for standing up to the third unit now shows the raised hands',
