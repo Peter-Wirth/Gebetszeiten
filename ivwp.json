@@ -89,8 +89,17 @@
       "asr": "14:01",
       "maghrib": "16:15",
       "isha": "18:21"
+    },
+    "2027-01-02": {
+      "date": "2027-01-02",
+      "fajr": "06:44",
+      "sunrise": "08:36",
+      "dhuhr": "12:31",
+      "asr": "14:02",
+      "maghrib": "16:16",
+      "isha": "18:23"
     }
   },
-  "updated": "2027-01-01T02:53:19.625Z",
+  "updated": "2027-01-02T02:44:52.243Z",
   "source": "https://www.ivwp.de/salah_hamburg/germany.php"
 }
